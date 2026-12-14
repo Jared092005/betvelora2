@@ -1,4 +1,7 @@
-import { createContext, useContext, useMemo, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+
+import { fetchSiteTranslations } from '../api/site'
+import { useSiteConfig } from '../site/SiteConfigContext'
 
 const dictionary = {
   Home: 'Inicio',
@@ -154,6 +157,111 @@ const dictionary = {
   'Refresh balance': 'Actualizar saldo',
   'Could not update the balance. Please try again.': 'No se pudo actualizar el saldo. Inténtalo de nuevo.',
   'Locked winnings': 'Ganancias bloqueadas',
+  // Cuenta: transacciones, mensajes, límites y verificación
+  'Deposit transaction': 'Depósito',
+  'Withdrawal transaction': 'Retirada',
+  '(No subject)': '(Sin asunto)',
+  'All statuses': 'Todos los estados',
+  'Bet': 'Apuesta',
+  'Conversion': 'Conversión',
+  'Could not load your limits.': 'No se pudieron cargar tus límites.',
+  'Could not load your messages.': 'No se pudieron cargar tus mensajes.',
+  'Could not load your verification status.': 'No se pudo cargar el estado de tu verificación.',
+  'Could not open this message.': 'No se pudo abrir este mensaje.',
+  'Could not remove the limit': 'No se pudo eliminar el límite',
+  'Daily loss limit': 'Límite de pérdidas diario',
+  'Weekly loss limit': 'Límite de pérdidas semanal',
+  'Monthly loss limit': 'Límite de pérdidas mensual',
+  'Date': 'Fecha',
+  'Detail': 'Detalle',
+  'Document uploaded': 'Documento subido',
+  'End of list': 'Fin de la lista',
+  'Enter a whole number of minutes.': 'Introduce un número entero de minutos.',
+  'Free spin': 'Giro gratis',
+  'Gamble': 'Doblar',
+  'It will be reviewed shortly.': 'Se revisará en breve.',
+  'Limit removed': 'Límite eliminado',
+  'Limit saved': 'Límite guardado',
+  'Load more': 'Cargar más',
+  'Minutes': 'Minutos',
+  'Next': 'Siguiente',
+  'Previous': 'Anterior',
+  'No transactions match these filters': 'Ningún movimiento coincide con estos filtros',
+  'One or more of your documents were rejected. Please upload them again.': 'Se rechazaron uno o más de tus documentos. Vuelve a subirlos.',
+  'Page': 'Página',
+  'Please select a file.': 'Selecciona un archivo.',
+  'Refund': 'Reembolso',
+  'Remove': 'Eliminar',
+  'Remove limit?': '¿Eliminar el límite?',
+  'Removing this limit lifts a protection you set for yourself. Are you sure?': 'Eliminar este límite quita una protección que tú mismo te pusiste. ¿Seguro que quieres hacerlo?',
+  'Select a message to read it.': 'Selecciona un mensaje para leerlo.',
+  'Set on': 'Establecido el',
+  'Status': 'Estado',
+  'The file is larger than 5 MB.': 'El archivo supera los 5 MB.',
+  'The file must be JPG, PNG or PDF.': 'El archivo debe ser JPG, PNG o PDF.',
+  'Try another type or status.': 'Prueba con otro tipo o estado.',
+  'Type': 'Tipo',
+  'Under review': 'En revisión',
+  'Unread': 'No leído',
+  'unread': 'sin leer',
+  'Upload': 'Subir',
+  'Uploading...': 'Subiendo...',
+  'Verified': 'Verificado',
+  'You already have every type of limit. Remove one to set it again.': 'Ya tienes todos los tipos de límite. Elimina uno para volver a establecerlo.',
+  'Your account is verified. No further documents are needed.': 'Tu cuenta está verificada. No necesitas subir más documentos.',
+  'e.g. 60 min': 'p. ej. 60 min',
+  'messages': 'mensajes',
+  'min': 'min',
+  'of': 'de',
+  'Credit': 'Abono',
+  'Debit': 'Cargo',
+  'Transaction': 'Movimiento',
+  'Payment methods': 'Métodos de pago',
+  // Bonos y promociones
+  'A friend invited you to join.': 'Un amigo te ha invitado a unirte.',
+  'Active': 'Activo',
+  'Active bonus': 'Bono activo',
+  'Already active': 'Ya activo',
+  'Bonus balance': 'Saldo de bono',
+  'Bonus cancelled': 'Bono cancelado',
+  'Bonus claimed': 'Bono reclamado',
+  'Cancel bonus': 'Cancelar bono',
+  'Cancel bonus?': '¿Cancelar el bono?',
+  'Cancelled': 'Cancelado',
+  'Cancelling...': 'Cancelando...',
+  'Cashback': 'Cashback',
+  'Claim it before it expires.': 'Reclámalo antes de que caduque.',
+  'Claiming...': 'Reclamando...',
+  'Could not cancel the bonus': 'No se pudo cancelar el bono',
+  'Could not claim the bonus': 'No se pudo reclamar el bono',
+  'Could not load the bonuses': 'No se pudieron cargar los bonos',
+  'Deposit bonus': 'Bono de depósito',
+  'Expired': 'Caducado',
+  'Expires': 'Caduca',
+  'If you cancel the bonus, its balance and any winnings tied to it will be lost.': 'Si cancelas el bono, perderás su saldo y las ganancias vinculadas a él.',
+  'Keep bonus': 'Mantener bono',
+  'Log in to see your bonuses': 'Inicia sesión para ver tus bonos',
+  'Min. deposit': 'Depósito mín.',
+  'No deposit bonus': 'Bono sin depósito',
+  'Please try again in a moment.': 'Inténtalo de nuevo en unos momentos.',
+  'Promotion': 'Promoción',
+  'Sign up and claim': 'Regístrate y reclámalo',
+  'This invitation is for new players.': 'Esta invitación es para jugadores nuevos.',
+  'Valid for': 'Válido durante',
+  'View all promotions': 'Ver todas las promociones',
+  'View promotions': 'Ver promociones',
+  'Wagering progress': 'Progreso de apuesta',
+  'Wagering requirement': 'Requisito de apuesta',
+  'Welcome bonus': 'Bono de bienvenida',
+  'You already have an active bonus. Finish or cancel it to claim another one.': 'Ya tienes un bono activo. Complétalo o cancélalo para reclamar otro.',
+  'Your active bonus and your bonus history will appear here.': 'Aquí aparecerán tu bono activo y tu historial de bonos.',
+  'Your invitation': 'Tu invitación',
+  'bonus available': 'bono disponible',
+  'bonuses available': 'bonos disponibles',
+  'days': 'días',
+  'Promotion not available': 'Promoción no disponible',
+  'This invitation link is no longer valid or does not exist.': 'Este enlace de invitación ya no es válido o no existe.',
+  'Could not load this promotion': 'No se pudo cargar esta promoción',
   // Cajero (depósitos y retiradas)
   'A new card has been detected': 'Se ha detectado una tarjeta nueva',
   'Active card': 'Tarjeta activa',
@@ -445,8 +553,25 @@ const dictionary = {
 
 const LanguageContext = createContext(null)
 
-function translate(value, language) {
-  if (!value || language !== 'es') return value
+// Idiomas que esta app tiene traducidos. El sitio puede permitir más (fr, pt, it…),
+// pero solo se ofrecen los que existen aquí.
+const SUPPORTED_LANGUAGES = [
+  { code: 'es', label: 'Español' },
+  { code: 'en', label: 'English' },
+]
+const SUPPORTED_CODES = SUPPORTED_LANGUAGES.map((item) => item.code)
+const STORAGE_KEY = 'velora-language'
+
+/** "es_ES", "pt-BR", "fr" → "es", "pt", "fr". */
+const baseLanguage = (code) => String(code ?? '').trim().toLowerCase().split(/[_-]/)[0]
+
+function translate(value, language, overrides) {
+  if (!value) return value
+
+  // Textos editados en el backoffice: mandan sobre el diccionario (también en inglés).
+  if (overrides && typeof overrides[value] === 'string' && overrides[value]) return overrides[value]
+
+  if (language !== 'es') return value
 
   if (dictionary[value]) return dictionary[value]
 
@@ -463,23 +588,66 @@ function translate(value, language) {
 }
 
 export function LanguageProvider({ children }) {
-  const [language, setLanguageState] = useState(() => {
-    if (typeof window === 'undefined') return 'es'
-    return window.localStorage.getItem('velora-language') || 'es'
+  const { config } = useSiteConfig()
+  // Idioma elegido por el jugador (null = aún no ha elegido: manda el del sitio).
+  const [chosen, setChosen] = useState(() => {
+    if (typeof window === 'undefined') return null
+    return window.localStorage.getItem(STORAGE_KEY)
   })
+  const [overrides, setOverrides] = useState({ language: null, map: {} })
+
+  // Idiomas permitidos por el sitio (config.localization.languages) que esta app tiene.
+  const languages = useMemo(() => {
+    const allowed = config?.localization?.languages
+    if (!Array.isArray(allowed) || allowed.length === 0) return SUPPORTED_LANGUAGES
+    const bases = allowed.map(baseLanguage)
+    const list = SUPPORTED_LANGUAGES.filter((item) => bases.includes(item.code))
+    return list.length > 0 ? list : SUPPORTED_LANGUAGES
+  }, [config?.localization?.languages])
+
+  const codes = languages.map((item) => item.code)
+  const siteDefault = baseLanguage(config?.localization?.default_lang)
+  const defaultLanguage = codes.includes(siteDefault) ? siteDefault : codes.includes('es') ? 'es' : codes[0]
+  // Un idioma guardado que el sitio ya no ofrece deja de valer: se vuelve al del sitio.
+  const language = chosen && codes.includes(chosen) && SUPPORTED_CODES.includes(chosen) ? chosen : defaultLanguage
 
   const setLanguage = (nextLanguage) => {
-    setLanguageState(nextLanguage)
-    window.localStorage.setItem('velora-language', nextLanguage)
+    setChosen(nextLanguage)
+    window.localStorage.setItem(STORAGE_KEY, nextLanguage)
   }
+
+  // <html lang> = idioma en el que se pinta la página (lectores de pantalla, mayúsculas…).
+  useEffect(() => {
+    document.documentElement.lang = language
+  }, [language])
+
+  // Textos editados en el backoffice para el idioma activo.
+  useEffect(() => {
+    let active = true
+
+    fetchSiteTranslations(language)
+      .then((map) => {
+        if (active) setOverrides({ language, map })
+      })
+      .catch(() => {
+        // Sin textos del backoffice: se usa el diccionario de la app.
+      })
+
+    return () => {
+      active = false
+    }
+  }, [language])
+
+  const activeOverrides = overrides.language === language ? overrides.map : null
 
   const value = useMemo(
     () => ({
       language,
+      languages,
       setLanguage,
-      t: (text) => translate(text, language),
+      t: (text) => translate(text, language, activeOverrides),
     }),
-    [language],
+    [language, languages, activeOverrides],
   )
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>

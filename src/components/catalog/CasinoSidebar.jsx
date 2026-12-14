@@ -3,6 +3,7 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { sidebarNav } from '../../config/navigation'
 import { useBrands } from '../../hooks/useBrands'
 import { useLanguage } from '../../i18n/LanguageContext'
+import { useSiteNavigation } from '../../site/navigation'
 
 const itemClass = (active) =>
   [
@@ -24,7 +25,8 @@ function CasinoSidebar({ brands: providedBrands }) {
   const hasBrandsProp = Array.isArray(providedBrands)
   const { brands: fetchedBrands } = useBrands('casino', { enabled: !hasBrandsProp })
   const brands = hasBrandsProp ? providedBrands : fetchedBrands
-  const items = sidebarNav.map((item) =>
+  const { isSectionActive } = useSiteNavigation()
+  const items = sidebarNav.filter((item) => isSectionActive(item.section)).map((item) =>
     item.label === 'Lobby' ? { ...item, to: '/casino' } : item,
   )
 

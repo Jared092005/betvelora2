@@ -1,6 +1,32 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../../i18n/LanguageContext'
 
+// Portada del juego; si no llega o falla, sus iniciales (nunca un icono de imagen rota).
+function WinnerThumb({ image, game }) {
+  const [failed, setFailed] = useState(false)
+
+  if (!image || failed) {
+    return (
+      <span
+        aria-hidden="true"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-gradient-to-br from-[#1b1b24] to-[#0d0d12] text-[11px] font-black text-white/40"
+      >
+        {game?.slice(0, 2).toUpperCase()}
+      </span>
+    )
+  }
+
+  return (
+    <img
+      src={image}
+      alt=""
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className="h-9 w-9 shrink-0 rounded-lg border border-white/10 object-cover transition-transform group-hover:scale-105"
+    />
+  )
+}
+
 function TopWinners({ items = [], loading = false }) {
   const { t } = useLanguage()
   const scrollRef = useRef(null)
@@ -87,7 +113,7 @@ function TopWinners({ items = [], loading = false }) {
         >
           {items.length > 0 ? items.map((winner) => (
           <div
-            key={`${winner.id}-${winner.game}`}
+            key={winner.key}
             className="group w-[85%] shrink-0 snap-start cursor-pointer rounded-2xl border border-white/[0.08] bg-[#121318] p-4 shadow-lg transition-all duration-200 hover:border-red-600/40 hover:shadow-red-950/20 sm:w-[48%] lg:w-[32%] xl:w-[23.5%]"
           >
             <div className="mb-2 flex items-center justify-between text-xs text-zinc-400">
@@ -95,19 +121,16 @@ function TopWinners({ items = [], loading = false }) {
                 <svg className="h-3.5 w-3.5 text-zinc-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
-                <span className="font-medium text-zinc-300">{winner.id}</span>
+                {/* Siempre enmascarado (utils/winners.js → maskPlayerId): nunca el ID completo. */}
+                <span className="font-medium text-zinc-300">{winner.player}</span>
               </span>
               <span className="text-[11px] text-zinc-400">{winner.time}</span>
             </div>
 
-            <div className="mb-3 text-lg font-black tracking-tight text-white">€ {winner.amount}</div>
+            <div className="mb-3 text-lg font-black tracking-tight text-white">{winner.amount}</div>
 
             <div className="flex items-center space-x-3 border-t border-white/[0.05] pt-2">
-              <img
-                src={winner.image}
-                alt={winner.game}
-                className="h-9 w-9 rounded-lg border border-white/10 object-cover transition-transform group-hover:scale-105"
-              />
+              <WinnerThumb image={winner.image} game={winner.game} />
               <div>
                 <div className="text-xs font-bold text-white transition-colors group-hover:text-red-400">{winner.game}</div>
                 <div className="text-[11px] text-zinc-400">{winner.provider}</div>

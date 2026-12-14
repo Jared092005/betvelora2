@@ -1,5 +1,7 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
+import { peekCache } from '../api/cache'
+import { fetchSiteCurrency } from '../api/site'
 import { useAuth } from '../auth/AuthContext'
 import { useLanguage } from '../i18n/LanguageContext'
 import { currencyCode, formatMoney } from '../utils/money'
@@ -10,6 +12,26 @@ function hasAmount(value) {
   return value !== undefined && value !== null && value !== '' && Number.isFinite(Number(value))
 }
 
+/** Moneda del sitio (para invitados); '' mientras no se sabe. */
+function useSiteCurrency(enabled) {
+  const [currency, setCurrency] = useState(() => peekCache('site:currency') ?? '')
+
+  useEffect(() => {
+    if (!enabled) return undefined
+    let active = true
+    fetchSiteCurrency()
+      .then((code) => {
+        if (active) setCurrency(code)
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [enabled])
+
+  return currency
+}
+
 /**
  * Saldo del jugador a partir de GET /my-profile (API.md, modelo `Profile`).
  * `format(amount)` respeta la moneda y los decimales del perfil, y devuelve "—"
@@ -18,9 +40,11 @@ function hasAmount(value) {
 export function useBalance() {
   const { user } = useAuth()
   const { language } = useLanguage()
+  // Sin perfil (invitado) los importes se muestran en la moneda del sitio.
+  const siteCurrency = useSiteCurrency(!user?.Currency)
 
   return useMemo(() => {
-    const currency = user?.Currency
+    const currency = user?.Currency || siteCurrency || null
     const format = (amount) => (hasAmount(amount) ? formatMoney(amount, currency, language) : EMPTY)
 
     return {
@@ -34,7 +58,7 @@ export function useBalance() {
       isEmpty: hasAmount(user?.LocalBalance) && Number(user.LocalBalance) <= 0,
       format,
     }
-  }, [user, language])
+  }, [user, language, siteCurrency])
 }
 
 /**

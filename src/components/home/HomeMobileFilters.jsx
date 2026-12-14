@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 
 import { homeCategories } from '../../config/navigation'
+import { useSiteNavigation } from '../../site/navigation'
 import { useBrands } from '../../hooks/useBrands'
 import { useLanguage } from '../../i18n/LanguageContext'
 import DraggableCarousel from '../ui/DraggableCarousel'
@@ -10,6 +11,7 @@ const chipClass =
 
 function HomeMobileFilters() {
   const { t } = useLanguage()
+  const { isSectionActive } = useSiteNavigation()
   const { brands } = useBrands(null)
 
   return (
@@ -19,7 +21,7 @@ function HomeMobileFilters() {
           {t('Categories')}
         </h2>
         <DraggableCarousel>
-          {homeCategories.map((category) => (
+          {homeCategories.filter((category) => isSectionActive(category.section)).map((category) => (
             <Link key={category.label} to={category.to} className={chipClass}>
               {t(category.label)}
             </Link>

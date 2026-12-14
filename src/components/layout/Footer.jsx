@@ -2,10 +2,17 @@ import { Link } from 'react-router-dom'
 
 import { footerLinks } from '../../config/navigation'
 import { useLanguage } from '../../i18n/LanguageContext'
+import { useSiteConfig } from '../../site/SiteConfigContext'
 import Logo from '../ui/Logo'
 
 function Footer() {
   const { t } = useLanguage()
+  const { config } = useSiteConfig()
+  // Métodos de pago activos del sitio (config.payment_methods del backoffice).
+  const paymentMethods = Array.isArray(config?.payment_methods)
+    ? config.payment_methods.filter((method) => method?.name && (method.deposit || method.withdrawal))
+    : []
+
   return (
     <footer
       className="relative z-10 w-full shrink-0 border-t border-white/[0.08] bg-[#050508] font-sans text-zinc-400"
@@ -32,19 +39,23 @@ function Footer() {
           </ul>
         </div>
 
-        <div className="w-full border-t border-white/10" />
+        {paymentMethods.length > 0 && (
+          <>
+            <div className="w-full border-t border-white/10" />
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="rounded-lg border border-white/20 bg-white/[0.02] px-3.5 py-1.5 text-xs text-zinc-300">
-            Alp-Pay (Transferencia local LatAm)
-          </span>
-          <span className="rounded-lg border border-white/20 bg-white/[0.02] px-3.5 py-1.5 text-xs text-zinc-300">
-            Alp-Pay (Tarjeta 3DS)
-          </span>
-          <span className="rounded-lg border border-white/20 bg-white/[0.02] px-3.5 py-1.5 text-xs text-zinc-300">
-            Bank Transfer
-          </span>
-        </div>
+            <ul className="flex flex-wrap items-center gap-2.5" aria-label={t('Payment methods')}>
+              {paymentMethods.map((method) => (
+                <li
+                  key={method.key ?? method.name}
+                  className="flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.02] px-3.5 py-1.5 text-xs text-zinc-300"
+                >
+                  {method.logo && <img src={method.logo} alt="" className="h-4 w-auto" loading="lazy" />}
+                  {method.name}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
 
         <div className="space-y-2.5 pt-1 text-xs text-zinc-400">
           <div className="flex items-center space-x-1.5 text-zinc-400">

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../../auth/AuthContext'
 import { useLibrary } from '../../library/LibraryContext'
 import { useBalance, useProfileRefresh } from '../../hooks/useBalance'
+import { usePlayerBonuses } from '../../hooks/useBonuses'
 import { useLanguage } from '../../i18n/LanguageContext'
 
 function displayName(user) {
@@ -29,6 +30,10 @@ function Dashboard() {
   const { user, refreshProfile } = useAuth()
   const balance = useBalance()
   const { favoriteCount, favoritesReady } = useLibrary()
+  const bonuses = usePlayerBonuses()
+  const activeBonus = bonuses.activeBonus
+  const claimable = bonuses.campaigns.filter((campaign) => !campaign.already_active).length
+  const bonusProgress = Math.min(100, Math.max(0, Number(activeBonus?.wagering_percent) || 0))
   const [refreshing, setRefreshing] = useState(false)
   const [refreshError, setRefreshError] = useState(false)
   const name = displayName(user)
@@ -116,12 +121,46 @@ function Dashboard() {
           </div>
         </section>
 
-        <EmptyCard
-          icon="fa-solid fa-gift"
-          iconClass="bg-amber-950/50 text-amber-400"
-          title={t('No promotions yet')}
-          text={t('Offers aimed at your account will show up here.')}
-        />
+        {activeBonus || claimable > 0 ? (
+          <section className="flex min-h-[280px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#111215] p-6 text-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-amber-950/50 text-amber-400">
+              <i className="fa-solid fa-gift text-2xl" aria-hidden="true" />
+            </span>
+            {activeBonus ? (
+              <>
+                <p className="mt-5 text-[10px] font-bold uppercase tracking-widest text-emerald-300">{t('Active bonus')}</p>
+                <h2 className="mt-1 text-lg font-bold text-white">{activeBonus.campaign_name || t('Promotion')}</h2>
+                {Number(activeBonus.wagering_required) > 0 && (
+                  <div className="mt-4 w-full max-w-xs">
+                    <div className="h-2 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
+                      <div className="h-full rounded-full bg-emerald-400" style={{ width: `${bonusProgress}%` }} />
+                    </div>
+                    <p className="mt-1 text-[11px] text-zinc-400">
+                      {t('Wagering progress')}: {Math.round(bonusProgress)}%
+                    </p>
+                  </div>
+                )}
+              </>
+            ) : (
+              <>
+                <h2 className="mt-5 text-lg font-bold text-white">
+                  {claimable} {claimable === 1 ? t('bonus available') : t('bonuses available')}
+                </h2>
+                <p className="mt-2 max-w-xs text-xs leading-relaxed text-zinc-400">{t('Claim it before it expires.')}</p>
+              </>
+            )}
+            <Link to="/account/promotions" className="account-btn-primary mt-5">
+              {t('View promotions')}
+            </Link>
+          </section>
+        ) : (
+          <EmptyCard
+            icon="fa-solid fa-gift"
+            iconClass="bg-amber-950/50 text-amber-400"
+            title={t('No promotions yet')}
+            text={t('Offers aimed at your account will show up here.')}
+          />
+        )}
 
         <EmptyCard
           icon="fa-solid fa-gamepad"

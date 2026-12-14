@@ -6,9 +6,9 @@ import { loginPathFor } from '../../auth/redirect'
 import { useBrands } from '../../hooks/useBrands'
 import { useGames } from '../../hooks/useGames'
 import { usePlayerGames } from '../../hooks/usePlayerGames'
+import { useRecentWinners } from '../../hooks/useRecentWinners'
 import { useLanguage } from '../../i18n/LanguageContext'
 import { useLibrary } from '../../library/LibraryContext'
-import { buildTopWinners } from '../../utils/winners'
 import GamesCatalog from '../games/GamesCatalog'
 import InfiniteScroll from '../ui/InfiniteScroll'
 import CatalogMobileFilters from './CatalogMobileFilters'
@@ -43,6 +43,8 @@ function CatalogPage({
   const { t } = useLanguage()
   const { guestFavorites, isFavorite } = useLibrary()
   const { isAuthenticated } = useAuth()
+  // Ganadores reales del sitio; sin endpoint o sin datos, el banner no aparece.
+  const recentWinners = useRecentWinners()
   const location = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
   const filterKey = searchParams.get('filter') || filters[0]?.key || 'all'
@@ -141,8 +143,6 @@ function CatalogPage({
       ? { loading: false, error: null, hasMore: false, loadMore: () => {}, reload: () => {} }
       : { loading, error, hasMore, loadMore, reload }
 
-  const topWinners = isLocal ? [] : buildTopWinners(games)
-
   const emptyTitle = guestNeedsLogin
     ? 'Log in to see your games'
     : localList === 'favorites'
@@ -196,7 +196,7 @@ function CatalogPage({
 
       <main className="min-w-0 flex-1 px-4 py-6 lg:px-8" data-purpose="catalog-page">
         <div className="mx-auto max-w-7xl space-y-8">
-          <TopWinners items={topWinners} loading={!isLocal && loading} />
+          {!isLocal && <TopWinners items={recentWinners.winners} loading={recentWinners.loading} />}
 
           <section>
             <div className="mb-6 flex flex-col gap-4 pt-2 md:flex-row md:items-center md:justify-between">

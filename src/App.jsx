@@ -1,6 +1,9 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
+import { useAuth } from './auth/AuthContext'
+import { loginPathFor } from './auth/redirect'
 import RequireAuth from './components/auth/RequireAuth'
+import LoadingSpinner from './components/spinners/LoadingSpinner'
 import Layout from './components/layout/Layout'
 import Game from './pages/Game'
 import AccountLayout from './pages/account/AccountLayout'
@@ -24,6 +27,8 @@ import Login from './pages/auth/Login'
 import Register from './pages/auth/Register'
 import ResetPassword from './pages/auth/ResetPassword'
 import Virtual from './pages/Virtual'
+import { useSiteFeatures } from './hooks/useSiteFeatures'
+import { HOME_ALT_ROUTE, useSiteNavigation } from './site/navigation'
 
 // Conserva la query (?next=, ?ref=, ?invite=…) al pasar de /auth/x a /x.
 function LegacyAuthRedirect({ to }) {
@@ -31,11 +36,40 @@ function LegacyAuthRedirect({ to }) {
   return <Navigate to={`${to}${search}`} replace />
 }
 
+// "/" abre la sección que el backoffice marca como inicio (config.menu.home);
+// el lobby sigue disponible en /home.
+function HomeEntry() {
+  const { openingRoute } = useSiteNavigation()
+  return openingRoute ? <Navigate to={openingRoute} replace /> : <Home />
+}
+
+// Sitio privado (config.features.access.private_site): sin sesión solo se ve el
+// login. Promociones queda abierta para que funcionen los enlaces de invitación.
+const PUBLIC_WHEN_PRIVATE = ['/promotions']
+
+function PrivateSiteGuard({ children }) {
+  const { features } = useSiteFeatures()
+  const { status, user } = useAuth()
+  const location = useLocation()
+
+  if (!features.access.private_site || PUBLIC_WHEN_PRIVATE.includes(location.pathname)) return children
+  if (status === 'checking' && !user) return <LoadingSpinner className="min-h-screen" />
+  if (status === 'guest') return <Navigate to={loginPathFor(location)} replace />
+  return children
+}
+
 function App() {
   return (
     <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<Home />} />
+      <Route
+        element={
+          <PrivateSiteGuard>
+            <Layout />
+          </PrivateSiteGuard>
+        }
+      >
+        <Route index element={<HomeEntry />} />
+        <Route path={HOME_ALT_ROUTE.slice(1)} element={<Home />} />
         <Route path="casino" element={<Casino />} />
         <Route path="casino-live" element={<CasinoLive />} />
         <Route path="crash-games" element={<CrashGames />} />

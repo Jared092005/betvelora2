@@ -1,0 +1,92 @@
+import { useMemo } from 'react'
+
+import { useSiteConfig } from './SiteConfigContext'
+
+// Menú del jugador configurado en el backoffice (config.menu = { order, hidden, home }),
+// con las mismas reglas que el frontend oficial (frontend/src/site/menu.js):
+// - una entrada solo existe si su sección está activa en `config.structure`;
+// - `order` reordena, `hidden` oculta y `home` elige qué abre "/".
+// Sin configuración (cargando o error) se usa el menú por defecto, completo.
+
+export const MENU_KEYS = ['home', 'casino', 'live', 'poker', 'virtual', 'betting', 'bonus']
+
+/** Sección de `structure` que activa cada entrada (sin sección = siempre visible). */
+export const MENU_SECTIONS = {
+  casino: 'casino',
+  live: 'casino_live',
+  crash: 'crash',
+  poker: 'poker',
+  virtual: 'virtual',
+  scratch: 'scratch',
+  betting: 'betting',
+}
+
+/** Rutas de esta app. `betting` aún no tiene página propia, así que no se enlaza. */
+export const MENU_ROUTES = {
+  home: '/',
+  casino: '/casino',
+  live: '/casino-live',
+  crash: '/crash-games',
+  poker: '/poker',
+  virtual: '/virtual',
+  bonus: '/promotions',
+}
+
+/** Dirección del lobby cuando "/" abre otra sección marcada como inicio. */
+export const HOME_ALT_ROUTE = '/home'
+
+export function normalizeMenu(raw) {
+  const menu = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}
+  const order = []
+
+  ;(Array.isArray(menu.order) ? menu.order : []).forEach((key) => {
+    if (MENU_KEYS.includes(key) && !order.includes(key)) order.push(key)
+  })
+  MENU_KEYS.forEach((key) => {
+    if (!order.includes(key)) order.push(key)
+  })
+
+  const home = MENU_KEYS.includes(menu.home) ? menu.home : 'home'
+  const hidden = (Array.isArray(menu.hidden) ? menu.hidden : []).filter((key) => MENU_KEYS.includes(key) && key !== home)
+
+  return { order, hidden, home }
+}
+
+/**
+ * - isSectionActive(section): si una sección del lobby está activa en el sitio.
+ * - visibleKeys: entradas del menú principal, en el orden del backoffice.
+ * - openingRoute: ruta que debe abrir "/" (null = el lobby).
+ * - homeRoute: dirección del lobby ("/" o "/home" si "/" abre otra sección).
+ */
+export function useSiteNavigation() {
+  const { config } = useSiteConfig()
+
+  return useMemo(() => {
+    const structure = config?.structure && typeof config.structure === 'object' ? config.structure : null
+    const isSectionActive = (section) => !section || !structure || section in structure
+    const isKeyActive = (key) => isSectionActive(MENU_SECTIONS[key])
+    const menu = normalizeMenu(config?.menu)
+
+    // "crash" no es una entrada del menú del backoffice: va justo después de "live".
+    const order = []
+    menu.order.forEach((key) => {
+      order.push(key)
+      if (key === 'live') order.push('crash')
+    })
+    if (!order.includes('crash')) order.push('crash')
+
+    const visibleKeys = order.filter((key) => MENU_ROUTES[key] && isKeyActive(key) && !menu.hidden.includes(key))
+
+    const openingRoute =
+      menu.home !== 'home' && menu.home !== 'bonus' && isKeyActive(menu.home) && MENU_ROUTES[menu.home]
+        ? MENU_ROUTES[menu.home]
+        : null
+
+    return {
+      isSectionActive,
+      visibleKeys,
+      openingRoute,
+      homeRoute: openingRoute ? HOME_ALT_ROUTE : '/',
+    }
+  }, [config])
+}

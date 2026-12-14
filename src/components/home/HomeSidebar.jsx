@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { homeCategories } from '../../config/navigation'
+import { useSiteNavigation } from '../../site/navigation'
 import { useBrands } from '../../hooks/useBrands'
 import { useLanguage } from '../../i18n/LanguageContext'
 import ProviderListSkeleton from '../skeletons/ProviderListSkeleton'
 
 function HomeSidebar() {
   const { t } = useLanguage()
+  const { isSectionActive } = useSiteNavigation()
   const { brands, loading } = useBrands(null)
   const [providerQuery, setProviderQuery] = useState('')
   const term = providerQuery.trim().toLowerCase()
@@ -22,7 +24,7 @@ function HomeSidebar() {
         <div data-purpose="sidebar-categories">
           <h2 className="mb-3 px-3 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-400">{t('Categories')}</h2>
           <nav className="space-y-1">
-            {homeCategories.map((category) => (
+            {homeCategories.filter((category) => isSectionActive(category.section)).map((category) => (
               <Link
                 key={t(category.label)}
                 to={category.to}

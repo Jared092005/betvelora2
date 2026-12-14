@@ -5,6 +5,8 @@ import { useAuth } from '../../auth/AuthContext'
 import { useLogoutConfirm } from '../../auth/LogoutConfirm'
 import { mainNav } from '../../config/navigation'
 import { useBalance } from '../../hooks/useBalance'
+import { useUnreadMessages } from '../../hooks/useUnreadMessages'
+import { useSiteNavigation } from '../../site/navigation'
 import { useLanguage } from '../../i18n/LanguageContext'
 import Logo from '../ui/Logo'
 
@@ -28,9 +30,19 @@ function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [languageOpen, setLanguageOpen] = useState(false)
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false)
-  const { language, setLanguage, t } = useLanguage()
+  const { language, languages, setLanguage, t } = useLanguage()
+  const { visibleKeys, homeRoute } = useSiteNavigation()
+  // Menú principal en el orden y con las secciones que marca el backoffice.
+  const navItems = visibleKeys
+    .map((key) => mainNav.find((item) => item.key === key))
+    .filter(Boolean)
+    .map((item) => (item.key === 'home' ? { ...item, to: homeRoute } : item))
   const { isAuthenticated } = useAuth()
   const balance = useBalance()
+  const unreadMessages = useUnreadMessages()
+  const unreadLabel = unreadMessages > 99 ? '99+' : String(unreadMessages)
+  const messagesLabel =
+    unreadMessages > 0 ? `${t('Messages')} (${unreadMessages} ${t('unread')})` : t('Messages')
   const { requestLogout } = useLogoutConfirm()
   const navRef = useRef(null)
   const dragRef = useRef({ dragging: false, startX: 0, scrollLeft: 0, moved: false })
@@ -115,7 +127,7 @@ function Header() {
               className="no-scrollbar flex min-w-0 flex-1 cursor-grab select-none items-center space-x-0.5 overflow-x-auto active:cursor-grabbing"
               data-purpose="main-nav"
             >
-              {mainNav.map((item) => (
+              {navItems.map((item) => (
                 <NavLink key={item.to} to={item.to} end={item.end} className={desktopLinkClass} draggable={false}>
                   {({ isActive }) => (
                     <>
@@ -135,11 +147,19 @@ function Header() {
           {isAuthenticated && (
             <Link
               to="/account/messages"
-              aria-label="Mensajes"
+              aria-label={messagesLabel}
+              title={messagesLabel}
               className="relative hidden h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-300 transition duration-150 hover:bg-white/[0.08] hover:text-white lg:flex"
             >
               <i className="fa-regular fa-envelope text-sm" aria-hidden="true" />
-              <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-velora-ruby ring-2 ring-[#070709]" />
+              {unreadMessages > 0 && (
+                <span
+                  className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-velora-red px-1 text-[9px] font-bold leading-none text-white ring-2 ring-velora-black"
+                  aria-hidden="true"
+                >
+                  {unreadLabel}
+                </span>
+              )}
             </Link>
           )}
 
@@ -197,10 +217,7 @@ function Header() {
                 aria-label="Idioma"
                 className="absolute right-0 top-full z-50 mt-2 w-40 overflow-hidden rounded-xl border border-white/10 bg-[#121318] p-1 shadow-2xl"
               >
-                {[
-                  { code: 'es', label: 'Español' },
-                  { code: 'en', label: 'English' },
-                ].map((option) => (
+                {languages.map((option) => (
                   <button
                     key={option.code}
                     type="button"
@@ -298,7 +315,7 @@ function Header() {
           </div>
 
           <nav className="flex flex-col space-y-2 py-6">
-            {mainNav.map((item) => (
+            {navItems.map((item) => (
               <NavLink key={item.to} to={item.to} end={item.end} className={mobileLinkClass} onClick={closeMenu}>
                 <i className={`${item.icon} w-4 text-center`} aria-hidden="true" />
                 <span>{t(item.label)}</span>
@@ -322,6 +339,11 @@ function Header() {
               >
                 <i className="fa-regular fa-envelope w-4 text-center" aria-hidden="true" />
                 <span>{t('Messages')}</span>
+                {unreadMessages > 0 && (
+                  <span className="ml-auto rounded-full bg-velora-red px-2 py-0.5 text-[10px] font-bold tracking-normal text-white">
+                    {unreadLabel}
+                  </span>
+                )}
               </Link>
             )}
             {isAuthenticated && (
@@ -353,36 +375,25 @@ function Header() {
 
             {languageMenuOpen && (
               <div className="ml-7 flex gap-2 pb-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLanguage('es')
-                    setLanguageMenuOpen(false)
-                  }}
-                  className={
-                    language === 'es'
-                      ? 'flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#d91528] px-3 py-2 text-xs font-semibold text-white'
-                      : 'flex flex-1 items-center justify-center gap-2 rounded-lg border border-white/10 text-xs font-semibold text-zinc-300 transition hover:bg-white/5 hover:text-white'
-                  }
-                >
-                  <i className="fa-solid fa-globe" aria-hidden="true" />
-                  Español
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLanguage('en')
-                    setLanguageMenuOpen(false)
-                  }}
-                  className={
-                    language === 'en'
-                      ? 'flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#d91528] px-3 py-2 text-xs font-semibold text-white'
-                      : 'flex flex-1 items-center justify-center gap-2 rounded-lg border border-white/10 text-xs font-semibold text-zinc-300 transition hover:bg-white/5 hover:text-white'
-                  }
-                >
-                  <i className="fa-solid fa-globe" aria-hidden="true" />
-                  English
-                </button>
+                {languages.map((option) => (
+                  <button
+                    key={option.code}
+                    type="button"
+                    onClick={() => {
+                      setLanguage(option.code)
+                      setLanguageMenuOpen(false)
+                    }}
+                    aria-pressed={language === option.code}
+                    className={
+                      language === option.code
+                        ? 'flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#d91528] px-3 py-2 text-xs font-semibold text-white'
+                        : 'flex flex-1 items-center justify-center gap-2 rounded-lg border border-white/10 text-xs font-semibold text-zinc-300 transition hover:bg-white/5 hover:text-white'
+                    }
+                  >
+                    <i className="fa-solid fa-globe" aria-hidden="true" />
+                    {option.label}
+                  </button>
+                ))}
               </div>
             )}
           </nav>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 
 import { useLanguage } from '../../i18n/LanguageContext'
+import { useSiteNavigation } from '../../site/navigation'
 
 /**
  * MobileNavDrawer — barra de navegación inferior para móvil y tablet.
@@ -11,16 +12,21 @@ import { useLanguage } from '../../i18n/LanguageContext'
  *
  * Solo se muestra por debajo de `lg` (1024px); en escritorio manda el Header.
  */
-const navItems = [
-  { label: 'Home', to: '/', icon: 'fa-house', end: true },
-  { label: 'Casino', to: '/casino', icon: 'fa-dice' },
-  { label: 'Live', to: '/casino-live', icon: 'fa-video' },
-  { label: 'Crash', to: '/crash-games', icon: 'fa-rocket' },
-  { label: 'Virtual', to: '/virtual', icon: 'fa-gamepad' },
+const allNavItems = [
+  { label: 'Home', to: '/', icon: 'fa-house', end: true, home: true },
+  { label: 'Casino', to: '/casino', icon: 'fa-dice', section: 'casino' },
+  { label: 'Live', to: '/casino-live', icon: 'fa-video', section: 'casino_live' },
+  { label: 'Crash', to: '/crash-games', icon: 'fa-rocket', section: 'crash' },
+  { label: 'Virtual', to: '/virtual', icon: 'fa-gamepad', section: 'virtual' },
 ]
 
 export default function MobileNavDrawer() {
   const { t } = useLanguage()
+  const { isSectionActive, homeRoute } = useSiteNavigation()
+  // Solo las secciones activas en el sitio (config.structure del backoffice).
+  const navItems = allNavItems
+    .filter((item) => isSectionActive(item.section))
+    .map((item) => (item.home ? { ...item, to: homeRoute } : item))
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {

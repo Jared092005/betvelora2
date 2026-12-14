@@ -1,17 +1,53 @@
-const PLAYER_IDS = ['ID #8***0', 'ID #1***9', 'ID #6***2', 'ID #3***5', 'ID #9***1', 'ID #2***7', 'ID #5***4', 'ID #7***8']
-const TIMES = ['12 min ago', '35 min ago', '1 hour ago', '2 hours ago', '3 hours ago', '4 hours ago', '5 hours ago', '6 hours ago']
-const AMOUNTS = [148200, 95400, 68750, 52100, 47900, 39250, 31400, 24800]
+// Ganadores para el banner "Ganadores del mes".
+//
+// Nada de datos de ejemplo: los datos salen de api/winners.js (endpoint configurable
+// con VITE_WINNERS_PATH). Aquí solo se da formato, y el jugador SIEMPRE se enmascara.
 
-export function buildTopWinners(games = [], limit = 8) {
-  return games.slice(0, limit).map((game, index) => ({
-    id: PLAYER_IDS[index % PLAYER_IDS.length],
-    time: TIMES[index % TIMES.length],
-    amount: AMOUNTS[index % AMOUNTS.length].toLocaleString('en-US', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    }),
-    game: game.name,
-    provider: game.provider,
-    image: game.image,
-  }))
+/**
+ * ID de jugador enmascarado: solo el primer y el último carácter ("ID #8***0").
+ * Con 2 caracteres o menos no se muestra nada del ID.
+ */
+export function maskPlayerId(id) {
+  const value = String(id ?? '').trim()
+  if (value.length <= 2) return 'ID #***'
+  return `ID #${value[0]}***${value[value.length - 1]}`
+}
+
+/** "hace 12 min", "hace 3 h"… en el idioma activo. */
+export function timeAgo(value, language = 'es') {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return ''
+
+  const seconds = Math.round((date.getTime() - Date.now()) / 1000)
+  const units = [
+    ['day', 86400],
+    ['hour', 3600],
+    ['minute', 60],
+  ]
+  const format = new Intl.RelativeTimeFormat(language, { numeric: 'auto', style: 'short' })
+
+  for (const [unit, size] of units) {
+    if (Math.abs(seconds) >= size) return format.format(Math.round(seconds / size), unit)
+  }
+
+  return format.format(0, 'minute')
+}
+
+/**
+ * Ganancia de la API → tarjeta del banner. Campos como los de /player-games/wins
+ * (Name, Logo, Amount, Currency, Date, GameId) más el jugador (PlayerId / UserId /
+ * Player), que siempre se enmascara. Nunca se usa el nombre de usuario ni el Id de
+ * la propia ganancia como si fuera el del jugador.
+ */
+export function toWinnerCard(win, { language, formatAmount }) {
+  return {
+    key: `${win.Id ?? win.GameId}-${win.Date}`,
+    player: maskPlayerId(win.PlayerId ?? win.UserId ?? win.Player ?? null),
+    time: timeAgo(win.Date, language),
+    amount: formatAmount(win.Amount, win.Currency),
+    game: win.Name ?? win.Game?.Name ?? '',
+    provider: win.Provider ?? win.GameBrand?.Name ?? '',
+    image: win.Logo ?? win.Game?.Logo ?? '',
+    gameId: win.GameId ?? win.Game?.Id ?? null,
+  }
 }

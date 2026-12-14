@@ -67,7 +67,7 @@ function RecentPayments({ type, title, limit = 5, refreshKey = 0 }) {
             return (
               <li key={tx.Id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 sm:px-7">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-white">{tx.PaymentMethod || t(type === 'withdrawal' ? 'Withdrawal' : 'Deposit')}</p>
+                  <p className="truncate text-sm font-semibold text-white">{tx.PaymentMethod || t(type === 'withdrawal' ? 'Withdrawal transaction' : 'Deposit transaction')}</p>
                   <p className="text-[11px] text-zinc-500">{formatDate(tx.CreatedAt, language)}</p>
                 </div>
                 <div className="flex items-center gap-3">
