@@ -135,6 +135,12 @@ function Login() {
           {submitting ? t('Logging in...') : t('Enter the lobby')}
         </button>
 
+        <p className="text-center text-xs text-zinc-400">
+          <Link to="/verify-email" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">
+            {t("Didn't receive the verification email?")}
+          </Link>
+        </p>
+
         <p className="text-center text-xs leading-relaxed text-zinc-400">
           By entering, you confirm you are 18+ and agree to our{' '}
           <span className="text-red-400">Terms of Service</span> and{' '}

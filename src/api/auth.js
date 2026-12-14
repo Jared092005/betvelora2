@@ -46,3 +46,13 @@ export function resetPasswordRequest({ token, password, passwordConfirmation }) 
 export function fetchProfile({ signal } = {}) {
   return request('/my-profile', { signal })
 }
+
+/** POST /auth/verify-email — con el token del enlace que llega por email. */
+export function verifyEmailRequest(token) {
+  return request('/auth/verify-email', { method: 'POST', auth: false, json: { token } })
+}
+
+/** POST /auth/resend-verification — la respuesta es genérica exista o no la cuenta. */
+export function resendVerificationRequest(email) {
+  return request('/auth/resend-verification', { method: 'POST', auth: false, json: { email } })
+}

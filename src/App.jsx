@@ -26,6 +26,7 @@ import Promotions from './pages/Promotions'
 import Login from './pages/auth/Login'
 import Register from './pages/auth/Register'
 import ResetPassword from './pages/auth/ResetPassword'
+import VerifyEmail from './pages/auth/VerifyEmail'
 import Virtual from './pages/Virtual'
 import { useSiteFeatures } from './hooks/useSiteFeatures'
 import { HOME_ALT_ROUTE, useSiteNavigation } from './site/navigation'
@@ -109,7 +110,9 @@ function App() {
       <Route path="register" element={<Register />} />
       <Route path="reset-password" element={<ResetPassword />} />
       {/* Rutas del frontend anterior: los emails del backend pueden enlazar aquí. */}
+      <Route path="verify-email" element={<VerifyEmail />} />
       <Route path="auth/reset-password" element={<ResetPassword />} />
+      <Route path="auth/verify-email" element={<VerifyEmail />} />
       <Route path="auth/forgot-password" element={<LegacyAuthRedirect to="/reset-password" />} />
       <Route path="auth/login" element={<LegacyAuthRedirect to="/login" />} />
       <Route path="auth/register" element={<LegacyAuthRedirect to="/register" />} />
