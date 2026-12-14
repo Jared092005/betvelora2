@@ -15,7 +15,6 @@ function ConfirmDialog({
   description,
   confirmLabel,
   cancelLabel,
-  icon = 'fa-solid fa-arrow-right-from-bracket',
   onConfirm,
   onCancel,
 }) {
@@ -88,9 +87,7 @@ function ConfirmDialog({
         aria-describedby={description ? descriptionId : undefined}
         className="relative w-full max-w-sm rounded-2xl border border-white/10 bg-[#121318] p-6 text-center shadow-2xl transition duration-200 starting:scale-95 starting:opacity-0 sm:p-8"
       >
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-red-500/30 bg-red-950/40 text-velora-red">
-          <i className={`${icon} text-xl`} aria-hidden="true" />
-        </span>
+        
 
         <h2 id={titleId} className="mt-5 text-lg font-black uppercase tracking-wide text-white">
           {title}

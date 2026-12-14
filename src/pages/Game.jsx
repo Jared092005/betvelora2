@@ -1,21 +1,48 @@
 ﻿import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 
+import { useAuth } from '../auth/AuthContext'
+import { loginPathFor } from '../auth/redirect'
 import GameSection from '../components/home/GameSection'
 import LoadingSpinner from '../components/spinners/LoadingSpinner'
 import { useGame } from '../hooks/useGame'
+import { useBalance, useProfileRefresh } from '../hooks/useBalance'
 import { useGames } from '../hooks/useGames'
 import { useLanguage } from '../i18n/LanguageContext'
 import { useLibrary } from '../library/LibraryContext'
 
+// Mientras se está en la pantalla de juego el saldo cambia con cada jugada:
+// se refresca más a menudo que en el resto de la app (mismo criterio que frontend/).
+const GAME_BALANCE_REFRESH_MS = 20 * 1000
+
 function BalancePill({ t, className = '' }) {
+  const { isAuthenticated } = useAuth()
+  const balance = useBalance()
+  const location = useLocation()
+
+  if (!isAuthenticated) {
+    return (
+      <Link
+        to={loginPathFor(location)}
+        className={`whitespace-nowrap rounded-full bg-gradient-to-r from-[#d91528] to-[#b30e1f] px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-white shadow-md shadow-red-950/60 transition duration-200 hover:brightness-110 sm:text-xs ${className}`}
+      >
+        {t('Login')}
+      </Link>
+    )
+  }
+
   return (
     <div
       className={`flex items-center rounded-full border border-white/10 bg-[#101015] py-1 pl-2.5 pr-1 shadow-inner sm:pl-3.5 ${className}`}
     >
       <div className="mr-2 flex items-center space-x-1.5 sm:mr-3 sm:space-x-2">
         <i className="fa-solid fa-wallet text-xs text-zinc-300" aria-hidden="true" />
-        <span className="whitespace-nowrap text-[11px] font-bold tracking-wide text-white sm:text-xs">0.00 €</span>
+        <span
+          className={`whitespace-nowrap text-[11px] font-bold tracking-wide sm:text-xs ${balance.isEmpty ? 'text-red-300' : 'text-white'}`}
+          aria-live="polite"
+        >
+          {balance.format(balance.total)}
+        </span>
       </div>
       <Link
         to="/account/deposit"
@@ -33,6 +60,8 @@ function Game() {
   const location = useLocation()
   const { t } = useLanguage()
   const { isFavorite, toggleFavorite } = useLibrary()
+
+  useProfileRefresh({ intervalMs: GAME_BALANCE_REFRESH_MS })
   const backTo = location.state?.from || '/casino'
   const previewGame = location.state?.game ?? null
   const [isFullscreen, setIsFullscreen] = useState(false)

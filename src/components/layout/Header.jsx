@@ -4,8 +4,8 @@ import { Link, NavLink } from 'react-router-dom'
 import { useAuth } from '../../auth/AuthContext'
 import { useLogoutConfirm } from '../../auth/LogoutConfirm'
 import { mainNav } from '../../config/navigation'
+import { useBalance } from '../../hooks/useBalance'
 import { useLanguage } from '../../i18n/LanguageContext'
-import { formatMoney } from '../../utils/money'
 import Logo from '../ui/Logo'
 
 const desktopLinkClass = ({ isActive }) =>
@@ -29,7 +29,8 @@ function Header() {
   const [languageOpen, setLanguageOpen] = useState(false)
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false)
   const { language, setLanguage, t } = useLanguage()
-  const { isAuthenticated, user } = useAuth()
+  const { isAuthenticated } = useAuth()
+  const balance = useBalance()
   const { requestLogout } = useLogoutConfirm()
   const navRef = useRef(null)
   const dragRef = useRef({ dragging: false, startX: 0, scrollLeft: 0, moved: false })
@@ -145,14 +146,14 @@ function Header() {
           {isAuthenticated ? (
             <Link
               to="/account/deposit"
-              aria-label={`${t('Balance')}: ${formatMoney(user?.LocalBalance, user?.Currency, language)}. ${t('Deposit')}`}
+              aria-label={`${t('Balance')}: ${balance.format(balance.total)}. ${t('Deposit')}`}
               className="flex items-center rounded-full border border-white/10 bg-[#101015] py-1 pl-2.5 pr-1 shadow-inner transition hover:border-white/20 sm:pl-3.5"
               data-purpose="balance"
             >
               <span className="mr-2 flex items-center gap-1.5 sm:mr-3 sm:gap-2">
                 <i className="fa-solid fa-wallet text-xs text-zinc-300" aria-hidden="true" />
                 <span className="whitespace-nowrap text-[11px] font-bold tracking-wide text-white sm:text-xs">
-                  {formatMoney(user?.LocalBalance, user?.Currency, language)}
+                  {balance.format(balance.total)}
                 </span>
               </span>
               <span className="flex items-center gap-1 rounded-full bg-gradient-to-r from-[#d91528] to-[#b30e1f] px-2 py-1 text-[11px] font-bold text-white shadow-md shadow-red-950/60 sm:px-3 sm:text-xs">

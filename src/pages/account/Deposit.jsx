@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
+import { useBalance, useProfileRefresh } from '../../hooks/useBalance'
 import { useLanguage } from '../../i18n/LanguageContext'
 
 const inputClass =
@@ -10,7 +11,10 @@ const quickAmounts = [10, 25, 50, 100, 250, 500]
 
 function Deposit() {
   const { t } = useLanguage()
+  const balance = useBalance()
   const [amount, setAmount] = useState('')
+
+  useProfileRefresh()
 
   const numericAmount = Number(amount)
   const formattedAmount = amount && numericAmount > 0 ? `€ ${numericAmount.toFixed(2)}` : '—'
@@ -21,7 +25,7 @@ function Deposit() {
         <h1 className="text-3xl font-black uppercase tracking-wide text-white">{t('Deposit')}</h1>
         <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#111215] px-4 py-2">
           <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">{t('Balance')}</span>
-          <span className="whitespace-nowrap text-sm font-extrabold tracking-wide text-[#e50914]">0.00 €</span>
+          <span className="whitespace-nowrap text-sm font-extrabold tracking-wide text-[#e50914]">{balance.format(balance.total)}</span>
         </div>
       </div>
 

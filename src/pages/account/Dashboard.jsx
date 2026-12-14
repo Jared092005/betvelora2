@@ -1,6 +1,15 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
+import { useAuth } from '../../auth/AuthContext'
+import { useBalance, useProfileRefresh } from '../../hooks/useBalance'
 import { useLanguage } from '../../i18n/LanguageContext'
+
+function displayName(user) {
+  const firstName = typeof user?.FirstName === 'string' ? user.FirstName.trim() : ''
+  if (firstName) return firstName
+  return typeof user?.Username === 'string' ? user.Username : ''
+}
 
 function EmptyCard({ icon, iconClass, title, text }) {
   return (
@@ -16,30 +25,78 @@ function EmptyCard({ icon, iconClass, title, text }) {
 
 function Dashboard() {
   const { t } = useLanguage()
+  const { user, refreshProfile } = useAuth()
+  const balance = useBalance()
+  const [refreshing, setRefreshing] = useState(false)
+  const [refreshError, setRefreshError] = useState(false)
+  const name = displayName(user)
+
+  useProfileRefresh()
+
+  const handleRefresh = async () => {
+    setRefreshing(true)
+    setRefreshError(false)
+
+    try {
+      await refreshProfile()
+    } catch {
+      setRefreshError(true)
+    } finally {
+      setRefreshing(false)
+    }
+  }
+
+  const breakdown = [
+    { label: 'Withdrawable', value: balance.withdrawable },
+    { label: 'Bonus', value: balance.bonus },
+    { label: 'Non withdrawable', value: balance.nonWithdrawable },
+  ]
 
   return (
     <div className="space-y-8">
-      <h1 className="text-2xl font-black uppercase tracking-wide text-white">{t('Hi, user')}</h1>
+      <h1 className="text-2xl font-black uppercase tracking-wide text-white">
+        {name ? `${t('Hi')}, ${name}` : t('Hi')}
+      </h1>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="rounded-2xl border border-white/10 bg-[#111215] p-6">
-          <h2 className="text-[11px] font-bold uppercase tracking-widest text-zinc-400">{t('Available balance')}</h2>
-          <p className="mt-2 text-3xl font-black text-[#e50914]">0.00 €</p>
-
-          <div className="mt-6 grid grid-cols-3 gap-3 border-t border-white/10 pt-4 text-xs">
-            <div>
-              <p className="text-zinc-500">{t('Withdrawable')}</p>
-              <p className="mt-1 font-bold text-white">0.00 €</p>
-            </div>
-            <div>
-              <p className="text-zinc-500">{t('Bonus')}</p>
-              <p className="mt-1 font-bold text-white">0.00 €</p>
-            </div>
-            <div>
-              <p className="text-zinc-500">{t('Non withdrawable')}</p>
-              <p className="mt-1 font-bold text-white">0.00 €</p>
-            </div>
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-[11px] font-bold uppercase tracking-widest text-zinc-400">{t('Available balance')}</h2>
+            <button
+              type="button"
+              onClick={handleRefresh}
+              disabled={refreshing}
+              aria-label={t('Refresh balance')}
+              title={t('Refresh balance')}
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-400 transition hover:bg-white/[0.08] hover:text-white disabled:cursor-wait"
+            >
+              <i className={`fa-solid fa-rotate-right text-xs ${refreshing ? 'fa-spin' : ''}`} aria-hidden="true" />
+            </button>
           </div>
+          <p className="mt-2 text-3xl font-black text-[#e50914]" aria-live="polite">
+            {balance.format(balance.total)}
+          </p>
+          {refreshError && (
+            <p className="mt-1 text-xs text-red-300" role="alert">
+              {t('Could not update the balance. Please try again.')}
+            </p>
+          )}
+
+          <dl className="mt-6 grid grid-cols-3 gap-3 border-t border-white/10 pt-4 text-xs">
+            {breakdown.map((item) => (
+              <div key={item.label} className="min-w-0">
+                <dt className="text-zinc-500">{t(item.label)}</dt>
+                <dd className="mt-1 truncate font-bold text-white">{balance.format(item.value)}</dd>
+              </div>
+            ))}
+          </dl>
+
+          {Number(balance.lockedWinnings) > 0 && (
+            <p className="mt-4 rounded-xl border border-amber-500/20 bg-amber-950/20 px-3 py-2 text-xs text-amber-200">
+              <i className="fa-solid fa-lock mr-2" aria-hidden="true" />
+              {t('Locked winnings')}: <span className="font-bold">{balance.format(balance.lockedWinnings)}</span>
+            </p>
+          )}
 
           <div className="mt-6 flex flex-wrap gap-3">
             <Link

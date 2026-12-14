@@ -43,6 +43,10 @@ export function AuthProvider({ children }) {
   // Por qué terminó la última sesión sin que el jugador la cerrara ('expired').
   const [endReason, setEndReason] = useState(null)
   const tokenRef = useRef(auth?.token ?? null)
+  // Petición de perfil en curso y momento de la última respuesta: evitan pedir
+  // /my-profile varias veces a la vez cuando varias pantallas lo refrescan juntas.
+  const profileRequestRef = useRef(null)
+  const profileFetchedAtRef = useRef(0)
 
   const applySession = useCallback((nextAuth, profile) => {
     tokenRef.current = nextAuth.token
@@ -56,6 +60,7 @@ export function AuthProvider({ children }) {
 
   const clearSession = useCallback((reason = null) => {
     tokenRef.current = null
+    profileFetchedAtRef.current = 0
     clearStoredAuth()
     setAuth(null)
     setUser(null)
@@ -63,18 +68,38 @@ export function AuthProvider({ children }) {
     setEndReason(reason)
   }, [])
 
-  const refreshProfile = useCallback(async () => {
+  /**
+   * Vuelve a pedir el perfil (y con él el saldo).
+   * - Si ya hay una petición en curso, se reutiliza.
+   * - `maxAgeMs`: si el último perfil es más reciente que eso, no se pide otra vez.
+   */
+  const refreshProfile = useCallback(async ({ maxAgeMs = 0 } = {}) => {
     const token = tokenRef.current
     if (!token) throw new ApiError('No hay sesión iniciada.', 401)
 
-    const profile = withoutToken(await fetchProfile())
+    if (profileRequestRef.current) return profileRequestRef.current
 
-    // La sesión pudo cerrarse mientras la petición estaba en vuelo.
-    if (tokenRef.current !== token) return null
+    if (maxAgeMs > 0 && Date.now() - profileFetchedAtRef.current < maxAgeMs) {
+      return getStoredUser()
+    }
 
-    setStoredUser(profile)
-    setUser(profile)
-    return profile
+    const pending = fetchProfile()
+      .then((data) => {
+        // La sesión pudo cerrarse mientras la petición estaba en vuelo.
+        if (tokenRef.current !== token) return null
+
+        const profile = withoutToken(data)
+        profileFetchedAtRef.current = Date.now()
+        setStoredUser(profile)
+        setUser(profile)
+        return profile
+      })
+      .finally(() => {
+        profileRequestRef.current = null
+      })
+
+    profileRequestRef.current = pending
+    return pending
   }, [])
 
   // Validación inicial del token guardado.
@@ -124,21 +149,24 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener('storage', handleStorage)
   }, [applySession, clearSession])
 
-  // Comprobación periódica de la sesión mientras la pestaña está visible.
+  // Comprobación periódica de la sesión (y del saldo) mientras la pestaña está visible,
+  // y al volver a ella o a la ventana (p. ej. tras pagar en la pasarela).
   useEffect(() => {
     if (status !== 'authenticated') return undefined
 
     const check = () => {
       if (document.visibilityState !== 'visible') return
-      refreshProfile().catch(() => {})
+      refreshProfile({ maxAgeMs: 5000 }).catch(() => {})
     }
 
     const interval = window.setInterval(check, SESSION_CHECK_MS)
     document.addEventListener('visibilitychange', check)
+    window.addEventListener('focus', check)
 
     return () => {
       window.clearInterval(interval)
       document.removeEventListener('visibilitychange', check)
+      window.removeEventListener('focus', check)
     }
   }, [status, refreshProfile])
 
@@ -160,6 +188,7 @@ export function AuthProvider({ children }) {
 
       try {
         profile = withoutToken(await fetchProfile())
+        profileFetchedAtRef.current = Date.now()
       } catch {
         // Si /my-profile falla justo ahora, vale con los datos del login.
       }

@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
+import { useBalance, useProfileRefresh } from '../../hooks/useBalance'
 import { useLanguage } from '../../i18n/LanguageContext'
 
 const inputClass =
@@ -12,7 +13,10 @@ const methods = ['Alp-Pay (Transferencia local LatAm)', 'Alp-Pay (Tarjeta 3DS)',
 
 function Withdrawal() {
   const { t } = useLanguage()
+  const balance = useBalance()
   const [amount, setAmount] = useState('')
+
+  useProfileRefresh()
   const [method, setMethod] = useState(methods[0])
 
   const numericAmount = Number(amount)
@@ -25,12 +29,12 @@ function Withdrawal() {
         <div className="mt-4 inline-flex w-fit max-w-full flex-col items-start gap-3 rounded-2xl border border-white/10 bg-[#111215] px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-zinc-400 lg:flex-row lg:items-center lg:rounded-full lg:py-2">
           <div className="flex min-w-0 flex-col lg:flex-row lg:items-center lg:gap-2">
             <span>{t('Withdrawable balance')}</span>
-            <span className="mt-0.5 whitespace-nowrap text-sm font-extrabold tracking-wide text-[#e50914] lg:mt-0">0.00 €</span>
+            <span className="mt-0.5 whitespace-nowrap text-sm font-extrabold tracking-wide text-[#e50914] lg:mt-0">{balance.format(balance.withdrawable)}</span>
           </div>
           <span className="hidden text-zinc-600 lg:block">|</span>
           <div className="flex min-w-0 flex-col lg:flex-row lg:items-center lg:gap-2">
             <span>{t('Total')}</span>
-            <span className="mt-0.5 whitespace-nowrap text-sm font-extrabold tracking-wide text-zinc-200 lg:mt-0">0.00 €</span>
+            <span className="mt-0.5 whitespace-nowrap text-sm font-extrabold tracking-wide text-zinc-200 lg:mt-0">{balance.format(balance.total)}</span>
           </div>
         </div>
       </div>
