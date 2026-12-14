@@ -15,10 +15,17 @@ export const API_BRAND = import.meta.env.VITE_API_BRAND || '12'
 export const UNAUTHORIZED_EVENT = 'auth:unauthorized'
 
 export class ApiError extends Error {
-  constructor(message, status = 0) {
+  /**
+   * - status: código HTTP (0 = sin conexión).
+   * - code: código de error estable del backend, si lo manda (p. ej. INSUFFICIENT_BALANCE).
+   * - data: cuerpo completo de la respuesta (puede traer `proposal`, `retryable`…).
+   */
+  constructor(message, status = 0, data = null) {
     super(message)
     this.name = 'ApiError'
     this.status = status
+    this.data = data
+    this.code = data && typeof data.code === 'string' ? data.code : null
   }
 }
 
@@ -106,6 +113,7 @@ export async function request(path, { params, signal, json, auth = true, ...init
     throw new ApiError(
       extractMessage(payload?.message, 'No se pudo completar la petición.'),
       response.status,
+      payload,
     )
   }
 
@@ -113,6 +121,7 @@ export async function request(path, { params, signal, json, auth = true, ...init
     throw new ApiError(
       extractMessage(payload?.message, 'La API devolvió un error.'),
       response.status,
+      payload,
     )
   }
 

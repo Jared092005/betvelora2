@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react'
 
 import { useLanguage } from '../../i18n/LanguageContext'
+import { amountInputProps } from '../../utils/numberInput'
 
 const limitTypes = [
   'Daily deposit limit',
@@ -84,11 +85,10 @@ function ResponsibleGambling() {
             <label className="block">
               <span className="mb-2 block text-[11px] font-bold uppercase tracking-widest text-zinc-400">{t('Amount')}</span>
               <input
-                type="number"
+                {...amountInputProps(setAmount)}
                 min="1"
                 step="0.01"
                 value={amount}
-                onChange={(event) => setAmount(event.target.value)}
                 placeholder={t('e.g. 50 €')}
                 className="w-full rounded-xl border border-white/[0.09] bg-[#090a0d] px-3.5 py-3 text-sm text-white placeholder-zinc-500 focus:border-[#e50914] focus:outline-none focus:ring-1 focus:ring-[#e50914]"
               />

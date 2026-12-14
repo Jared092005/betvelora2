@@ -30,3 +30,18 @@ export function formatMoney(amount, currency, locale = 'es') {
 
   return new Intl.NumberFormat(locale, digits).format(safeValue)
 }
+
+/** Símbolo de la moneda (p. ej. "€", "US$", "USDT") para etiquetas de importes. */
+export function currencySymbol(currency, locale = 'es') {
+  const code = currencyCode(currency)
+  if (!code) return ''
+
+  try {
+    const part = new Intl.NumberFormat(locale, { style: 'currency', currency: code })
+      .formatToParts(0)
+      .find((item) => item.type === 'currency')
+    return part?.value ?? code
+  } catch {
+    return code
+  }
+}

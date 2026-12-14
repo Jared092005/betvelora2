@@ -43,6 +43,18 @@
     @apply bg-velora-ruby text-white;
   }
 
+  /* Campos numéricos sin flechas: los importes se escriben, no se ajustan de 1 en 1. */
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
