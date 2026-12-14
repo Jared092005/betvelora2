@@ -54,6 +54,13 @@ export function peekCache(key) {
   return entry.data
 }
 
+/** Borra las entradas cuya clave empieza por `prefix` (p. ej. 'game:'). */
+export function clearCacheByPrefix(prefix) {
+  for (const key of [...store.keys()]) {
+    if (key.startsWith(prefix)) store.delete(key)
+  }
+}
+
 export function clearApiCache() {
   store.clear()
   inFlight.clear()

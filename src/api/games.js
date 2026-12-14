@@ -31,6 +31,10 @@ export function normalizeGame(item) {
     status: item.Status ?? '',
     plays: item.Plays ?? 0,
     createdAt: item.CreatedAt ?? '',
+    // Solo llegan en la ficha del juego con sesión: si el juego acepta la moneda
+    // del jugador (null = desconocido) y en qué monedas sí se puede jugar.
+    currencySupported: typeof item.CurrencySupported === 'boolean' ? item.CurrencySupported : null,
+    compatibleCurrencies: Array.isArray(item.CompatibleCurrencies) ? item.CompatibleCurrencies : [],
   }
 }
 

@@ -8,14 +8,12 @@ function GameTile({ game, live = false, aspect = 'aspect-[4/3]', favoriteSide = 
   const { t } = useLanguage()
   const [imageFailed, setImageFailed] = useState(false)
   const [loadedImage, setLoadedImage] = useState(null)
-  const { isFavorite, toggleFavorite, addRecent } = useLibrary()
+  const { isFavorite, toggleFavorite } = useLibrary()
   const location = useLocation()
   const resolvedFavoriteSide = live && favoriteSide === 'right' ? 'left' : favoriteSide
   const returnTo = from || location.state?.from || `${location.pathname}${location.search}`
   const favorite = isFavorite(game.id)
   const gamePath = game.id ? `/games/${game.id}` : '/casino'
-
-  const openGame = () => addRecent(game)
 
   return (
     <div
@@ -25,7 +23,6 @@ function GameTile({ game, live = false, aspect = 'aspect-[4/3]', favoriteSide = 
       <Link
         to={gamePath}
         state={{ from: returnTo, game }}
-        onClick={openGame}
         aria-label={`${t('View game')} ${game.name}`}
         className="absolute inset-0 z-[5] lg:hidden"
       />
@@ -59,7 +56,6 @@ function GameTile({ game, live = false, aspect = 'aspect-[4/3]', favoriteSide = 
         <Link
           to={gamePath}
           state={{ from: returnTo, game }}
-          onClick={openGame}
           aria-label={`${t('View game')} ${game.name}`}
           className="absolute inset-0 z-0"
         />
@@ -69,7 +65,6 @@ function GameTile({ game, live = false, aspect = 'aspect-[4/3]', favoriteSide = 
           <Link
             to={gamePath}
             state={{ from: returnTo, game }}
-            onClick={openGame}
             className="translate-y-2 cursor-pointer rounded-full bg-velora-red px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-lg shadow-red-900/40 transition-all hover:bg-velora-ruby group-hover:translate-y-0 group-has-[a:focus-visible]:translate-y-0"
           >
             {t('Play Now')}

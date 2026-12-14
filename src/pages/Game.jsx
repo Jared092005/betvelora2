@@ -3,8 +3,10 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 
 import { useAuth } from '../auth/AuthContext'
 import { loginPathFor } from '../auth/redirect'
+import GamePlayer from '../components/games/GamePlayer'
 import GameSection from '../components/home/GameSection'
 import LoadingSpinner from '../components/spinners/LoadingSpinner'
+import { useToast } from '../components/ui/ToastContext'
 import { useGame } from '../hooks/useGame'
 import { useBalance, useProfileRefresh } from '../hooks/useBalance'
 import { useGames } from '../hooks/useGames'
@@ -59,7 +61,14 @@ function Game() {
   const { id } = useParams()
   const location = useLocation()
   const { t } = useLanguage()
-  const { isFavorite, toggleFavorite } = useLibrary()
+  const { isFavorite, toggleFavorite, addRecent } = useLibrary()
+  const toast = useToast()
+  const balance = useBalance()
+  // Cambiarlo remonta el reproductor: es la forma de recargar un iframe de otro dominio.
+  const [reloadCount, setReloadCount] = useState(0)
+  const [helpOpen, setHelpOpen] = useState(false)
+  const recordedGameRef = useRef(null)
+  const warnedEmptyRef = useRef(false)
 
   useProfileRefresh({ intervalMs: GAME_BALANCE_REFRESH_MS })
   const backTo = location.state?.from || '/casino'
@@ -83,6 +92,32 @@ function Game() {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [id])
+
+  // "Mis juegos": se apunta cuando el juego se abre de verdad, no al tocar la tarjeta.
+  useEffect(() => {
+    if (!fetchedGame?.id || fetchedGame.currencySupported === false) return
+    if (recordedGameRef.current === fetchedGame.id) return
+
+    recordedGameRef.current = fetchedGame.id
+    addRecent(fetchedGame)
+  }, [fetchedGame, addRecent])
+
+  // Sin saldo: se avisa una sola vez; el saldo en rojo queda como recordatorio.
+  useEffect(() => {
+    if (!balance.isEmpty || warnedEmptyRef.current) return
+
+    warnedEmptyRef.current = true
+    toast.info({
+      title: t('No balance'),
+      message: t('You have run out of funds. Add money to keep playing.'),
+      closeLabel: t('Close'),
+    })
+  }, [balance.isEmpty, toast, t])
+
+  const reloadGame = () => {
+    setHelpOpen(false)
+    setReloadCount((count) => count + 1)
+  }
 
   useEffect(() => {
     const handleFullscreenChange = () => setIsFullscreen(Boolean(document.fullscreenElement))
@@ -171,8 +206,14 @@ function Game() {
           </button>
           <button
             type="button"
-            aria-label={t('Help')}
-            className="hidden h-10 w-10 items-center justify-center rounded-full cursor-pointer border border-white/10 bg-white/[0.04] text-zinc-300 transition hover:text-white lg:flex"
+            onClick={() => setHelpOpen((open) => !open)}
+            aria-label={t('Trouble loading the game?')}
+            title={t('Trouble loading the game?')}
+            aria-expanded={helpOpen}
+            aria-controls="game-help"
+            className={`hidden h-10 w-10 items-center justify-center rounded-full cursor-pointer border transition hover:text-white lg:flex ${
+              helpOpen ? 'border-red-500/50 bg-red-950/30 text-red-400' : 'border-white/10 bg-white/[0.04] text-zinc-300'
+            }`}
           >
             <i className="fa-regular fa-circle-question text-sm" aria-hidden="true" />
           </button>
@@ -195,29 +236,16 @@ function Game() {
             isFullscreen ? 'rounded-none border-0' : 'rounded-2xl border border-white/10'
           }`}
         >
-          {game.image ? (
-            <img src={game.image} alt={game.name} className="absolute inset-0 h-full w-full object-cover" />
-          ) : (
-            <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#1b1b24] to-[#0d0d12] text-5xl font-black text-white/10">
-              {game.name.slice(0, 2).toUpperCase()}
-            </div>
-          )}
-
-          {(loading || error) && (
-            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-black/60 px-4 text-center">
-              {error ? (
-                <>
-                  <i className="fa-solid fa-triangle-exclamation text-3xl text-[#d91528]" aria-hidden="true" />
-                  <p className="text-sm text-zinc-300">{t('Could not load games')}</p>
-                  <button type="button" onClick={reload} className="account-btn-secondary">
-                    {t('Try again')}
-                  </button>
-                </>
-              ) : (
-                <LoadingSpinner label={t('Loading...')} />
-              )}
-            </div>
-          )}
+          <GamePlayer
+            key={`${id}-${reloadCount}`}
+            game={fetchedGame}
+            preview={previewGame}
+            fetching={loading}
+            fetchError={error}
+            onRetryFetch={reload}
+            onReload={reloadGame}
+            backTo={backTo}
+          />
 
           {isFullscreen && (
             <button
@@ -230,6 +258,32 @@ function Game() {
             </button>
           )}
         </section>
+
+        {helpOpen && (
+          <div
+            id="game-help"
+            role="group"
+            aria-label={t('Trouble loading the game?')}
+            className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-[#121318] px-4 py-3"
+          >
+            <span className="mr-auto text-sm font-semibold text-zinc-200">{t('Trouble loading the game?')}</span>
+            <button type="button" onClick={reloadGame} className="account-btn-primary">
+              <i className="fa-solid fa-rotate-right" aria-hidden="true" />
+              {t('Try again')}
+            </button>
+            <Link to={backTo} className="account-btn-secondary">
+              {t('Back')}
+            </Link>
+            <button
+              type="button"
+              onClick={() => setHelpOpen(false)}
+              aria-label={t('Close')}
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-zinc-500 transition hover:bg-white/5 hover:text-white"
+            >
+              <i className="fa-solid fa-xmark text-sm" aria-hidden="true" />
+            </button>
+          </div>
+        )}
 
         <div className="mt-4 hidden justify-center max-[349px]:flex">
           <BalancePill t={t} />

@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 
 import { fetchProfile, loginRequest, registerRequest } from '../api/auth'
+import { clearCacheByPrefix } from '../api/cache'
 import { ApiError, UNAUTHORIZED_EVENT } from '../api/client'
 import {
   clearStoredAuth,
@@ -49,6 +50,8 @@ export function AuthProvider({ children }) {
   const profileFetchedAtRef = useRef(0)
 
   const applySession = useCallback((nextAuth, profile) => {
+    // La ficha de un juego depende del jugador (moneda admitida): no se reutiliza entre sesiones.
+    clearCacheByPrefix('game:')
     tokenRef.current = nextAuth.token
     setStoredAuth(nextAuth)
     setStoredUser(profile)
@@ -59,6 +62,7 @@ export function AuthProvider({ children }) {
   }, [])
 
   const clearSession = useCallback((reason = null) => {
+    clearCacheByPrefix('game:')
     tokenRef.current = null
     profileFetchedAtRef.current = 0
     clearStoredAuth()

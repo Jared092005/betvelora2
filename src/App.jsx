@@ -62,7 +62,15 @@ function App() {
         <Route path="promotions" element={<Promotions />} />
         <Route path="*" element={<NotFound />} />
       </Route>
-      <Route path="games/:id" element={<Game />} />
+      {/* Jugar requiere sesión: sin ella, al abrir un juego se va al login y se vuelve aquí. */}
+      <Route
+        path="games/:id"
+        element={
+          <RequireAuth>
+            <Game />
+          </RequireAuth>
+        }
+      />
       <Route path="login" element={<Login />} />
       <Route path="register" element={<Register />} />
       <Route path="reset-password" element={<ResetPassword />} />

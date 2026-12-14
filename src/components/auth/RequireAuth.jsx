@@ -16,7 +16,9 @@ function RequireAuth({ children }) {
   }
 
   if (status === 'guest') {
-    return <Navigate to={loginPathFor(location)} replace />
+    // El estado de la navegación (p. ej. desde dónde se abrió un juego) se guarda
+    // para devolvérselo a la ruta original después del login.
+    return <Navigate to={loginPathFor(location)} replace state={{ returnState: location.state ?? null }} />
   }
 
   return children

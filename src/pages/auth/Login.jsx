@@ -60,7 +60,7 @@ function Login() {
 
     try {
       await login({ username: username.trim(), password, token: captchaToken })
-      navigate(next, { replace: true })
+      navigate(next, { replace: true, state: location.state?.returnState ?? undefined })
     } catch (requestError) {
       setError(requestError?.message || t('Could not log in. Please try again.'))
       // El token de Turnstile es de un solo uso: se pide uno nuevo.
