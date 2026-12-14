@@ -1,8 +1,11 @@
 ﻿import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 
+import { useAuth } from '../../auth/AuthContext'
+import { useLogoutConfirm } from '../../auth/LogoutConfirm'
 import { mainNav } from '../../config/navigation'
 import { useLanguage } from '../../i18n/LanguageContext'
+import { formatMoney } from '../../utils/money'
 import Logo from '../ui/Logo'
 
 const desktopLinkClass = ({ isActive }) =>
@@ -26,6 +29,8 @@ function Header() {
   const [languageOpen, setLanguageOpen] = useState(false)
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false)
   const { language, setLanguage, t } = useLanguage()
+  const { isAuthenticated, user } = useAuth()
+  const { requestLogout } = useLogoutConfirm()
   const navRef = useRef(null)
   const dragRef = useRef({ dragging: false, startX: 0, scrollLeft: 0, moved: false })
 
@@ -52,6 +57,11 @@ function Header() {
       window.removeEventListener('keydown', handleKeyDown)
     }
   }, [menuOpen])
+
+  const handleLogout = () => {
+    closeMenu()
+    requestLogout()
+  }
 
   const handleDragStart = (event) => {
     dragRef.current = {
@@ -121,29 +131,51 @@ function Header() {
         </div>
 
         <div className="flex shrink-0 items-center space-x-1.5 sm:space-x-3" data-purpose="user-actions">
-          <Link
-            to="/account/messages"
-            aria-label="Mensajes"
-            className="relative hidden h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-300 transition duration-150 hover:bg-white/[0.08] hover:text-white lg:flex"
-          >
-            <i className="fa-regular fa-envelope text-sm" aria-hidden="true" />
-            <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-velora-ruby ring-2 ring-[#070709]" />
-          </Link>
+          {isAuthenticated && (
+            <Link
+              to="/account/messages"
+              aria-label="Mensajes"
+              className="relative hidden h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-300 transition duration-150 hover:bg-white/[0.08] hover:text-white lg:flex"
+            >
+              <i className="fa-regular fa-envelope text-sm" aria-hidden="true" />
+              <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-velora-ruby ring-2 ring-[#070709]" />
+            </Link>
+          )}
 
-          <div className="flex items-center gap-1 sm:gap-2" data-purpose="auth-actions">
+          {isAuthenticated ? (
             <Link
-              to="/login"
-              className="whitespace-nowrap rounded-full border border-white/15 bg-white/[0.04] px-2 py-1.5 text-[9px] font-bold uppercase tracking-wide text-zinc-200 transition duration-200 hover:border-white/30 hover:bg-white/[0.08] hover:text-white sm:px-3.5 sm:text-[11px] sm:tracking-wider"
+              to="/account/deposit"
+              aria-label={`${t('Balance')}: ${formatMoney(user?.LocalBalance, user?.Currency, language)}. ${t('Deposit')}`}
+              className="flex items-center rounded-full border border-white/10 bg-[#101015] py-1 pl-2.5 pr-1 shadow-inner transition hover:border-white/20 sm:pl-3.5"
+              data-purpose="balance"
             >
-              {t('Login')}
+              <span className="mr-2 flex items-center gap-1.5 sm:mr-3 sm:gap-2">
+                <i className="fa-solid fa-wallet text-xs text-zinc-300" aria-hidden="true" />
+                <span className="whitespace-nowrap text-[11px] font-bold tracking-wide text-white sm:text-xs">
+                  {formatMoney(user?.LocalBalance, user?.Currency, language)}
+                </span>
+              </span>
+              <span className="flex items-center gap-1 rounded-full bg-gradient-to-r from-[#d91528] to-[#b30e1f] px-2 py-1 text-[11px] font-bold text-white shadow-md shadow-red-950/60 sm:px-3 sm:text-xs">
+                <i className="fa-solid fa-plus text-[10px]" aria-hidden="true" />
+                <span className="hidden sm:inline">{t('Deposit')}</span>
+              </span>
             </Link>
-            <Link
-              to="/register"
-              className="whitespace-nowrap rounded-full bg-gradient-to-r from-[#d91528] to-[#b30e1f] px-2 py-1.5 text-[9px] font-bold uppercase tracking-wide text-white shadow-md shadow-red-950/60 transition duration-200 hover:brightness-110 sm:px-3.5 sm:text-[11px] sm:tracking-wider"
-            >
-              {t('Register')}
-            </Link>
-          </div>
+          ) : (
+            <div className="flex items-center gap-1 sm:gap-2" data-purpose="auth-actions">
+              <Link
+                to="/login"
+                className="whitespace-nowrap rounded-full border border-white/15 bg-white/[0.04] px-2 py-1.5 text-[9px] font-bold uppercase tracking-wide text-zinc-200 transition duration-200 hover:border-white/30 hover:bg-white/[0.08] hover:text-white sm:px-3.5 sm:text-[11px] sm:tracking-wider"
+              >
+                {t('Login')}
+              </Link>
+              <Link
+                to="/register"
+                className="whitespace-nowrap rounded-full bg-gradient-to-r from-[#d91528] to-[#b30e1f] px-2 py-1.5 text-[9px] font-bold uppercase tracking-wide text-white shadow-md shadow-red-950/60 transition duration-200 hover:brightness-110 sm:px-3.5 sm:text-[11px] sm:tracking-wider"
+              >
+                {t('Register')}
+              </Link>
+            </div>
+          )}
 
           <div className="relative hidden lg:flex">
             <button
@@ -194,15 +226,29 @@ function Header() {
             )}
           </div>
 
-          <Link
-            to="/account"
-            aria-label="Cuenta de usuario"
-            className="hidden h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#181820] text-zinc-300 transition-all duration-150 hover:border-white/30 hover:text-white lg:flex"
-          >
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </Link>
+          {isAuthenticated && (
+            <Link
+              to="/account"
+              aria-label="Cuenta de usuario"
+              className="hidden h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#181820] text-zinc-300 transition-all duration-150 hover:border-white/30 hover:text-white lg:flex"
+            >
+              <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+          )}
+
+          {isAuthenticated && (
+            <button
+              type="button"
+              onClick={handleLogout}
+              aria-label={t('Logout')}
+              title={t('Logout')}
+              className="hidden h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-300 transition duration-150 hover:border-red-500/50 hover:bg-red-950/30 hover:text-red-400 lg:flex"
+            >
+              <i className="fa-solid fa-arrow-right-from-bracket text-sm" aria-hidden="true" />
+            </button>
+          )}
 
           <button
             type="button"
@@ -257,22 +303,36 @@ function Header() {
                 <span>{t(item.label)}</span>
               </NavLink>
             ))}
-            <Link
-              to="/account"
-              onClick={closeMenu}
-              className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold uppercase tracking-widest text-zinc-300 transition-all hover:bg-white/5 hover:text-white"
-            >
-              <i className="fa-regular fa-user w-4 text-center" aria-hidden="true" />
-              <span>{t('Profile')}</span>
-            </Link>
-            <Link
-              to="/account/messages"
-              onClick={closeMenu}
-              className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold uppercase tracking-widest text-zinc-300 transition-all hover:bg-white/5 hover:text-white"
-            >
-              <i className="fa-regular fa-envelope w-4 text-center" aria-hidden="true" />
-              <span>{t('Messages')}</span>
-            </Link>
+            {isAuthenticated && (
+              <Link
+                to="/account"
+                onClick={closeMenu}
+                className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold uppercase tracking-widest text-zinc-300 transition-all hover:bg-white/5 hover:text-white"
+              >
+                <i className="fa-regular fa-user w-4 text-center" aria-hidden="true" />
+                <span>{t('Profile')}</span>
+              </Link>
+            )}
+            {isAuthenticated && (
+              <Link
+                to="/account/messages"
+                onClick={closeMenu}
+                className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold uppercase tracking-widest text-zinc-300 transition-all hover:bg-white/5 hover:text-white"
+              >
+                <i className="fa-regular fa-envelope w-4 text-center" aria-hidden="true" />
+                <span>{t('Messages')}</span>
+              </Link>
+            )}
+            {isAuthenticated && (
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold uppercase tracking-widest text-zinc-300 transition-all hover:bg-white/5 hover:text-white"
+              >
+                <i className="fa-solid fa-arrow-right-from-bracket w-4 text-center" aria-hidden="true" />
+                <span>{t('Logout')}</span>
+              </button>
+            )}
 
             <button
               type="button"

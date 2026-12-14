@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 *.local
+frontend
 
 # Variables de entorno y secretos
 .env
@@ -41,3 +42,4 @@ Desktop.ini
 
 # Documentación
 API.md
+COMPARATIVA_FRONTEND.md

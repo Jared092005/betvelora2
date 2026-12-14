@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
 
+import { useLogoutConfirm } from '../../auth/LogoutConfirm'
 import { useLanguage } from '../../i18n/LanguageContext'
 
 const links = [
@@ -16,6 +17,7 @@ const links = [
 
 function AccountSidebar() {
   const { t } = useLanguage()
+  const { requestLogout } = useLogoutConfirm()
 
   return (
     <aside className="w-full shrink-0 border-b border-white/10 bg-[#0d0d10] p-3 lg:w-64 lg:border-b-0 lg:border-r lg:p-4">
@@ -42,6 +44,14 @@ function AccountSidebar() {
             )}
           </NavLink>
         ))}
+        <button
+          type="button"
+          onClick={requestLogout}
+          className="flex shrink-0 cursor-pointer items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 text-xs font-medium text-zinc-400 transition-all hover:bg-white/5 hover:text-white lg:mt-2 lg:border-t-white/10"
+        >
+          <i className="fa-solid fa-arrow-right-from-bracket w-4 text-center text-zinc-500" aria-hidden="true" />
+          <span>{t('Logout')}</span>
+        </button>
       </nav>
     </aside>
   )

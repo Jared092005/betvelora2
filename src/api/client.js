@@ -1,3 +1,5 @@
+import { clearStoredAuth, getStoredAuth } from '../auth/storage'
+
 const configuredBaseUrl = import.meta.env.VITE_API_BASE_URL
 
 if (!configuredBaseUrl) {
@@ -8,6 +10,9 @@ if (!configuredBaseUrl) {
 
 export const API_BASE_URL = configuredBaseUrl.replace(/\/+$/, '')
 export const API_BRAND = import.meta.env.VITE_API_BRAND || '12'
+
+/** Evento que se emite cuando la API rechaza el token (sesión caducada o cerrada). */
+export const UNAUTHORIZED_EVENT = 'auth:unauthorized'
 
 export class ApiError extends Error {
   constructor(message, status = 0) {
@@ -31,23 +36,62 @@ function buildUrl(path, params) {
   return url.toString()
 }
 
-export async function request(path, { params, signal, ...init } = {}) {
+/**
+ * La API devuelve el error en `message`: normalmente un texto, pero los errores de
+ * validación pueden llegar como objeto `{ campo: ['error'] }` o como lista.
+ */
+function extractMessage(message, fallback) {
+  if (typeof message === 'string' && message.trim()) return message
+
+  if (Array.isArray(message)) {
+    const text = message.filter((item) => typeof item === 'string').join(' ')
+    return text || fallback
+  }
+
+  if (message && typeof message === 'object') {
+    const text = Object.values(message)
+      .flat()
+      .filter((item) => typeof item === 'string')
+      .join(' ')
+    return text || fallback
+  }
+
+  return fallback
+}
+
+/**
+ * Petición a la API.
+ * - `json`: cuerpo que se envía serializado como JSON.
+ * - `auth`: añade `Authorization: Bearer <token>` si hay sesión (por defecto sí).
+ */
+export async function request(path, { params, signal, json, auth = true, ...init } = {}) {
+  const storedAuth = auth ? getStoredAuth() : null
+  const headers = {
+    Accept: 'application/json',
+    Brand: API_BRAND,
+    'X-Requested-With': 'XMLHttpRequest',
+    ...(json !== undefined ? { 'Content-Type': 'application/json' } : {}),
+    ...(storedAuth?.token ? { Authorization: `Bearer ${storedAuth.token}` } : {}),
+    ...init.headers,
+  }
+
   let response
 
   try {
     response = await fetch(buildUrl(path, params), {
       ...init,
       signal,
-      headers: {
-        Accept: 'application/json',
-        Brand: API_BRAND,
-        'X-Requested-With': 'XMLHttpRequest',
-        ...init.headers,
-      },
+      headers,
+      body: json !== undefined ? JSON.stringify(json) : init.body,
     })
   } catch (error) {
     if (error?.name === 'AbortError') throw error
     throw new ApiError('No se pudo conectar con el servidor.')
+  }
+
+  if (response.status === 401 && storedAuth?.token) {
+    clearStoredAuth()
+    window.dispatchEvent(new CustomEvent(UNAUTHORIZED_EVENT))
   }
 
   let payload
@@ -60,14 +104,14 @@ export async function request(path, { params, signal, ...init } = {}) {
 
   if (!response.ok) {
     throw new ApiError(
-      typeof payload?.message === 'string' ? payload.message : 'No se pudo completar la petición.',
+      extractMessage(payload?.message, 'No se pudo completar la petición.'),
       response.status,
     )
   }
 
   if (!payload || payload.status !== true) {
     throw new ApiError(
-      typeof payload?.message === 'string' ? payload.message : 'La API devolvió un error.',
+      extractMessage(payload?.message, 'La API devolvió un error.'),
       response.status,
     )
   }

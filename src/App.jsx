@@ -1,5 +1,6 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
+import RequireAuth from './components/auth/RequireAuth'
 import Layout from './components/layout/Layout'
 import Game from './pages/Game'
 import AccountLayout from './pages/account/AccountLayout'
@@ -24,6 +25,12 @@ import Register from './pages/auth/Register'
 import ResetPassword from './pages/auth/ResetPassword'
 import Virtual from './pages/Virtual'
 
+// Conserva la query (?next=, ?ref=, ?invite=…) al pasar de /auth/x a /x.
+function LegacyAuthRedirect({ to }) {
+  const { search } = useLocation()
+  return <Navigate to={`${to}${search}`} replace />
+}
+
 function App() {
   return (
     <Routes>
@@ -32,7 +39,14 @@ function App() {
         <Route path="casino" element={<Casino />} />
         <Route path="casino-live" element={<CasinoLive />} />
         <Route path="crash-games" element={<CrashGames />} />
-        <Route path="account" element={<AccountLayout />}>
+        <Route
+          path="account"
+          element={
+            <RequireAuth>
+              <AccountLayout />
+            </RequireAuth>
+          }
+        >
           <Route index element={<Dashboard />} />
           <Route path="deposit" element={<Deposit />} />
           <Route path="withdrawal" element={<Withdrawal />} />
@@ -52,6 +66,11 @@ function App() {
       <Route path="login" element={<Login />} />
       <Route path="register" element={<Register />} />
       <Route path="reset-password" element={<ResetPassword />} />
+      {/* Rutas del frontend anterior: los emails del backend pueden enlazar aquí. */}
+      <Route path="auth/reset-password" element={<ResetPassword />} />
+      <Route path="auth/forgot-password" element={<LegacyAuthRedirect to="/reset-password" />} />
+      <Route path="auth/login" element={<LegacyAuthRedirect to="/login" />} />
+      <Route path="auth/register" element={<LegacyAuthRedirect to="/register" />} />
     </Routes>
   )
 }
