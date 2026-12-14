@@ -1,8 +1,11 @@
 ﻿import { useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 
+import { useAuth } from '../../auth/AuthContext'
+import { loginPathFor } from '../../auth/redirect'
 import { useBrands } from '../../hooks/useBrands'
 import { useGames } from '../../hooks/useGames'
+import { usePlayerGames } from '../../hooks/usePlayerGames'
 import { useLanguage } from '../../i18n/LanguageContext'
 import { useLibrary } from '../../library/LibraryContext'
 import { buildTopWinners } from '../../utils/winners'
@@ -38,7 +41,9 @@ function CatalogPage({
   emptyMessage,
 }) {
   const { t } = useLanguage()
-  const { favorites, recent } = useLibrary()
+  const { guestFavorites, isFavorite } = useLibrary()
+  const { isAuthenticated } = useAuth()
+  const location = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
   const filterKey = searchParams.get('filter') || filters[0]?.key || 'all'
   const brandId = searchParams.get('brand') || ''
@@ -106,25 +111,59 @@ function CatalogPage({
   const sidebarBrands =
     sidebar.brands ?? (sidebar.brandCategory ? categoryBrands : derivedBrands)
 
-  const shownGames =
-    localList === 'favorites' ? favorites : localList === 'recent' ? recent : clientGames
-
+  // Listas personales: "Favoritos" y "Mis juegos". Con sesión salen de la cuenta;
+  // sin sesión, los favoritos son los guardados en el navegador y "Mis juegos" pide login.
   const isLocal = Boolean(localList)
+  const accountListKind =
+    isAuthenticated && localList === 'favorites'
+      ? 'favorites'
+      : isAuthenticated && localList === 'recent'
+        ? 'played'
+        : null
+  const accountList = usePlayerGames(accountListKind, { perPage: pageSize, enabled: Boolean(accountListKind) })
+  const guestNeedsLogin = !isAuthenticated && localList === 'recent'
+
+  let shownGames = clientGames
+  if (accountListKind === 'favorites') {
+    // Un juego que se quita de favoritos desaparece al momento, sin recargar la lista.
+    shownGames = accountList.games.filter((game) => isFavorite(game.id))
+  } else if (accountListKind === 'played') {
+    shownGames = accountList.games
+  } else if (localList === 'favorites') {
+    shownGames = guestFavorites
+  } else if (localList === 'recent') {
+    shownGames = []
+  }
+
+  const listState = accountListKind
+    ? accountList
+    : isLocal
+      ? { loading: false, error: null, hasMore: false, loadMore: () => {}, reload: () => {} }
+      : { loading, error, hasMore, loadMore, reload }
+
   const topWinners = isLocal ? [] : buildTopWinners(games)
 
-  const emptyTitle =
-    localList === 'favorites'
+  const emptyTitle = guestNeedsLogin
+    ? 'Log in to see your games'
+    : localList === 'favorites'
       ? 'No favorites yet'
       : localList === 'recent'
         ? 'No recently played games yet'
         : 'No results found'
 
-  const emptyDescription =
-    localList === 'favorites'
+  const emptyDescription = guestNeedsLogin
+    ? 'The games you play will appear here.'
+    : localList === 'favorites'
       ? 'Tap the heart on a game to keep it here.'
       : localList === 'recent'
         ? 'Games you open will appear here.'
         : emptyMessage
+
+  const emptyAction = guestNeedsLogin ? (
+    <Link to={loginPathFor(location)} className="account-btn-primary mt-2">
+      {t('Login')}
+    </Link>
+  ) : null
 
   const setFilterKey = (key) => {
     setQuery('')
@@ -217,18 +256,19 @@ function CatalogPage({
               live={live}
               aspect={aspect}
               favoriteSide={favoriteSide}
-              loading={!isLocal && loading}
-              error={isLocal ? null : error}
-              onRetry={reload}
+              loading={listState.loading}
+              error={listState.error}
+              onRetry={listState.reload}
               emptyTitle={emptyTitle}
               emptyMessage={emptyDescription}
+              emptyAction={emptyAction}
             />
 
             <InfiniteScroll
-              hasMore={!isLocal && hasMore}
-              loading={loading}
-              onLoadMore={loadMore}
-              disabled={isLocal}
+              hasMore={listState.hasMore}
+              loading={listState.loading}
+              onLoadMore={listState.loadMore}
+              disabled={!listState.hasMore}
               loadingLabel={t('Loading...')}
             />
           </section>

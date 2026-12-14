@@ -61,13 +61,12 @@ function Game() {
   const { id } = useParams()
   const location = useLocation()
   const { t } = useLanguage()
-  const { isFavorite, toggleFavorite, addRecent } = useLibrary()
+  const { isFavorite, toggleFavorite, favoritesReady } = useLibrary()
   const toast = useToast()
   const balance = useBalance()
   // Cambiarlo remonta el reproductor: es la forma de recargar un iframe de otro dominio.
   const [reloadCount, setReloadCount] = useState(0)
   const [helpOpen, setHelpOpen] = useState(false)
-  const recordedGameRef = useRef(null)
   const warnedEmptyRef = useRef(false)
 
   useProfileRefresh({ intervalMs: GAME_BALANCE_REFRESH_MS })
@@ -93,14 +92,6 @@ function Game() {
     window.scrollTo(0, 0)
   }, [id])
 
-  // "Mis juegos": se apunta cuando el juego se abre de verdad, no al tocar la tarjeta.
-  useEffect(() => {
-    if (!fetchedGame?.id || fetchedGame.currencySupported === false) return
-    if (recordedGameRef.current === fetchedGame.id) return
-
-    recordedGameRef.current = fetchedGame.id
-    addRecent(fetchedGame)
-  }, [fetchedGame, addRecent])
 
   // Sin saldo: se avisa una sola vez; el saldo en rojo queda como recordatorio.
   useEffect(() => {
@@ -186,12 +177,14 @@ function Game() {
           <button
             type="button"
             onClick={() => toggleFavorite(game)}
+            disabled={!favoritesReady}
             aria-label={t('Favorite')}
-            aria-pressed={favorite}
+            aria-pressed={favoritesReady ? favorite : 'mixed'}
+            aria-busy={!favoritesReady || undefined}
             className={
               favorite
-                ? 'flex h-10 w-10 items-center justify-center rounded-full border border-red-500/50 bg-red-950/30 text-red-500 cursor-pointer'
-                : 'flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-300 transition hover:text-white cursor-pointer'
+                ? 'flex h-10 w-10 items-center justify-center rounded-full border border-red-500/50 bg-red-950/30 text-red-500 cursor-pointer disabled:cursor-wait disabled:opacity-50'
+                : 'flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-300 transition hover:text-white cursor-pointer disabled:cursor-wait disabled:opacity-50'
             }
           >
             <i className={`${favorite ? 'fa-solid' : 'fa-regular'} fa-heart text-sm`} aria-hidden="true" />

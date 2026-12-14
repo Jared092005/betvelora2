@@ -13,6 +13,7 @@ function GamesCatalog({
   onRetry,
   emptyTitle = 'No results found',
   emptyMessage,
+  emptyAction = null,
 }) {
   const { t } = useLanguage()
 
@@ -50,6 +51,7 @@ function GamesCatalog({
         <p className="max-w-sm text-sm text-zinc-400">
           {emptyMessage ? t(emptyMessage) : t('Try another name, category or provider.')}
         </p>
+        {emptyAction}
       </div>
     )
   }

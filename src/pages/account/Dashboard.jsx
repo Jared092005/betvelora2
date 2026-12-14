@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { useAuth } from '../../auth/AuthContext'
+import { useLibrary } from '../../library/LibraryContext'
 import { useBalance, useProfileRefresh } from '../../hooks/useBalance'
 import { useLanguage } from '../../i18n/LanguageContext'
 
@@ -27,6 +28,7 @@ function Dashboard() {
   const { t } = useLanguage()
   const { user, refreshProfile } = useAuth()
   const balance = useBalance()
+  const { favoriteCount, favoritesReady } = useLibrary()
   const [refreshing, setRefreshing] = useState(false)
   const [refreshError, setRefreshError] = useState(false)
   const name = displayName(user)
@@ -128,12 +130,34 @@ function Dashboard() {
           text={t('Your recent game sessions will appear here.')}
         />
 
-        <EmptyCard
-          icon="fa-solid fa-star"
-          iconClass="bg-yellow-950/50 text-yellow-400"
-          title={t('No favorites yet')}
-          text={t('Tap the heart on a game to keep it here.')}
-        />
+        {favoritesReady && favoriteCount > 0 ? (
+          <section className="flex min-h-[280px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#111215] p-6 text-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-yellow-950/50 text-yellow-400">
+              <i className="fa-solid fa-star text-2xl" aria-hidden="true" />
+            </span>
+            <h2 className="mt-5 text-lg font-bold text-white">
+              {favoriteCount} {favoriteCount === 1 ? t('favorite game') : t('favorite games')}
+            </h2>
+            <p className="mt-2 max-w-xs text-xs leading-relaxed text-zinc-400">
+              {t('Your favorite games, always one tap away.')}
+            </p>
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
+              <Link to="/casino?filter=favorites" className="account-btn-primary">
+                {t('My Favorites')}
+              </Link>
+              <Link to="/casino?filter=my" className="account-btn-secondary">
+                {t('My Games')}
+              </Link>
+            </div>
+          </section>
+        ) : (
+          <EmptyCard
+            icon="fa-solid fa-star"
+            iconClass="bg-yellow-950/50 text-yellow-400"
+            title={t('No favorites yet')}
+            text={t('Tap the heart on a game to keep it here.')}
+          />
+        )}
       </div>
     </div>
   )

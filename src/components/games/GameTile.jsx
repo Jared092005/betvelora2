@@ -8,7 +8,7 @@ function GameTile({ game, live = false, aspect = 'aspect-[4/3]', favoriteSide = 
   const { t } = useLanguage()
   const [imageFailed, setImageFailed] = useState(false)
   const [loadedImage, setLoadedImage] = useState(null)
-  const { isFavorite, toggleFavorite } = useLibrary()
+  const { isFavorite, toggleFavorite, favoritesReady } = useLibrary()
   const location = useLocation()
   const resolvedFavoriteSide = live && favoriteSide === 'right' ? 'left' : favoriteSide
   const returnTo = from || location.state?.from || `${location.pathname}${location.search}`
@@ -74,10 +74,13 @@ function GameTile({ game, live = false, aspect = 'aspect-[4/3]', favoriteSide = 
         <button
           type="button"
           onClick={() => toggleFavorite(game)}
+          disabled={!favoritesReady}
           aria-label={favorite ? `Quitar ${game.name} de favoritos` : `Añadir ${game.name} a favoritos`}
-          aria-pressed={favorite}
+          // "mixed" mientras llegan los favoritos de la cuenta: no se sabe aún si lo es.
+          aria-pressed={favoritesReady ? favorite : 'mixed'}
+          aria-busy={!favoritesReady || undefined}
           className={[
-            'absolute top-2.5 z-20 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border bg-black/60 transition',
+            'absolute top-2.5 z-20 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border bg-black/60 transition disabled:cursor-wait disabled:opacity-50',
             resolvedFavoriteSide === 'left' ? 'left-2.5' : 'right-2.5',
             favorite
               ? 'border-red-500/50 text-red-500'

@@ -13,7 +13,7 @@ function CatalogSidebar({
   providersTitle = 'By Provider',
 }) {
   const { t } = useLanguage()
-  const { favorites } = useLibrary()
+  const { favoriteCount } = useLibrary()
   const [searchParams, setSearchParams] = useSearchParams()
   const activeFilter = searchParams.get('filter') || filters[0]?.key || 'all'
   const activeBrand = searchParams.get('brand') || ''
@@ -66,8 +66,8 @@ function CatalogSidebar({
               }
             >
               <span>{t(item.label)}</span>
-              {item.key === 'favorites' && favorites.length > 0 && (
-                <span className="text-[11px] font-semibold">{favorites.length}</span>
+              {item.key === 'favorites' && favoriteCount > 0 && (
+                <span className="text-[11px] font-semibold">{favoriteCount}</span>
               )}
             </button>
           )

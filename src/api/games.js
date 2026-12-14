@@ -50,7 +50,8 @@ export function normalizeBrand(item) {
   }
 }
 
-function normalizeList(message) {
+// Las listas llegan como { items, pagination } o, en las del jugador, como array suelto.
+export function normalizeList(message) {
   const items = Array.isArray(message) ? message : message?.items ?? []
   return items.map(normalizeGame).filter(Boolean)
 }
