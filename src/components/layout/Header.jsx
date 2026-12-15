@@ -35,12 +35,15 @@ function Header() {
   // Con sesión, cambiar de idioma también lo guarda en la cuenta.
   const { options: languages, changeLanguage } = useChangeLanguage()
   const { visibleKeys, homeRoute } = useSiteNavigation()
+  const { isAuthenticated } = useAuth()
   // Menú principal en el orden y con las secciones que marca el backoffice.
+  // Promociones solo aparece con sesión, como en frontend/ (la página /promotions
+  // sigue abierta para que funcionen los enlaces de invitación).
   const navItems = visibleKeys
+    .filter((key) => key !== 'bonus' || isAuthenticated)
     .map((key) => mainNav.find((item) => item.key === key))
     .filter(Boolean)
     .map((item) => (item.key === 'home' ? { ...item, to: homeRoute } : item))
-  const { isAuthenticated } = useAuth()
   const balance = useBalance()
   const unreadMessages = useUnreadMessages()
   const unreadLabel = unreadMessages > 99 ? '99+' : String(unreadMessages)
