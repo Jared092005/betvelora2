@@ -623,4 +623,13 @@ export default {
   "This conversion was already submitted. Refresh and try again.": "Bu dönüşüm zaten gönderildi. Sayfayı yenileyip tekrar dene.",
   "Choose two different currencies.": "İki farklı para birimi seç.",
   "Could not change the language.": "Dil değiştirilemedi.",
+  // Apuestas: motivo del fallo de lanzamiento
+  "Reason": "Neden",
+  "The game server address is not configured (VITE_INTEGRATION_URL).": "Oyun sunucusu adresi yapılandırılmamış (VITE_INTEGRATION_URL).",
+  "Betting is not configured for this site.": "Bu site için bahis yapılandırılmamış.",
+  "The betting provider script could not be loaded.": "Bahis sağlayıcısının betiği yüklenemedi.",
+  "The betting provider script loaded but did not start.": "Bahis sağlayıcısının betiği yüklendi ancak başlamadı.",
+  "Invalid token.": "Oturum oyun sunucusu için geçerli değil.",
+  "Could not connect to the game server.": "Oyun sunucusuna bağlanılamadı.",
+  "The game server could not open the betting section.": "Oyun sunucusu bahis bölümünü açamadı.",
 }

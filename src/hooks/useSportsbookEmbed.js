@@ -96,8 +96,11 @@ export function useSportsbookEmbed(url, embed, { onReady, onFailed } = {}) {
         })
         handle?.element?.addEventListener('load', markReady)
       })
-      .catch(() => {
-        if (alive) callbacks.current.onFailed?.()
+      .catch((error) => {
+        // El motivo llega al llamador: el script del proveedor no cargó o no expone el SDK.
+        if (alive) callbacks.current.onFailed?.(error?.message === 'sdk_unavailable'
+          ? 'The betting provider script loaded but did not start.'
+          : 'The betting provider script could not be loaded.')
       })
 
     return () => {

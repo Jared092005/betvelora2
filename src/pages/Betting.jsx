@@ -70,7 +70,8 @@ function Betting() {
   const requestKey = `${gameId}|${token ?? 'demo'}|${attempt}`
   const [launch, setLaunch] = useState({ key: null, url: null, embed: null, error: null })
   const [loadedKey, setLoadedKey] = useState(null)
-  const [failedKey, setFailedKey] = useState(null)
+  // Fallo del SDK del proveedor (si lo usa): { key, reason }.
+  const [embedFailure, setEmbedFailure] = useState({ key: null, reason: '' })
   const [timedOutKey, setTimedOutKey] = useState(null)
   const [helpOn, setHelpOn] = useState(false)
 
@@ -81,7 +82,8 @@ function Betting() {
   const current = launch.key === requestKey ? launch : null
   const url = current?.url ?? null
   const loaded = loadedKey === requestKey
-  const failed = failedKey === requestKey || Boolean(current?.error)
+  const embedFailed = embedFailure.key === requestKey
+  const failed = embedFailed || Boolean(current?.error)
   const timedOut = timedOutKey === requestKey
 
   /* ---------- Lanzamiento ---------- */
@@ -104,7 +106,7 @@ function Betting() {
   }, [gameId, token, requestKey])
 
   const markLoaded = useCallback(() => setLoadedKey(requestKey), [requestKey])
-  const markFailed = useCallback(() => setFailedKey(requestKey), [requestKey])
+  const markFailed = useCallback((reason) => setEmbedFailure({ key: requestKey, reason: reason || '' }), [requestKey])
 
   const sportsbook = useSportsbookEmbed(url, current?.embed, { onReady: markLoaded, onFailed: markFailed })
 
@@ -115,6 +117,24 @@ function Betting() {
     const timer = window.setTimeout(() => setTimedOutKey(requestKey), WAIT_TIMEOUT_MS)
     return () => window.clearTimeout(timer)
   }, [gameId, loaded, failed, requestKey])
+
+  // Diagnóstico en la consola del navegador (sin el token): qué falló y qué respondió el servidor.
+  useEffect(() => {
+    if (!gameId) {
+      console.warn('[betting] Sin gameId: el servicio sportsbook_iframe no tiene juego configurado en este sitio.')
+      return
+    }
+    if (current?.error) {
+      console.warn('[betting] Lanzamiento rechazado', {
+        status: current.error.status,
+        code: current.error.code,
+        reason: current.error.reason,
+        sesion: Boolean(token),
+      })
+    } else if (embedFailed) {
+      console.warn('[betting] Falló el SDK del proveedor', { reason: embedFailure.reason, embed: current?.embed })
+    }
+  }, [gameId, current, embedFailed, embedFailure.reason, token])
 
   /* ---------- Modo inmersivo (móvil apaisado) ---------- */
 
@@ -201,16 +221,32 @@ function Betting() {
 
   if (broken) {
     const currencies = current?.error?.compatible?.length ? current.error.compatible : current?.error?.accepted ?? []
+    // Motivo que da el servidor de integración (p. ej. "Invalid token."). Solo sin motivo
+    // conocido se dice "mantenimiento": así no se confunde un fallo concreto con una parada.
+    const reason =
+      current?.error?.reason ||
+      (embedFailed ? embedFailure.reason : '') ||
+      (!gameId ? 'Betting is not configured for this site.' : '')
     layer = (
       <Layer
-        icon={currencyError ? 'fa-solid fa-coins' : 'fa-solid fa-screwdriver-wrench'}
+        icon={
+          currencyError
+            ? 'fa-solid fa-coins'
+            : reason
+              ? 'fa-solid fa-triangle-exclamation'
+              : 'fa-solid fa-screwdriver-wrench'
+        }
         title={t('Betting is not available right now')}
         text={
           currencyError
             ? `${t('This game is not yet available in your currency.')}${
                 currencies.length ? ` ${t('Available in')}: ${currencies.join(', ')}.` : ''
               }`
-            : t('The sports section is under maintenance. Please come back later.')
+            : reason
+              ? `${t('The game server could not open the betting section.')} ${t('Reason')}: ${t(reason)}${
+                  t(reason) !== reason ? ` (${reason})` : ''
+                }`
+              : t('The sports section is under maintenance. Please come back later.')
         }
       >
         {/* Reintentar no cambia la moneda: para ese caso no se ofrece. */}

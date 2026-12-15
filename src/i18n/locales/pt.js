@@ -623,4 +623,13 @@ export default {
   "This conversion was already submitted. Refresh and try again.": "Esta conversão já foi enviada. Atualiza e tenta de novo.",
   "Choose two different currencies.": "Escolhe duas moedas diferentes.",
   "Could not change the language.": "Não foi possível alterar o idioma.",
+  // Apuestas: motivo del fallo de lanzamiento
+  "Reason": "Motivo",
+  "The game server address is not configured (VITE_INTEGRATION_URL).": "O endereço do servidor de jogos não está configurado (VITE_INTEGRATION_URL).",
+  "Betting is not configured for this site.": "As apostas não estão configuradas para este site.",
+  "The betting provider script could not be loaded.": "Não foi possível carregar o script do fornecedor de apostas.",
+  "The betting provider script loaded but did not start.": "O script do fornecedor de apostas carregou mas não arrancou.",
+  "Invalid token.": "A sessão não é válida para o servidor de jogos.",
+  "Could not connect to the game server.": "Não foi possível ligar ao servidor de jogos.",
+  "The game server could not open the betting section.": "O servidor de jogos não conseguiu abrir a secção de apostas.",
 }
