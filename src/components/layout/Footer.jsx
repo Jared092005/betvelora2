@@ -6,7 +6,8 @@ import { useSiteConfig } from '../../site/SiteConfigContext'
 import Logo from '../ui/Logo'
 
 function Footer() {
-  const { t } = useLanguage()
+  const { t, language, languages } = useLanguage()
+  const languageLabel = languages.find((item) => item.code === language)?.label ?? language
   const { config } = useSiteConfig()
   // Métodos de pago activos del sitio (config.payment_methods del backoffice).
   const paymentMethods = Array.isArray(config?.payment_methods)
@@ -74,8 +75,9 @@ function Footer() {
           </div>
 
           <p className="max-w-5xl text-[11px] leading-relaxed text-zinc-400">
-            Notice: This is an advertisement for gambling services. Gambling should not be considered a solution to
-            financial difficulties. Please read the terms and conditions carefully and gamble responsibly.
+            {t(
+              'Notice: This is an advertisement for gambling services. Gambling should not be considered a solution to financial difficulties. Please read the terms and conditions carefully and gamble responsibly.',
+            )}
           </p>
 
           <button
@@ -91,7 +93,7 @@ function Footer() {
               <line x1="2" x2="22" y1="12" y2="12" />
               <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
             </svg>
-            <span className="pl-0.5">{t('English')} ▾</span>
+            <span className="pl-0.5">{languageLabel} ▾</span>
           </button>
         </div>
       </div>
