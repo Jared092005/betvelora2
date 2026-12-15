@@ -7,13 +7,18 @@ import HomeSidebar from '../components/home/HomeSidebar'
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
 import { useGameSearch, useGames } from '../hooks/useGames'
 import { useLanguage } from '../i18n/LanguageContext'
+import { useSiteNavigation } from '../site/navigation'
 
+// `section` / `gameType`: la fila solo se pide y se muestra si el sitio tiene activa esa
+// sección (y ese tipo de juego dentro de ella), igual que en frontend/.
 const HOME_SECTIONS = [
   {
     id: 'slots',
     title: 'Slots',
     viewAll: '/casino?filter=slots',
     source: { type: 'slot' },
+    section: 'casino',
+    gameType: 'SLOT',
     emptyMessage: 'No slot games are available right now.',
   },
   {
@@ -22,6 +27,7 @@ const HOME_SECTIONS = [
     badge: 'HOT',
     viewAll: '/crash-games',
     source: { type: 'crash' },
+    section: 'crash',
     emptyMessage: 'No crash games are available right now.',
   },
   {
@@ -30,6 +36,7 @@ const HOME_SECTIONS = [
     badge: 'LIVE',
     viewAll: '/casino-live',
     source: { category: 'casino_live' },
+    section: 'casino_live',
     live: true,
     emptyMessage: 'No live tables are available right now.',
   },
@@ -39,11 +46,14 @@ const HOME_SECTIONS = [
     badge: 'Fresh',
     viewAll: '/casino?filter=new',
     source: { category: 'casino', mode: 'new' },
+    section: 'casino',
     emptyMessage: 'No new games are available right now.',
   },
 ]
 
-function HomeSection({ section, games, loading, error, reload }) {
+function HomeSection({ section, games, loading, error, reload, visible }) {
+  if (!visible) return null
+
   return (
     <GameSection
       {...section}
@@ -67,10 +77,18 @@ function Home() {
     reload: reloadSearch,
   } = useGameSearch(debouncedTerm, { perPage: 24 })
 
-  const slots = useGames({ ...HOME_SECTIONS[0].source, perPage: 24 })
-  const crash = useGames({ ...HOME_SECTIONS[1].source, perPage: 24 })
-  const live = useGames({ ...HOME_SECTIONS[2].source, perPage: 24 })
-  const newGames = useGames({ ...HOME_SECTIONS[3].source, perPage: 60 })
+  const { isSectionActive, isSectionTypeActive, ready } = useSiteNavigation()
+  // Hasta conocer la configuración no se pide nada: así no se cargan secciones que el sitio no tiene.
+  const visible = HOME_SECTIONS.map(
+    (section) =>
+      ready &&
+      (section.gameType ? isSectionTypeActive(section.section, section.gameType) : isSectionActive(section.section)),
+  )
+
+  const slots = useGames({ ...HOME_SECTIONS[0].source, perPage: 24, enabled: visible[0] })
+  const crash = useGames({ ...HOME_SECTIONS[1].source, perPage: 24, enabled: visible[1] })
+  const live = useGames({ ...HOME_SECTIONS[2].source, perPage: 24, enabled: visible[2] })
+  const newGames = useGames({ ...HOME_SECTIONS[3].source, perPage: 60, enabled: visible[3] })
 
   const seenIds = new Set()
   slots.games.forEach((game) => seenIds.add(game.id))
@@ -122,12 +140,13 @@ function Home() {
             />
           ) : (
             <>
-              <HomeSection key={HOME_SECTIONS[0].id} section={HOME_SECTIONS[0]} {...slots} />
-              <HomeSection key={HOME_SECTIONS[1].id} section={HOME_SECTIONS[1]} {...crash} />
-              <HomeSection key={HOME_SECTIONS[2].id} section={HOME_SECTIONS[2]} {...live} />
+              <HomeSection key={HOME_SECTIONS[0].id} section={HOME_SECTIONS[0]} visible={visible[0]} {...slots} />
+              <HomeSection key={HOME_SECTIONS[1].id} section={HOME_SECTIONS[1]} visible={visible[1]} {...crash} />
+              <HomeSection key={HOME_SECTIONS[2].id} section={HOME_SECTIONS[2]} visible={visible[2]} {...live} />
               <HomeSection
                 key={HOME_SECTIONS[3].id}
                 section={HOME_SECTIONS[3]}
+                visible={visible[3]}
                 {...newGames}
                 games={newGamesFiltered}
               />

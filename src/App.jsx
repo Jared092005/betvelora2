@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 
 import { useAuth } from './auth/AuthContext'
@@ -5,7 +6,6 @@ import { loginPathFor } from './auth/redirect'
 import RequireAuth from './components/auth/RequireAuth'
 import LoadingSpinner from './components/spinners/LoadingSpinner'
 import Layout from './components/layout/Layout'
-import Betting from './pages/Betting'
 import Game from './pages/Game'
 import AccountLayout from './pages/account/AccountLayout'
 import AccountMessages from './pages/account/Messages'
@@ -17,21 +17,25 @@ import ResponsibleGambling from './pages/account/ResponsibleGambling'
 import Transactions from './pages/account/Transactions'
 import VerifyAccount from './pages/account/VerifyAccount'
 import Withdrawal from './pages/account/Withdrawal'
-import Casino from './pages/Casino'
-import CasinoLive from './pages/CasinoLive'
-import CrashGames from './pages/CrashGames'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
-import Poker from './pages/Poker'
 import Promotions from './pages/Promotions'
 import Login from './pages/auth/Login'
 import Register from './pages/auth/Register'
 import ResetPassword from './pages/auth/ResetPassword'
 import VerifyEmail from './pages/auth/VerifyEmail'
-import Virtual from './pages/Virtual'
 import { useSiteFeatures } from './hooks/useSiteFeatures'
-import { HOME_ALT_ROUTE, sportsbookService, useSiteNavigation } from './site/navigation'
+import { HOME_ALT_ROUTE, useSiteNavigation } from './site/navigation'
 import { useSiteConfig } from './site/SiteConfigContext'
+
+// Páginas de cada sección del sitio: se descargan solo al abrirlas, así un sitio que no
+// tiene una sección (p. ej. póker) nunca descarga su código.
+const Betting = lazy(() => import('./pages/Betting'))
+const Casino = lazy(() => import('./pages/Casino'))
+const CasinoLive = lazy(() => import('./pages/CasinoLive'))
+const CrashGames = lazy(() => import('./pages/CrashGames'))
+const Poker = lazy(() => import('./pages/Poker'))
+const Virtual = lazy(() => import('./pages/Virtual'))
 
 // Conserva la query (?next=, ?ref=, ?invite=…) al pasar de /auth/x a /x.
 function LegacyAuthRedirect({ to }) {
@@ -67,14 +71,17 @@ function PrivateSiteGuard({ children }) {
   return children
 }
 
-// Apuestas es un servicio del sitio: apagado en el backoffice, la ruta tampoco existe
-// aunque se escriba la URL a mano. Abierta sin sesión (se ve con el jugador demo).
-function BettingGuard({ children }) {
+// Cada sección existe solo si el sitio la tiene activa (config.structure del backoffice;
+// apuestas, el servicio sportsbook_iframe): si no, la ruta da 404 aunque se escriba la
+// URL a mano, y su página ni se descarga ni pide nada a la API.
+function SectionRoute({ section, children }) {
   const { config, status } = useSiteConfig()
+  const { isSectionActive } = useSiteNavigation()
+  const spinner = <LoadingSpinner className="min-h-[60vh] flex-1" />
 
-  if (!config && status === 'loading') return <LoadingSpinner className="min-h-[60vh] flex-1" />
-  if (config && !sportsbookService(config)?.active) return <NotFound />
-  return children
+  if (!config && status === 'loading') return spinner
+  if (!isSectionActive(section)) return <NotFound />
+  return <Suspense fallback={spinner}>{children}</Suspense>
 }
 
 function App() {
@@ -89,9 +96,30 @@ function App() {
       >
         <Route index element={<HomeEntry />} />
         <Route path={HOME_ALT_ROUTE.slice(1)} element={<Home />} />
-        <Route path="casino" element={<Casino />} />
-        <Route path="casino-live" element={<CasinoLive />} />
-        <Route path="crash-games" element={<CrashGames />} />
+        <Route
+          path="casino"
+          element={
+            <SectionRoute section="casino">
+              <Casino />
+            </SectionRoute>
+          }
+        />
+        <Route
+          path="casino-live"
+          element={
+            <SectionRoute section="casino_live">
+              <CasinoLive />
+            </SectionRoute>
+          }
+        />
+        <Route
+          path="crash-games"
+          element={
+            <SectionRoute section="crash">
+              <CrashGames />
+            </SectionRoute>
+          }
+        />
         <Route
           path="account"
           element={
@@ -113,15 +141,29 @@ function App() {
           {/* La información personal vive ahora en Otros (como en frontend/). */}
           <Route path="personal-information" element={<Navigate to="/account/others/personal" replace />} />
         </Route>
-        <Route path="poker" element={<Poker />} />
-        <Route path="virtual" element={<Virtual />} />
+        <Route
+          path="poker"
+          element={
+            <SectionRoute section="poker">
+              <Poker />
+            </SectionRoute>
+          }
+        />
+        <Route
+          path="virtual"
+          element={
+            <SectionRoute section="virtual">
+              <Virtual />
+            </SectionRoute>
+          }
+        />
         <Route path="promotions" element={<Promotions />} />
         <Route
           path="betting"
           element={
-            <BettingGuard>
+            <SectionRoute section="betting">
               <Betting />
-            </BettingGuard>
+            </SectionRoute>
           }
         />
         <Route path="*" element={<NotFound />} />
