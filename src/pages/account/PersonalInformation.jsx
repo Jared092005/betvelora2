@@ -325,42 +325,31 @@ function PersonalDataForm({ user, t, language }) {
   )
 }
 
+/** Sección "Información personal" de Otros: perfil y datos personales. */
 function PersonalInformation() {
   const { t, language } = useLanguage()
   const { user } = useAuth()
 
+  if (!user) return <LoadingSpinner label={t('Loading...')} className="min-h-[300px]" />
+
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="flex items-center gap-3 text-3xl font-black uppercase tracking-wide text-white">
-          <i className="fa-regular fa-user text-casino-scarlet" aria-hidden="true" />
-          {t('Personal information')}
-        </h1>
-        <p className="mt-3 text-sm text-zinc-400">{t('Keep your account details up to date.')}</p>
-      </div>
+    <div className="grid gap-6 lg:grid-cols-2">
+      <section className="rounded-2xl border border-white/[0.08] bg-[#0f1015] p-6">
+        <h3 className="flex items-center gap-3 border-b border-white/[0.06] pb-4 text-base font-bold text-white">
+          <i className="fa-solid fa-lock text-zinc-300" aria-hidden="true" />
+          {t('User profile')}
+        </h3>
+        {/* La key rellena el formulario de nuevo si cambia la cuenta. */}
+        <ProfileForm key={user.Id ?? user.Username} user={user} t={t} />
+      </section>
 
-      {!user ? (
-        <LoadingSpinner label={t('Loading...')} className="min-h-[300px]" />
-      ) : (
-        <div className="grid gap-6 lg:grid-cols-2">
-          <section className="rounded-2xl border border-white/[0.08] bg-[#0f1015] p-6">
-            <h2 className="flex items-center gap-3 border-b border-white/[0.06] pb-4 text-base font-bold text-white">
-              <i className="fa-solid fa-lock text-zinc-300" aria-hidden="true" />
-              {t('User profile')}
-            </h2>
-            {/* La key rellena el formulario de nuevo si cambia la cuenta. */}
-            <ProfileForm key={user.Id ?? user.Username} user={user} t={t} />
-          </section>
-
-          <section className="rounded-2xl border border-white/[0.08] bg-[#0f1015] p-6">
-            <h2 className="flex items-center gap-3 border-b border-white/[0.06] pb-4 text-base font-bold text-white">
-              <i className="fa-regular fa-user text-zinc-300" aria-hidden="true" />
-              {t('Personal data')}
-            </h2>
-            <PersonalDataForm key={user.Id ?? user.Username} user={user} t={t} language={language} />
-          </section>
-        </div>
-      )}
+      <section className="rounded-2xl border border-white/[0.08] bg-[#0f1015] p-6">
+        <h3 className="flex items-center gap-3 border-b border-white/[0.06] pb-4 text-base font-bold text-white">
+          <i className="fa-regular fa-user text-zinc-300" aria-hidden="true" />
+          {t('Personal data')}
+        </h3>
+        <PersonalDataForm key={user.Id ?? user.Username} user={user} t={t} language={language} />
+      </section>
     </div>
   )
 }

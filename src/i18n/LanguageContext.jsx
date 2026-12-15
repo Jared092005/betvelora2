@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 
 import { fetchSiteTranslations } from '../api/site'
 import { useSiteConfig } from '../site/SiteConfigContext'
@@ -7,6 +7,7 @@ import fr from './locales/fr'
 import it from './locales/it'
 import pt from './locales/pt'
 import tr from './locales/tr'
+import { baseLanguage, SUPPORTED_CODES, SUPPORTED_LANGUAGES } from './languages'
 
 const LanguageContext = createContext(null)
 
@@ -14,21 +15,7 @@ const LanguageContext = createContext(null)
 // ya son el texto en inglés, y una clave sin traducción se muestra así.
 const DICTIONARIES = { es, fr, it, pt, tr }
 
-// Idiomas que esta app tiene traducidos, con su nombre nativo. El sitio decide cuáles
-// se ofrecen (config.localization.languages); uno sin diccionario aquí no se ofrece.
-const SUPPORTED_LANGUAGES = [
-  { code: 'es', label: 'Español' },
-  { code: 'en', label: 'English' },
-  { code: 'fr', label: 'Français' },
-  { code: 'it', label: 'Italiano' },
-  { code: 'pt', label: 'Português' },
-  { code: 'tr', label: 'Türkçe' },
-]
-const SUPPORTED_CODES = SUPPORTED_LANGUAGES.map((item) => item.code)
 const STORAGE_KEY = 'velora-language'
-
-/** "es_ES", "pt-BR", "fr" → "es", "pt", "fr". */
-const baseLanguage = (code) => String(code ?? '').trim().toLowerCase().split(/[_-]/)[0]
 
 function translate(value, language, overrides) {
   if (!value) return value
@@ -37,6 +24,14 @@ function translate(value, language, overrides) {
   if (overrides && typeof overrides[value] === 'string' && overrides[value]) return overrides[value]
 
   return DICTIONARIES[language]?.[value] || value
+}
+
+/** Sustituye {nombre} por params.nombre (como translator() de frontend/). */
+function interpolate(text, params) {
+  if (!params || typeof text !== 'string') return text
+  return text.replace(/\{(\w+)\}/g, (match, name) =>
+    params[name] !== undefined && params[name] !== null ? String(params[name]) : match,
+  )
 }
 
 export function LanguageProvider({ children }) {
@@ -63,10 +58,13 @@ export function LanguageProvider({ children }) {
   // Un idioma guardado que el sitio ya no ofrece deja de valer: se vuelve al del sitio.
   const language = chosen && codes.includes(chosen) && SUPPORTED_CODES.includes(chosen) ? chosen : defaultLanguage
 
-  const setLanguage = (nextLanguage) => {
-    setChosen(nextLanguage)
-    window.localStorage.setItem(STORAGE_KEY, nextLanguage)
-  }
+  // Acepta códigos del sitio ("es_ES") o base ("es"); null = volver al idioma del sitio.
+  const setLanguage = useCallback((nextLanguage) => {
+    const code = nextLanguage ? baseLanguage(nextLanguage) : null
+    setChosen(code)
+    if (code) window.localStorage.setItem(STORAGE_KEY, code)
+    else window.localStorage.removeItem(STORAGE_KEY)
+  }, [])
 
   // <html lang> = idioma en el que se pinta la página (lectores de pantalla, mayúsculas…).
   useEffect(() => {
@@ -97,9 +95,9 @@ export function LanguageProvider({ children }) {
       language,
       languages,
       setLanguage,
-      t: (text) => translate(text, language, activeOverrides),
+      t: (text, params) => interpolate(translate(text, language, activeOverrides), params),
     }),
-    [language, languages, activeOverrides],
+    [language, languages, setLanguage, activeOverrides],
   )
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>

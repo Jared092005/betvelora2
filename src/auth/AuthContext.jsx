@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { fetchProfile, loginRequest, registerRequest, updateProfileRequest } from '../api/auth'
 import { clearCacheByPrefix } from '../api/cache'
 import { ApiError, UNAUTHORIZED_EVENT } from '../api/client'
+import { useLanguage } from '../i18n/LanguageContext'
 import {
   clearStoredAuth,
   getStoredAuth,
@@ -37,6 +38,7 @@ function withoutToken(data) {
 }
 
 export function AuthProvider({ children }) {
+  const { setLanguage } = useLanguage()
   const [auth, setAuth] = useState(getStoredAuth)
   const [user, setUser] = useState(() => (getStoredAuth() ? getStoredUser() : null))
   // 'checking' (hay token y se está validando) | 'authenticated' | 'guest'
@@ -50,8 +52,10 @@ export function AuthProvider({ children }) {
   const profileFetchedAtRef = useRef(0)
 
   const applySession = useCallback((nextAuth, profile) => {
-    // La ficha de un juego depende del jugador (moneda admitida): no se reutiliza entre sesiones.
+    // La ficha de un juego depende del jugador (moneda admitida) y la moneda e idioma de
+    // la cuenta son suyos: nada de eso se reutiliza entre sesiones.
     clearCacheByPrefix('game:')
+    clearCacheByPrefix('player:')
     tokenRef.current = nextAuth.token
     setStoredAuth(nextAuth)
     setStoredUser(profile)
@@ -63,6 +67,7 @@ export function AuthProvider({ children }) {
 
   const clearSession = useCallback((reason = null) => {
     clearCacheByPrefix('game:')
+    clearCacheByPrefix('player:')
     tokenRef.current = null
     profileFetchedAtRef.current = 0
     clearStoredAuth()
@@ -198,9 +203,14 @@ export function AuthProvider({ children }) {
       }
 
       applySession(nextAuth, profile)
+
+      // El idioma guardado en la cuenta manda sobre el de este navegador (como en frontend/).
+      const accountLanguage = profile?.Language ?? data?.Language
+      if (typeof accountLanguage === 'string' && accountLanguage) setLanguage(accountLanguage)
+
       return profile
     },
-    [applySession],
+    [applySession, setLanguage],
   )
 
   const register = useCallback(

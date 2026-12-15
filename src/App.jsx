@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 
 import { useAuth } from './auth/AuthContext'
 import { loginPathFor } from './auth/redirect'
@@ -11,7 +11,7 @@ import AccountLayout from './pages/account/AccountLayout'
 import AccountMessages from './pages/account/Messages'
 import Dashboard from './pages/account/Dashboard'
 import Deposit from './pages/account/Deposit'
-import PersonalInformation from './pages/account/PersonalInformation'
+import Others from './pages/account/Others'
 import AccountPromotions from './pages/account/Promotions'
 import ResponsibleGambling from './pages/account/ResponsibleGambling'
 import Transactions from './pages/account/Transactions'
@@ -37,6 +37,12 @@ import { useSiteConfig } from './site/SiteConfigContext'
 function LegacyAuthRedirect({ to }) {
   const { search } = useLocation()
   return <Navigate to={`${to}${search}`} replace />
+}
+
+// /others/conversions?from=EUR → /account/others/conversions?from=EUR
+function LegacyOthersRedirect() {
+  const { section } = useParams()
+  return <LegacyAuthRedirect to={`/account/others/${section}`} />
 }
 
 // "/" abre la sección que el backoffice marca como inicio (config.menu.home);
@@ -102,7 +108,10 @@ function App() {
           <Route path="verify" element={<VerifyAccount />} />
           <Route path="responsible-gambling" element={<ResponsibleGambling />} />
           <Route path="messages" element={<AccountMessages />} />
-          <Route path="personal-information" element={<PersonalInformation />} />
+          <Route path="others" element={<Navigate to="/account/others/personal" replace />} />
+          <Route path="others/:section" element={<Others />} />
+          {/* La información personal vive ahora en Otros (como en frontend/). */}
+          <Route path="personal-information" element={<Navigate to="/account/others/personal" replace />} />
         </Route>
         <Route path="poker" element={<Poker />} />
         <Route path="virtual" element={<Virtual />} />
@@ -135,6 +144,10 @@ function App() {
       <Route path="auth/verify-email" element={<VerifyEmail />} />
       <Route path="auth/forgot-password" element={<LegacyAuthRedirect to="/reset-password" />} />
       <Route path="auth/login" element={<LegacyAuthRedirect to="/login" />} />
+      {/* Direcciones de cuenta del frontend anterior (enlaces guardados o del backend). */}
+      <Route path="others" element={<LegacyAuthRedirect to="/account/others/personal" />} />
+      <Route path="others/:section" element={<LegacyOthersRedirect />} />
+      <Route path="personal-information" element={<LegacyAuthRedirect to="/account/others/personal" />} />
       <Route path="auth/register" element={<LegacyAuthRedirect to="/register" />} />
     </Routes>
   )

@@ -12,7 +12,7 @@ const links = [
   { to: '/account/verify', label: 'Verify account', icon: 'fa-solid fa-shield-halved' },
   { to: '/account/responsible-gambling', label: 'Responsible gambling', icon: 'fa-solid fa-shield-heart' },
   { to: '/account/messages', label: 'Messages', icon: 'fa-regular fa-envelope' },
-  { to: '/account/personal-information', label: 'Personal information', icon: 'fa-regular fa-user' },
+  { to: '/account/others', label: 'Others', icon: 'fa-solid fa-gear' },
 ]
 
 function AccountSidebar() {

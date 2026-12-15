@@ -5,6 +5,7 @@ import { useAuth } from '../../auth/AuthContext'
 import { useLogoutConfirm } from '../../auth/LogoutConfirm'
 import { mainNav } from '../../config/navigation'
 import { useBalance } from '../../hooks/useBalance'
+import { useChangeLanguage } from '../../hooks/useChangeLanguage'
 import { useUnreadMessages } from '../../hooks/useUnreadMessages'
 import { useSiteNavigation } from '../../site/navigation'
 import { useLanguage } from '../../i18n/LanguageContext'
@@ -30,7 +31,9 @@ function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [languageOpen, setLanguageOpen] = useState(false)
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false)
-  const { language, languages, setLanguage, t } = useLanguage()
+  const { language, t } = useLanguage()
+  // Con sesión, cambiar de idioma también lo guarda en la cuenta.
+  const { options: languages, changeLanguage } = useChangeLanguage()
   const { visibleKeys, homeRoute } = useSiteNavigation()
   // Menú principal en el orden y con las secciones que marca el backoffice.
   const navItems = visibleKeys
@@ -224,7 +227,7 @@ function Header() {
                     role="option"
                     aria-selected={language === option.code}
                     onClick={() => {
-                      setLanguage(option.code)
+                      changeLanguage(option.code)
                       setLanguageOpen(false)
                     }}
                     className={
@@ -374,20 +377,20 @@ function Header() {
             </button>
 
             {languageMenuOpen && (
-              <div className="ml-7 flex gap-2 pb-2">
+              <div className="ml-7 grid grid-cols-2 gap-2 pb-2">
                 {languages.map((option) => (
                   <button
                     key={option.code}
                     type="button"
                     onClick={() => {
-                      setLanguage(option.code)
+                      changeLanguage(option.code)
                       setLanguageMenuOpen(false)
                     }}
                     aria-pressed={language === option.code}
                     className={
                       language === option.code
-                        ? 'flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#d91528] px-3 py-2 text-xs font-semibold text-white'
-                        : 'flex flex-1 items-center justify-center gap-2 rounded-lg border border-white/10 text-xs font-semibold text-zinc-300 transition hover:bg-white/5 hover:text-white'
+                        ? 'flex items-center justify-center gap-2 rounded-lg bg-[#d91528] px-3 py-2 text-xs font-semibold text-white'
+                        : 'flex items-center justify-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-zinc-300 transition hover:bg-white/5 hover:text-white'
                     }
                   >
                     <i className="fa-solid fa-globe" aria-hidden="true" />

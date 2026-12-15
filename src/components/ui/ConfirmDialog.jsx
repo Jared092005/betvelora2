@@ -8,6 +8,9 @@ const FOCUSABLE = 'button:not([disabled]), a[href], input:not([disabled]), [tabi
  * - Escape, clic fuera o "Cancelar" llaman a `onCancel`.
  * - El foco empieza en "Cancelar" (la opción segura), queda atrapado dentro del
  *   diálogo y vuelve al elemento que lo abrió al cerrarse.
+ * - Opcionales: `children` (contenido extra bajo la descripción), `extraAction`
+ *   ({ label, onClick }: una tercera opción) y `busy` (desactiva las acciones
+ *   mientras se procesa).
  */
 function ConfirmDialog({
   open,
@@ -17,6 +20,9 @@ function ConfirmDialog({
   cancelLabel,
   onConfirm,
   onCancel,
+  children,
+  extraAction,
+  busy = false,
 }) {
   const titleId = useId()
   const descriptionId = useId()
@@ -85,10 +91,9 @@ function ConfirmDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
-        className="relative w-full max-w-sm rounded-2xl border border-white/10 bg-[#121318] p-6 text-center shadow-2xl transition duration-200 starting:scale-95 starting:opacity-0 sm:p-8"
+        aria-busy={busy || undefined}
+        className={`relative w-full ${children ? 'max-w-md' : 'max-w-sm'} rounded-2xl border border-white/10 bg-[#121318] p-6 text-center shadow-2xl transition duration-200 starting:scale-95 starting:opacity-0 sm:p-8`}
       >
-        
-
         <h2 id={titleId} className="mt-5 text-lg font-black uppercase tracking-wide text-white">
           {title}
         </h2>
@@ -99,11 +104,29 @@ function ConfirmDialog({
           </p>
         )}
 
-        <div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row">
+        {children && <div className="mt-4 space-y-3 text-left text-sm leading-relaxed text-zinc-300">{children}</div>}
+
+        <div className={`mt-7 flex flex-col-reverse gap-3 ${extraAction ? '' : 'sm:flex-row'}`}>
           <button ref={cancelRef} type="button" onClick={onCancel} className="account-btn-secondary flex-1">
             {cancelLabel}
           </button>
-          <button type="button" onClick={onConfirm} className="account-btn-primary flex-1">
+          {extraAction && (
+            <button
+              type="button"
+              onClick={extraAction.onClick}
+              disabled={busy}
+              className="account-btn-secondary flex-1 disabled:cursor-wait disabled:opacity-60"
+            >
+              {extraAction.label}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onConfirm}
+            disabled={busy}
+            className="account-btn-primary flex-1 disabled:cursor-wait disabled:opacity-60"
+          >
+            {busy && <i className="fa-solid fa-spinner fa-spin" aria-hidden="true" />}
             {confirmLabel}
           </button>
         </div>
