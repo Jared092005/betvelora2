@@ -49,10 +49,14 @@ function LegacyOthersRedirect() {
   return <LegacyAuthRedirect to={`/account/others/${section}`} />
 }
 
-// "/" abre la sección que el backoffice marca como inicio (config.menu.home);
-// el lobby sigue disponible en /home.
+// "/" abre la página de inicio que marca el backoffice (config.menu.home): el lobby,
+// o una sección como /betting o /casino. Con otra página de inicio, el lobby sigue en /home.
+// Hasta conocer la configuración no se pinta nada: así nunca se ve el lobby un instante
+// antes de saltar a la página de inicio.
 function HomeEntry() {
-  const { openingRoute } = useSiteNavigation()
+  const { openingRoute, ready } = useSiteNavigation()
+
+  if (!ready) return <LoadingSpinner className="min-h-[60vh] flex-1" />
   return openingRoute ? <Navigate to={openingRoute} replace /> : <Home />
 }
 

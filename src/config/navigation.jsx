@@ -1,5 +1,6 @@
 // `key`: entrada del menú del backoffice (ver site/navigation.js).
 // `section`: sección de config.structure que debe estar activa para mostrar el enlace.
+// `gameType`: además, tipo de juego que esa sección debe incluir (structure[section].types).
 
 export const mainNav = [
   { key: 'home', label: 'Home', to: '/', end: true, icon: 'fa-solid fa-house' },
@@ -13,15 +14,15 @@ export const mainNav = [
 ]
 
 export const sidebarNav = [
-  { label: 'Lobby', to: '/', end: true, icon: 'fa-solid fa-gamepad' },
-  { label: 'Popular Games', to: '/casino?filter=popular', icon: 'fa-solid fa-fire-flame-curved', tag: 'HOT' },
-  { label: 'New Games', to: '/casino?filter=new', icon: 'fa-solid fa-wand-magic-sparkles' },
-  { label: 'Slots', to: '/casino?filter=slots', icon: 'fa-solid fa-gem' },
+  { label: 'Lobby', to: '/', end: true, icon: 'fa-solid fa-gamepad', section: 'casino' },
+  { label: 'Popular Games', to: '/casino?filter=popular', icon: 'fa-solid fa-fire-flame-curved', tag: 'HOT', section: 'casino' },
+  { label: 'New Games', to: '/casino?filter=new', icon: 'fa-solid fa-wand-magic-sparkles', section: 'casino' },
+  { label: 'Slots', to: '/casino?filter=slots', icon: 'fa-solid fa-gem', section: 'casino', gameType: 'SLOT' },
   { label: 'Crash Games', to: '/crash-games', icon: 'fa-solid fa-rocket', section: 'crash' },
   { label: 'Scratch', to: '/casino?filter=scratch', icon: 'fa-solid fa-ticket', section: 'scratch' },
-  { label: 'Table Games', to: '/casino?filter=table', icon: 'fa-solid fa-table-cells-large' },
-  { label: 'My Games', to: '/casino?filter=my', icon: 'fa-solid fa-clock-rotate-left' },
-  { label: 'My Favorites', to: '/casino?filter=favorites', icon: 'fa-solid fa-heart' },
+  { label: 'Table Games', to: '/casino?filter=table', icon: 'fa-solid fa-table-cells-large', section: 'casino', gameType: 'TABLE_GAMES' },
+  { label: 'My Games', to: '/casino?filter=my', icon: 'fa-solid fa-clock-rotate-left', section: 'casino' },
+  { label: 'My Favorites', to: '/casino?filter=favorites', icon: 'fa-solid fa-heart', section: 'casino' },
 ]
 
 export const homeCategories = [
@@ -35,8 +36,8 @@ export const homeCategories = [
 ]
 
 export const footerLinks = [
-  { label: 'My Games', to: '/casino?filter=my' },
-  { label: 'My Favorites', to: '/casino?filter=favorites' },
-  { label: 'New Games', to: '/casino?filter=new' },
-  { label: 'Popular Games', to: '/casino?filter=popular' },
+  { label: 'My Games', to: '/casino?filter=my', section: 'casino' },
+  { label: 'My Favorites', to: '/casino?filter=favorites', section: 'casino' },
+  { label: 'New Games', to: '/casino?filter=new', section: 'casino' },
+  { label: 'Popular Games', to: '/casino?filter=popular', section: 'casino' },
 ]

@@ -2,11 +2,13 @@ import { Link } from 'react-router-dom'
 
 import { footerLinks } from '../../config/navigation'
 import { useLanguage } from '../../i18n/LanguageContext'
+import { useSiteNavigation } from '../../site/navigation'
 import { useSiteConfig } from '../../site/SiteConfigContext'
 import Logo from '../ui/Logo'
 
 function Footer() {
   const { t, language, languages } = useLanguage()
+  const { isItemAvailable } = useSiteNavigation()
   const languageLabel = languages.find((item) => item.code === language)?.label ?? language
   const { config } = useSiteConfig()
   // Métodos de pago activos del sitio (config.payment_methods del backoffice).
@@ -30,7 +32,7 @@ function Footer() {
         <div className="space-y-3">
           <h3 className="text-xs font-bold uppercase tracking-wider text-white">{t('CASINO')}</h3>
           <ul className="space-y-2 text-xs text-zinc-400">
-            {footerLinks.map((link) => (
+            {footerLinks.filter(isItemAvailable).map((link) => (
               <li key={link.to}>
                 <Link to={link.to} className="transition-colors duration-150 hover:text-white">
                   {t(link.label)}

@@ -9,6 +9,7 @@ import { usePlayerGames } from '../../hooks/usePlayerGames'
 import { useRecentWinners } from '../../hooks/useRecentWinners'
 import { useLanguage } from '../../i18n/LanguageContext'
 import { useLibrary } from '../../library/LibraryContext'
+import { useSiteNavigation } from '../../site/navigation'
 import GamesCatalog from '../games/GamesCatalog'
 import InfiniteScroll from '../ui/InfiniteScroll'
 import CatalogMobileFilters from './CatalogMobileFilters'
@@ -30,7 +31,7 @@ function CatalogPage({
   title,
   icon,
   searchPlaceholder = 'Search games...',
-  filters = [],
+  filters: allFilters = [],
   source = {},
   perPage = 24,
   sidebar = {},
@@ -43,6 +44,10 @@ function CatalogPage({
   const { t } = useLanguage()
   const { guestFavorites, isFavorite } = useLibrary()
   const { isAuthenticated } = useAuth()
+  const { isItemAvailable } = useSiteNavigation()
+  // Filtros de secciones o tipos de juego que el sitio no tiene: no se ofrecen, y un
+  // ?filter= que apunte a uno de ellos vuelve al primero.
+  const filters = useMemo(() => allFilters.filter(isItemAvailable), [allFilters, isItemAvailable])
   // Ganadores reales del sitio; sin endpoint o sin datos, el banner no aparece.
   const recentWinners = useRecentWinners()
   const location = useLocation()

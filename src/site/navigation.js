@@ -65,6 +65,8 @@ export function sportsbookService(config) {
  *   Apuestas depende del servicio, no de `structure`, y no se muestra hasta conocerlo.
  * - isSectionTypeActive(section, type): además, que la sección incluya ese tipo de juego
  *   (p. ej. 'casino' + 'SLOT'); si el sitio no detalla los tipos, basta con la sección.
+ * - isItemAvailable(item): para enlaces y filtros con `section` (y opcional `gameType`);
+ *   un elemento sin `section` siempre está disponible.
  * - visibleKeys: entradas del menú principal, en el orden del backoffice.
  * - openingRoute: ruta que debe abrir "/" (null = el lobby).
  * - ready: si ya se conoce la configuración (o falló y se usan los valores por defecto).
@@ -87,6 +89,8 @@ export function useSiteNavigation() {
       const types = structure?.[section]?.types
       return !Array.isArray(types) || types.includes(type)
     }
+    const isItemAvailable = (item) =>
+      !item?.section || (item.gameType ? isSectionTypeActive(item.section, item.gameType) : isSectionActive(item.section))
     const isKeyActive = (key) => isSectionActive(MENU_SECTIONS[key])
     const menu = normalizeMenu(config?.menu)
 
@@ -108,6 +112,7 @@ export function useSiteNavigation() {
     return {
       isSectionActive,
       isSectionTypeActive,
+      isItemAvailable,
       visibleKeys,
       openingRoute,
       homeRoute: openingRoute ? HOME_ALT_ROUTE : '/',

@@ -25,8 +25,9 @@ function CasinoSidebar({ brands: providedBrands }) {
   const hasBrandsProp = Array.isArray(providedBrands)
   const { brands: fetchedBrands } = useBrands('casino', { enabled: !hasBrandsProp })
   const brands = hasBrandsProp ? providedBrands : fetchedBrands
-  const { isSectionActive } = useSiteNavigation()
-  const items = sidebarNav.filter((item) => isSectionActive(item.section)).map((item) =>
+  const { isItemAvailable } = useSiteNavigation()
+  // Solo las secciones y tipos de juego que el sitio tiene activos (p. ej. sin SLOT no hay Slots).
+  const items = sidebarNav.filter(isItemAvailable).map((item) =>
     item.label === 'Lobby' ? { ...item, to: '/casino' } : item,
   )
 
