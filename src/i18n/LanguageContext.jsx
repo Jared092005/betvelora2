@@ -217,6 +217,23 @@ const dictionary = {
   'Debit': 'Cargo',
   'Transaction': 'Movimiento',
   'Payment methods': 'Métodos de pago',
+  // Datos personales
+  'Enter a valid phone number, with the country prefix.': 'Introduce un teléfono válido, con el prefijo del país.',
+  'Include the country prefix.': 'Incluye el prefijo del país.',
+  'Information updated': 'Datos actualizados',
+  'Profile updated': 'Perfil actualizado',
+  'The birth date cannot be in the future.': 'La fecha de nacimiento no puede ser futura.',
+  'There are no changes to save.': 'No hay cambios que guardar.',
+  'You must enter your current password to change it.': 'Introduce tu contraseña actual para cambiarla.',
+  // Apuestas deportivas
+  'Betting is not available right now': 'Las apuestas no están disponibles ahora mismo',
+  'The sports section is under maintenance. Please come back later.':
+    'La sección de deportes está en mantenimiento. Vuelve a intentarlo más tarde.',
+  'This is taking too long to load': 'Está tardando demasiado en cargar',
+  'Loading betting': 'Cargando apuestas',
+  'Trouble loading this section?': '¿Problemas para cargar esta sección?',
+  'Section menu': 'Menú de la sección',
+  'Go back': 'Volver',
   // Verificación de email
   'Invalid or expired verification token': 'El enlace de verificación no es válido o ha caducado.',
   'Email verification': 'Verificación de email',
@@ -232,6 +249,7 @@ const dictionary = {
   'If the email exists and is unverified, a verification email has been sent.': 'Si el email existe y aún no está verificado, te hemos enviado un email de verificación.',
   'Resend verification email': 'Reenviar email de verificación',
   // Bonos y promociones
+  bonus: 'bono',
   'A friend invited you to join.': 'Un amigo te ha invitado a unirte.',
   'Active': 'Activo',
   'Active bonus': 'Bono activo',

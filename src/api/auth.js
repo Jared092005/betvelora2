@@ -56,3 +56,12 @@ export function verifyEmailRequest(token) {
 export function resendVerificationRequest(email) {
   return request('/auth/resend-verification', { method: 'POST', auth: false, json: { email } })
 }
+
+/**
+ * PUT /my-profile — datos personales y/o cambio de contraseña. Campos que entiende
+ * el backend (como el frontend oficial): first_name, last_name, birth_date, phone,
+ * country, city, address y, para la contraseña, password (actual), new_pwd, conf_new_pwd.
+ */
+export function updateProfileRequest(payload) {
+  return request('/my-profile', { method: 'PUT', json: payload })
+}

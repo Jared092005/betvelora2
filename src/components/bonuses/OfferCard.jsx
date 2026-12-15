@@ -2,19 +2,54 @@ import { useState } from 'react'
 
 import { useBalance } from '../../hooks/useBalance'
 import { useLanguage } from '../../i18n/LanguageContext'
-import { bonusTypeMeta, bonusValue } from '../../utils/bonuses'
+import { bannerSource, bonusTypeMeta, bonusValue } from '../../utils/bonuses'
+
+/**
+ * Banner subido en el backoffice, tal cual: imagen, o banner interactivo (.html) en
+ * un iframe aislado (sandbox sin acceso a esta web: no lee la sesión ni las cookies).
+ * Si no se puede cargar, no se pinta y la tarjeta queda con su formato normal.
+ */
+function OfferBanner({ url, name }) {
+  const [failed, setFailed] = useState(false)
+  const source = bannerSource(url)
+
+  if (!source || failed) return null
+
+  if (source.kind === 'html') {
+    return (
+      <iframe
+        src={source.url}
+        title={name || 'Banner'}
+        sandbox="allow-scripts"
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        className="aspect-[16/7] w-full border-0 bg-black"
+      />
+    )
+  }
+
+  return (
+    <img
+      src={source.url}
+      alt={name || ''}
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className="aspect-[16/6] w-full object-cover"
+    />
+  )
+}
 
 /**
  * Tarjeta de una oferta o campaña de bono. Solo pinta lo que manda el servidor:
  * un dato que no llega simplemente no aparece (sin condiciones inventadas).
  * `highlight` usa el fondo rojo de los banners de la portada.
+ * `publicOffer`: oferta pública (/site/offers) → la cifra se muestra tal como se subió.
  */
-function OfferCard({ offer, highlight = false, children }) {
+function OfferCard({ offer, highlight = false, publicOffer = false, children }) {
   const { t } = useLanguage()
   const balance = useBalance()
-  const [bannerFailed, setBannerFailed] = useState(false)
   const type = bonusTypeMeta(offer.type)
-  const value = bonusValue(offer, { formatMoney: balance.format, t })
+  const value = bonusValue(offer, { formatMoney: balance.format, t, raw: publicOffer })
   const wagering = Number(offer.wagering_multiplier)
   const minDeposit = Number(offer.min_deposit)
   const expiryDays = Number(offer.expiry_days)
@@ -28,15 +63,7 @@ function OfferCard({ offer, highlight = false, children }) {
           : 'border-white/10 bg-gradient-to-br from-[#181820] via-velora-card to-velora-black hover:border-white/30 hover:shadow-black/50'
       }`}
     >
-      {banner && !bannerFailed && (
-        <img
-          src={banner}
-          alt=""
-          loading="lazy"
-          onError={() => setBannerFailed(true)}
-          className="aspect-[16/6] w-full object-cover"
-        />
-      )}
+      <OfferBanner key={banner} url={banner} name={offer.name} />
 
       <div className="relative flex flex-1 flex-col p-5">
         <div
@@ -57,7 +84,12 @@ function OfferCard({ offer, highlight = false, children }) {
 
           <h3 className="text-base font-bold tracking-wide text-white">{offer.name || offer.campaign_name || t('Promotion')}</h3>
 
-          {value && <p className="text-2xl font-black tracking-tight text-white">{value}</p>}
+          {value && (
+            <p className="text-2xl font-black tracking-tight text-white">
+              {value}
+              {publicOffer && <span className="ml-1.5 text-sm font-semibold text-zinc-400">{t('bonus')}</span>}
+            </p>
+          )}
 
           {offer.description && <p className="text-xs leading-relaxed text-zinc-400">{offer.description}</p>}
 

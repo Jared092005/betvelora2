@@ -5,6 +5,7 @@ import { loginPathFor } from './auth/redirect'
 import RequireAuth from './components/auth/RequireAuth'
 import LoadingSpinner from './components/spinners/LoadingSpinner'
 import Layout from './components/layout/Layout'
+import Betting from './pages/Betting'
 import Game from './pages/Game'
 import AccountLayout from './pages/account/AccountLayout'
 import AccountMessages from './pages/account/Messages'
@@ -29,7 +30,8 @@ import ResetPassword from './pages/auth/ResetPassword'
 import VerifyEmail from './pages/auth/VerifyEmail'
 import Virtual from './pages/Virtual'
 import { useSiteFeatures } from './hooks/useSiteFeatures'
-import { HOME_ALT_ROUTE, useSiteNavigation } from './site/navigation'
+import { HOME_ALT_ROUTE, sportsbookService, useSiteNavigation } from './site/navigation'
+import { useSiteConfig } from './site/SiteConfigContext'
 
 // Conserva la query (?next=, ?ref=, ?invite=…) al pasar de /auth/x a /x.
 function LegacyAuthRedirect({ to }) {
@@ -56,6 +58,16 @@ function PrivateSiteGuard({ children }) {
   if (!features.access.private_site || PUBLIC_WHEN_PRIVATE.includes(location.pathname)) return children
   if (status === 'checking' && !user) return <LoadingSpinner className="min-h-screen" />
   if (status === 'guest') return <Navigate to={loginPathFor(location)} replace />
+  return children
+}
+
+// Apuestas es un servicio del sitio: apagado en el backoffice, la ruta tampoco existe
+// aunque se escriba la URL a mano. Abierta sin sesión (se ve con el jugador demo).
+function BettingGuard({ children }) {
+  const { config, status } = useSiteConfig()
+
+  if (!config && status === 'loading') return <LoadingSpinner className="min-h-[60vh] flex-1" />
+  if (config && !sportsbookService(config)?.active) return <NotFound />
   return children
 }
 
@@ -95,6 +107,14 @@ function App() {
         <Route path="poker" element={<Poker />} />
         <Route path="virtual" element={<Virtual />} />
         <Route path="promotions" element={<Promotions />} />
+        <Route
+          path="betting"
+          element={
+            <BettingGuard>
+              <Betting />
+            </BettingGuard>
+          }
+        />
         <Route path="*" element={<NotFound />} />
       </Route>
       {/* Jugar requiere sesión: sin ella, al abrir un juego se va al login y se vuelve aquí. */}

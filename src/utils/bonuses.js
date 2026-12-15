@@ -28,10 +28,14 @@ export function bonusTypeMeta(type) {
  * depósito y cashback en %, giros gratis en nº de giros, el resto en dinero.
  * Devuelve null si la API no trae la cifra.
  */
-export function bonusValue(bonus, { formatMoney, t }) {
+export function bonusValue(bonus, { formatMoney, t, raw = false }) {
   const key = bonusTypeKey(bonus?.type)
   const amount = Number(bonus?.amount)
   const spins = Number(bonus?.free_spins_total)
+
+  // Ofertas públicas (/site/offers): la cifra tal como se subió, sin añadir % ni moneda
+  // (mismo criterio que el frontend oficial: el backoffice no dice en qué unidad va).
+  if (raw) return amount > 0 ? String(amount) : null
 
   if (key === 'FREE_SPINS') {
     const total = spins > 0 ? spins : amount
@@ -56,4 +60,22 @@ export function formatBonusDate(value, language) {
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return String(value)
   return new Intl.DateTimeFormat(language, { dateStyle: 'medium' }).format(date)
+}
+
+/**
+ * Qué hacer con el banner que se subió en el backoffice:
+ * - 'image' → imagen; 'html' → banner interactivo (.html) en un iframe aislado;
+ * - null → no se puede mostrar (vacío, o una ruta local tipo file:///C:/… que ningún
+ *   navegador puede cargar desde la web).
+ */
+export function bannerSource(url) {
+  if (typeof url !== 'string' || !url.trim()) return null
+
+  try {
+    const parsed = new URL(url.trim(), window.location.origin)
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null
+    return { url: parsed.href, kind: /\.html?$/i.test(parsed.pathname) ? 'html' : 'image' }
+  } catch {
+    return null
+  }
 }

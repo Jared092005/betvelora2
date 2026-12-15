@@ -8,7 +8,7 @@ import { useSiteNavigation } from '../../site/navigation'
  * MobileNavDrawer — barra de navegación inferior para móvil y tablet.
  * Recreada a partir de la referencia `assets/mobileNavDrawer.png` y adaptada
  * al design system: estado activo en dorado, mismos iconos que el Header
- * de escritorio y cinco accesos que caben desde 320px.
+ * de escritorio y hasta seis accesos (con Apuestas) que caben desde 320px.
  *
  * Solo se muestra por debajo de `lg` (1024px); en escritorio manda el Header.
  */
@@ -18,6 +18,9 @@ const allNavItems = [
   { label: 'Live', to: '/casino-live', icon: 'fa-video', section: 'casino_live' },
   { label: 'Crash', to: '/crash-games', icon: 'fa-rocket', section: 'crash' },
   { label: 'Virtual', to: '/virtual', icon: 'fa-gamepad', section: 'virtual' },
+  // Como en frontend/: apuestas es un servicio, va después de las pestañas de juegos
+  // y solo aparece si el backoffice lo tiene activo.
+  { label: 'Betting', to: '/betting', icon: 'fa-futbol', section: 'betting' },
 ]
 
 export default function MobileNavDrawer() {
@@ -49,7 +52,7 @@ export default function MobileNavDrawer() {
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `flex h-16 flex-col items-center justify-center gap-1.5 px-0.5 transition-colors duration-200 ${
+                `flex h-16 flex-col items-center justify-center gap-1.5 px-0.5 transition-colors max-[359px]:px-0 duration-200 ${
                   isActive
                     ? 'text-velora-red drop-shadow-[0_0_8px_rgba(245,158,11,0.35)]'
                     : 'text-[#818286] hover:text-slate-200'

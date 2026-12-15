@@ -40,7 +40,7 @@ function HomePromos({ limit = 2 }) {
           const buttonClass = highlight ? primaryButton : secondaryButton
 
           return (
-            <OfferCard key={offer.id ?? offer.token ?? offer.name} offer={offer} highlight={highlight}>
+            <OfferCard key={offer.id ?? offer.token ?? offer.name} offer={offer} highlight={highlight} publicOffer={!isAuthenticated}>
               {!isAuthenticated ? (
                 <Link to="/register" className={buttonClass}>
                   <span>{t('Sign up and claim')}</span>

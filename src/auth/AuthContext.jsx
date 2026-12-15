@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 
-import { fetchProfile, loginRequest, registerRequest } from '../api/auth'
+import { fetchProfile, loginRequest, registerRequest, updateProfileRequest } from '../api/auth'
 import { clearCacheByPrefix } from '../api/cache'
 import { ApiError, UNAUTHORIZED_EVENT } from '../api/client'
 import {
@@ -222,6 +222,25 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(() => clearSession(), [clearSession])
 
+  /** Guarda cambios del perfil y deja el perfil actualizado en toda la app. */
+  const updateProfile = useCallback(
+    async (payload) => {
+      const data = await updateProfileRequest(payload)
+      const profile = data && typeof data === 'object' && !Array.isArray(data) ? withoutToken(data) : null
+
+      // Si la API devuelve el perfil, se usa; si no, se vuelve a pedir.
+      if (profile && (profile.Username || profile.Id)) {
+        profileFetchedAtRef.current = Date.now()
+        setStoredUser(profile)
+        setUser(profile)
+        return profile
+      }
+
+      return refreshProfile()
+    },
+    [refreshProfile],
+  )
+
   const value = useMemo(
     () => ({
       auth,
@@ -234,8 +253,9 @@ export function AuthProvider({ children }) {
       register,
       logout,
       refreshProfile,
+      updateProfile,
     }),
-    [auth, user, status, endReason, login, register, logout, refreshProfile],
+    [auth, user, status, endReason, login, register, logout, refreshProfile, updateProfile],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

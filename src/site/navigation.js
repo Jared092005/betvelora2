@@ -4,7 +4,8 @@ import { useSiteConfig } from './SiteConfigContext'
 
 // Menú del jugador configurado en el backoffice (config.menu = { order, hidden, home }),
 // con las mismas reglas que el frontend oficial (frontend/src/site/menu.js):
-// - una entrada solo existe si su sección está activa en `config.structure`;
+// - una entrada solo existe si su sección está activa en `config.structure`
+//   (apuestas: si el servicio `config.services.sportsbook_iframe` está activo);
 // - `order` reordena, `hidden` oculta y `home` elige qué abre "/".
 // Sin configuración (cargando o error) se usa el menú por defecto, completo.
 
@@ -21,7 +22,7 @@ export const MENU_SECTIONS = {
   betting: 'betting',
 }
 
-/** Rutas de esta app. `betting` aún no tiene página propia, así que no se enlaza. */
+/** Rutas de esta app. */
 export const MENU_ROUTES = {
   home: '/',
   casino: '/casino',
@@ -29,6 +30,7 @@ export const MENU_ROUTES = {
   crash: '/crash-games',
   poker: '/poker',
   virtual: '/virtual',
+  betting: '/betting',
   bonus: '/promotions',
 }
 
@@ -52,8 +54,15 @@ export function normalizeMenu(raw) {
   return { order, hidden, home }
 }
 
+/** Servicio de apuestas deportivas: { active, gameId } o null si el sitio no lo tiene. */
+export function sportsbookService(config) {
+  const service = config?.services?.sportsbook_iframe
+  return service && typeof service === 'object' ? service : null
+}
+
 /**
  * - isSectionActive(section): si una sección del lobby está activa en el sitio.
+ *   Apuestas depende del servicio, no de `structure`, y no se muestra hasta conocerlo.
  * - visibleKeys: entradas del menú principal, en el orden del backoffice.
  * - openingRoute: ruta que debe abrir "/" (null = el lobby).
  * - homeRoute: dirección del lobby ("/" o "/home" si "/" abre otra sección).
@@ -63,7 +72,11 @@ export function useSiteNavigation() {
 
   return useMemo(() => {
     const structure = config?.structure && typeof config.structure === 'object' ? config.structure : null
-    const isSectionActive = (section) => !section || !structure || section in structure
+    const bettingActive = Boolean(sportsbookService(config)?.active)
+    const isSectionActive = (section) => {
+      if (section === MENU_SECTIONS.betting) return bettingActive
+      return !section || !structure || section in structure
+    }
     const isKeyActive = (key) => isSectionActive(MENU_SECTIONS[key])
     const menu = normalizeMenu(config?.menu)
 

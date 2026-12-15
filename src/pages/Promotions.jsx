@@ -80,7 +80,7 @@ function InviteOffer({ token }) {
 
   return (
     <div className="mx-auto max-w-xl">
-      <OfferCard offer={state.offer} highlight>
+      <OfferCard offer={state.offer} highlight publicOffer>
         {isAuthenticated ? (
           <p className="text-xs text-zinc-400">{t('This invitation is for new players.')}</p>
         ) : (
@@ -151,7 +151,7 @@ function Promotions() {
           )}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {available.map((offer, index) => (
-              <OfferCard key={offer.id ?? offer.token ?? index} offer={offer} highlight={index === 0}>
+              <OfferCard key={offer.id ?? offer.token ?? index} offer={offer} highlight={index === 0} publicOffer={!isAuthenticated}>
                 {!isAuthenticated ? (
                   <Link
                     to="/register"

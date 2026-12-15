@@ -8,6 +8,7 @@ export const mainNav = [
   { key: 'crash', label: 'Crash Games', to: '/crash-games', icon: 'fa-solid fa-rocket' },
   { key: 'poker', label: 'Poker', to: '/poker', icon: 'fa-solid fa-diamond' },
   { key: 'virtual', label: 'Virtual', to: '/virtual', icon: 'fa-solid fa-gamepad' },
+  { key: 'betting', label: 'Betting', to: '/betting', icon: 'fa-solid fa-futbol' },
   { key: 'bonus', label: 'Promotions', to: '/promotions', icon: 'fa-solid fa-gift' },
 ]
 
@@ -24,7 +25,7 @@ export const sidebarNav = [
 ]
 
 export const homeCategories = [
-  { label: 'Betting', to: '/virtual', section: 'betting' },
+  { label: 'Betting', to: '/betting', section: 'betting' },
   { label: 'Casino', to: '/casino', section: 'casino' },
   { label: 'Casino Live', to: '/casino-live', section: 'casino_live' },
   { label: 'Crash Games', to: '/crash-games', section: 'crash' },
