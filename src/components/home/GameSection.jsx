@@ -63,10 +63,10 @@ function GameSection({
     <section data-purpose={`${title.toLowerCase().replace(/\s+/g, '-')}-row`}>
       <div className="mb-4 flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center space-x-2">
-          <h2 className="truncate text-lg font-bold tracking-wide text-white">{t(title)}</h2>
+          <h2 className="truncate text-lg font-bold tracking-wide text-velora-text">{t(title)}</h2>
           {badge && (
-            <span className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-red-800/40 bg-red-950/60 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-red-400 md:flex">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500" />
+            <span className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-velora-ruby/40 bg-velora-red/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-velora-red-light md:flex">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-velora-red" />
               {t(badge)}
             </span>
           )}
@@ -76,7 +76,7 @@ function GameSection({
           {viewAll && (
             <Link
               to={viewAll}
-              className="group inline-flex items-center space-x-1.5 rounded-full bg-[#d91528] px-3.5 py-1 text-xs font-semibold tracking-wider text-white shadow-md shadow-red-950/50 transition-all duration-200 hover:bg-[#bd1122]"
+              className="group inline-flex items-center space-x-1.5 rounded-full bg-velora-red px-3.5 py-1 text-xs font-semibold tracking-wider text-velora-text shadow-md shadow-velora-ruby/25 transition-all duration-200 hover:bg-velora-crimson"
             >
               <span>{t('View all')}</span>
               <i className="fa-solid fa-chevron-right text-[10px] transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -94,7 +94,7 @@ function GameSection({
                   type="button"
                   onClick={() => scrollByCards('prev')}
                   aria-label={t('Previous games')}
-                  className="absolute -left-8 top-1/2 z-20 hidden h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#121218]/95 text-zinc-300 shadow-md shadow-black/40 transition hover:border-red-500/60 hover:text-white active:scale-95 lg:flex"
+                  className="absolute -left-8 top-1/2 z-20 hidden h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-velora-card/95 text-zinc-300 shadow-md shadow-black/40 transition hover:border-velora-red/60 hover:text-velora-text active:scale-95 lg:flex"
                 >
                   <i className="fa-solid fa-chevron-left text-xs" aria-hidden="true" />
                 </button>
@@ -103,7 +103,7 @@ function GameSection({
                 type="button"
                 onClick={() => scrollByCards('next')}
                 aria-label={t('Next games')}
-                className="absolute -right-8 top-1/2 z-20 hidden h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#121218]/95 text-zinc-300 shadow-md shadow-black/40 transition hover:border-red-500/60 hover:text-white active:scale-95 lg:flex"
+                className="absolute -right-8 top-1/2 z-20 hidden h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-velora-card/95 text-zinc-300 shadow-md shadow-black/40 transition hover:border-velora-red/60 hover:text-velora-text active:scale-95 lg:flex"
               >
                 <i className="fa-solid fa-chevron-right text-xs" aria-hidden="true" />
               </button>

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-import { API_BRAND } from '../api/client'
+import { getSiteBrand } from '../api/client'
 import { requestLaunch } from '../api/integration'
 import { useAuth } from '../auth/AuthContext'
 import LoadingSpinner from '../components/spinners/LoadingSpinner'
@@ -43,15 +43,15 @@ function Layer({ icon, title, text, role = 'alert', children }) {
       className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-velora-black px-6 text-center"
     >
       {icon && <i className={`${icon} text-3xl text-velora-red`} aria-hidden="true" />}
-      <h2 className="text-lg font-bold text-white">{title}</h2>
-      {text && <p className="max-w-md text-sm leading-relaxed text-zinc-400">{text}</p>}
+      <h2 className="text-lg font-bold text-velora-text">{title}</h2>
+      {text && <p className="max-w-md text-sm leading-relaxed text-velora-muted">{text}</p>}
       {children && <div className="mt-2 flex flex-wrap items-center justify-center gap-3">{children}</div>}
     </div>
   )
 }
 
 const iconButtonClass =
-  'flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-300 transition hover:border-velora-red/50 hover:text-white'
+  'flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-300 transition hover:border-velora-red/50 hover:text-velora-text'
 
 function Betting() {
   const { t } = useLanguage()
@@ -91,7 +91,7 @@ function Betting() {
 
     const controller = new AbortController()
 
-    requestLaunch({ token, gameId, site: API_BRAND, signal: controller.signal })
+    requestLaunch({ token, gameId, site: getSiteBrand(), signal: controller.signal })
       .then(({ url: launchUrl, embed }) => {
         setLaunch({ key: requestKey, url: launchUrl, embed, error: null })
       })
@@ -291,7 +291,7 @@ function Betting() {
               onClick={() => setHelpOn(false)}
               aria-label={t('Close')}
               title={t('Close')}
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-zinc-500 transition hover:bg-white/5 hover:text-white"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-zinc-500 transition hover:bg-white/5 hover:text-velora-text"
             >
               <i className="fa-solid fa-xmark text-sm" aria-hidden="true" />
             </button>
@@ -306,7 +306,7 @@ function Betting() {
               aria-label={t('Section menu')}
               title={t('Section menu')}
               aria-expanded={sheetOpen}
-              className={`absolute left-2 top-2 z-30 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-velora-black/70 text-white shadow-lg backdrop-blur-sm transition-opacity duration-300 ${
+              className={`absolute left-2 top-2 z-30 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-velora-black/70 text-velora-text shadow-lg backdrop-blur-sm transition-opacity duration-300 ${
                 handleIdle && !sheetOpen ? 'opacity-35' : 'opacity-100'
               }`}
             >
@@ -315,7 +315,7 @@ function Betting() {
 
             {sheetOpen && (
               <div className="absolute inset-x-0 top-0 z-20 flex items-center gap-3 border-b border-white/10 bg-velora-black/95 py-2 pl-16 pr-3 shadow-2xl backdrop-blur-md">
-                <span className="mr-auto truncate text-sm font-bold uppercase tracking-wider text-white">
+                <span className="mr-auto truncate text-sm font-bold uppercase tracking-wider text-velora-text">
                   {t('Betting')}
                 </span>
                 <button

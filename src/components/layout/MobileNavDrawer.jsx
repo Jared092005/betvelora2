@@ -41,7 +41,7 @@ export default function MobileNavDrawer() {
     <nav
       aria-label="Mobile navigation"
       data-purpose="mobile-nav-drawer"
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#333333] bg-[#141414] pb-[env(safe-area-inset-bottom)] transition-transform duration-300 ease-out lg:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#333333] bg-velora-charcoal pb-[env(safe-area-inset-bottom)] transition-transform duration-300 ease-out lg:hidden ${
         visible ? 'translate-y-0' : 'translate-y-full'
       }`}
     >
@@ -55,7 +55,7 @@ export default function MobileNavDrawer() {
                 `flex h-16 flex-col items-center justify-center gap-1.5 px-0.5 transition-colors max-[359px]:px-0 duration-200 ${
                   isActive
                     ? 'text-velora-red drop-shadow-[0_0_8px_rgba(245,158,11,0.35)]'
-                    : 'text-[#818286] hover:text-slate-200'
+                    : 'text-velora-muted hover:text-slate-200'
                 }`
               }
             >

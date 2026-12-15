@@ -59,7 +59,7 @@ function OfferCard({ offer, highlight = false, publicOffer = false, children }) 
     <article
       className={`group relative flex flex-col overflow-hidden rounded-xl border transition-all duration-300 hover:shadow-xl ${
         highlight
-          ? 'border-red-500/30 bg-gradient-to-br from-red-950/40 via-velora-card to-velora-black hover:border-red-500/60 hover:shadow-red-950/30'
+          ? 'border-velora-red/30 bg-gradient-to-br from-velora-red/14 via-velora-card to-velora-black hover:border-velora-red/60 hover:shadow-velora-ruby/15'
           : 'border-white/10 bg-gradient-to-br from-[#181820] via-velora-card to-velora-black hover:border-white/30 hover:shadow-black/50'
       }`}
     >
@@ -75,25 +75,25 @@ function OfferCard({ offer, highlight = false, publicOffer = false, children }) 
         <div className="relative z-10 space-y-2.5">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
-              highlight ? 'border-red-800/40 bg-red-950/60 text-red-400' : 'border-white/20 bg-white/[0.05] text-zinc-300'
+              highlight ? 'border-velora-ruby/40 bg-velora-red/20 text-velora-red-light' : 'border-white/20 bg-white/[0.05] text-zinc-300'
             }`}
           >
             <i className={type.icon} aria-hidden="true" />
             {t(type.label)}
           </span>
 
-          <h3 className="text-base font-bold tracking-wide text-white">{offer.name || offer.campaign_name || t('Promotion')}</h3>
+          <h3 className="text-base font-bold tracking-wide text-velora-text">{offer.name || offer.campaign_name || t('Promotion')}</h3>
 
           {value && (
-            <p className="text-2xl font-black tracking-tight text-white">
+            <p className="text-2xl font-black tracking-tight text-velora-text">
               {value}
-              {publicOffer && <span className="ml-1.5 text-sm font-semibold text-zinc-400">{t('bonus')}</span>}
+              {publicOffer && <span className="ml-1.5 text-sm font-semibold text-velora-muted">{t('bonus')}</span>}
             </p>
           )}
 
-          {offer.description && <p className="text-xs leading-relaxed text-zinc-400">{offer.description}</p>}
+          {offer.description && <p className="text-xs leading-relaxed text-velora-muted">{offer.description}</p>}
 
-          <ul className="space-y-1 text-[11px] text-zinc-400">
+          <ul className="space-y-1 text-[11px] text-velora-muted">
             {wagering > 1 && (
               <li>
                 <i className="fa-solid fa-arrows-rotate mr-1.5 text-zinc-500" aria-hidden="true" />

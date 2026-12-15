@@ -11,7 +11,7 @@ import { useSiteFeatures } from '../../hooks/useSiteFeatures'
 import { useLanguage } from '../../i18n/LanguageContext'
 
 const inputClass =
-  'w-full rounded-xl border border-white/10 bg-[#0c0c11] px-4 py-3.5 text-sm text-white placeholder-zinc-500 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500'
+  'w-full rounded-xl border border-white/10 bg-velora-obsidian px-4 py-3.5 text-sm text-velora-text placeholder-zinc-500 focus:border-velora-red focus:outline-none focus:ring-1 focus:ring-velora-red'
 
 const labelClass = 'mb-2 block text-[11px] font-bold uppercase tracking-widest text-zinc-300'
 
@@ -97,8 +97,8 @@ function Register() {
 
   return (
     <AuthShell active="register">
-      <h1 className="text-4xl font-black uppercase tracking-wide text-white">{t('Join the club.')}</h1>
-      <p className="mt-2 text-sm text-zinc-400">{t('Create your account and unlock the full Velora experience.')}</p>
+      <h1 className="text-4xl font-black uppercase tracking-wide text-velora-text">{t('Join the club.')}</h1>
+      <p className="mt-2 text-sm text-velora-muted">{t('Create your account and unlock the full Velora experience.')}</p>
 
       {featuresLoading ? (
         <LoadingSpinner label={t('Loading...')} className="mt-8 min-h-[320px]" />
@@ -167,13 +167,13 @@ function Register() {
             />
           </label>
 
-          <label className="flex items-start gap-2 text-xs text-zinc-400">
+          <label className="flex items-start gap-2 text-xs text-velora-muted">
             <input
               type="checkbox"
               checked={termsAccepted}
               onChange={(event) => setTermsAccepted(event.target.checked)}
               disabled={submitting}
-              className="mt-0.5 h-4 w-4 rounded border-white/20 bg-[#0c0c11] accent-red-600"
+              className="mt-0.5 h-4 w-4 rounded border-white/20 bg-velora-obsidian accent-velora-red"
             />
             <span>{t('I confirm I am 18+ and accept the Terms of Service and Privacy Policy.')}</span>
           </label>
@@ -185,15 +185,15 @@ function Register() {
           <button
             type="submit"
             disabled={submitting}
-            className="red-gradient-btn flex w-full items-center justify-center gap-2 rounded-xl py-4 text-sm font-bold uppercase tracking-wider text-white disabled:cursor-not-allowed disabled:opacity-60"
+            className="red-gradient-btn flex w-full items-center justify-center gap-2 rounded-xl py-4 text-sm font-bold uppercase tracking-wider text-velora-text disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting && <i className="fa-solid fa-spinner fa-spin" aria-hidden="true" />}
             {submitting ? t('Creating account...') : t('Create account')}
           </button>
 
-          <p className="text-center text-xs text-zinc-400">
+          <p className="text-center text-xs text-velora-muted">
             {t('Already have an account?')}{' '}
-            <Link to="/login" className="font-semibold text-red-400 hover:text-red-300">
+            <Link to="/login" className="font-semibold text-velora-red-light hover:text-velora-text">
               {t('Log in')}
             </Link>
           </p>

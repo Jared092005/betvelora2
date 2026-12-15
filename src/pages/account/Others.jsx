@@ -68,7 +68,7 @@ function Others() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="flex items-center gap-3 text-3xl font-black uppercase tracking-wide text-white">
+        <h1 className="flex items-center gap-3 text-3xl font-black uppercase tracking-wide text-velora-text">
           <i className="fa-solid fa-gear text-casino-scarlet" aria-hidden="true" />
           {t('Others')}
         </h1>
@@ -81,8 +81,8 @@ function Others() {
               className={({ isActive }) =>
                 `flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
                   isActive
-                    ? 'bg-velora-red text-white shadow-md shadow-red-950/50'
-                    : 'border border-white/10 bg-white/[0.03] text-zinc-400 hover:bg-white/[0.07] hover:text-white'
+                    ? 'bg-velora-red text-velora-text shadow-md shadow-velora-ruby/25'
+                    : 'border border-white/10 bg-white/[0.03] text-velora-muted hover:bg-white/[0.07] hover:text-velora-text'
                 }`
               }
             >
@@ -95,18 +95,18 @@ function Others() {
 
       <section aria-labelledby="others-section-title" className="space-y-6">
         <div>
-          <h2 id="others-section-title" className="flex items-center gap-3 text-xl font-bold text-white">
-            <i className={`${section.icon} text-zinc-400`} aria-hidden="true" />
+          <h2 id="others-section-title" className="flex items-center gap-3 text-xl font-bold text-velora-text">
+            <i className={`${section.icon} text-velora-muted`} aria-hidden="true" />
             {t(section.label)}
           </h2>
-          <p className="mt-2 text-sm text-zinc-400">{t(section.lead)}</p>
+          <p className="mt-2 text-sm text-velora-muted">{t(section.lead)}</p>
         </div>
 
         {section.key === 'personal' ? (
           <PersonalInformation />
         ) : (
           <div className={`${cardClass} p-6`}>
-            <h3 className="flex items-center gap-3 border-b border-white/[0.06] pb-4 text-base font-bold text-white">
+            <h3 className="flex items-center gap-3 border-b border-white/[0.06] pb-4 text-base font-bold text-velora-text">
               <i className={`${section.card.icon} text-zinc-300`} aria-hidden="true" />
               {t(section.card.title)}
             </h3>

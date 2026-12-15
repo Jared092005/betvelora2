@@ -26,7 +26,7 @@ const LIMIT_ICONS = {
 }
 
 const fieldClass =
-  'w-full rounded-xl border border-white/[0.09] bg-[#090a0d] px-3.5 py-3 text-sm text-white placeholder-zinc-500 focus:border-casino-scarlet focus:outline-none focus:ring-1 focus:ring-casino-scarlet disabled:opacity-60'
+  'w-full rounded-xl border border-white/[0.09] bg-velora-black px-3.5 py-3 text-sm text-velora-text placeholder-zinc-500 focus:border-casino-scarlet focus:outline-none focus:ring-1 focus:ring-casino-scarlet disabled:opacity-60'
 
 function formatDate(value, language) {
   const date = new Date(value)
@@ -123,7 +123,7 @@ function ResponsibleGambling() {
   } else if (state.error) {
     limitsContent = (
       <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
-        <p className="text-sm text-zinc-400">{state.error.message || t('Could not load your limits.')}</p>
+        <p className="text-sm text-velora-muted">{state.error.message || t('Could not load your limits.')}</p>
         <button type="button" onClick={() => setNonce((current) => current + 1)} className="account-btn-secondary">
           <i className="fa-solid fa-rotate-right" aria-hidden="true" />
           {t('Try again')}
@@ -145,7 +145,7 @@ function ResponsibleGambling() {
           return (
             <li
               key={limit.id ?? limit.type}
-              className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-[#14151b] px-4 py-3"
+              className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-velora-charcoal px-4 py-3"
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-casino-scarlet/10 text-casino-scarlet">
                 <i className={`${icon} text-sm`} aria-hidden="true" />
@@ -158,7 +158,7 @@ function ResponsibleGambling() {
                   </p>
                 )}
               </div>
-              <span className="text-sm font-bold text-white">{formatLimit(limit)}</span>
+              <span className="text-sm font-bold text-velora-text">{formatLimit(limit)}</span>
               <button
                 type="button"
                 onClick={() => setPendingDelete(limit)}
@@ -179,8 +179,8 @@ function ResponsibleGambling() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-black uppercase tracking-wide text-white">{t('Responsible Gambling Limits')}</h1>
-        <p className="mt-3 max-w-4xl text-sm leading-relaxed text-zinc-400">
+        <h1 className="text-3xl font-black uppercase tracking-wide text-velora-text">{t('Responsible Gambling Limits')}</h1>
+        <p className="mt-3 max-w-4xl text-sm leading-relaxed text-velora-muted">
           {t(
             'Set limits to control your spending and playing time. Decreasing a limit takes effect immediately; increases require a 24-hour waiting period.',
           )}
@@ -188,13 +188,13 @@ function ResponsibleGambling() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="flex min-h-[300px] flex-col rounded-2xl border border-white/[0.08] bg-[#0f1015] p-6">
-          <h2 className="text-base font-bold text-white">{t('Your active limits')}</h2>
+        <section className="flex min-h-[300px] flex-col rounded-2xl border border-white/[0.08] bg-velora-card p-6">
+          <h2 className="text-base font-bold text-velora-text">{t('Your active limits')}</h2>
           {limitsContent}
         </section>
 
-        <section className="rounded-2xl border border-white/[0.08] bg-[#0f1015] p-6">
-          <h2 className="text-base font-bold text-white">{t('Add a new limit')}</h2>
+        <section className="rounded-2xl border border-white/[0.08] bg-velora-card p-6">
+          <h2 className="text-base font-bold text-velora-text">{t('Add a new limit')}</h2>
 
           {!loading && !state.error && freeTypes.length === 0 ? (
             <div className="mt-5">
@@ -203,7 +203,7 @@ function ResponsibleGambling() {
           ) : (
             <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-5">
               <label className="block">
-                <span className="mb-2 block text-[11px] font-bold uppercase tracking-widest text-zinc-400">{t('Limit type')}</span>
+                <span className="mb-2 block text-[11px] font-bold uppercase tracking-widest text-velora-muted">{t('Limit type')}</span>
                 <select
                   value={selectedType}
                   onChange={(event) => {
@@ -222,7 +222,7 @@ function ResponsibleGambling() {
               </label>
 
               <label className="block">
-                <span className="mb-2 block text-[11px] font-bold uppercase tracking-widest text-zinc-400">
+                <span className="mb-2 block text-[11px] font-bold uppercase tracking-widest text-velora-muted">
                   {isDuration ? t('Minutes') : t('Amount')}
                 </span>
                 <input

@@ -206,10 +206,10 @@ function CatalogPage({
           <section>
             <div className="mb-6 flex flex-col gap-4 pt-2 md:flex-row md:items-center md:justify-between">
               <div className="flex items-center space-x-3">
-                <span className="text-red-600">
+                <span className="text-velora-red">
                   <i className={`${icon} text-2xl`} aria-hidden="true" />
                 </span>
-                <h1 className="text-2xl font-black tracking-wider text-white">{t(title)}</h1>
+                <h1 className="text-2xl font-black tracking-wider text-velora-text">{t(title)}</h1>
               </div>
 
               <div className="relative w-full md:w-64">
@@ -220,7 +220,7 @@ function CatalogPage({
                   </svg>
                 </span>
                 <input
-                  className="w-full rounded-full border border-white/10 bg-[#101016]/90 py-2 pl-10 pr-4 text-xs text-white placeholder-zinc-500 transition focus:border-[#d91528] focus:outline-none focus:ring-1 focus:ring-[#d91528]"
+                  className="w-full rounded-full border border-white/10 bg-velora-card/90 py-2 pl-10 pr-4 text-xs text-velora-text placeholder-zinc-500 transition focus:border-velora-red focus:outline-none focus:ring-1 focus:ring-velora-red"
                   placeholder={t(searchPlaceholder)}
                   type="search"
                   value={query}
@@ -247,8 +247,8 @@ function CatalogPage({
                     onClick={() => setFilterKey(item.key)}
                     className={
                       activeFilter?.key === item.key
-                        ? 'flex-shrink-0 cursor-pointer rounded-full bg-[#d91528] px-4 py-1.5 text-xs font-semibold text-white shadow-md shadow-red-950/50 transition-all'
-                        : 'flex-shrink-0 cursor-pointer rounded-full border border-white/[0.08] bg-white/[0.03] px-4 py-1.5 text-xs font-medium text-zinc-400 transition-all hover:bg-white/[0.07] hover:text-white'
+                        ? 'flex-shrink-0 cursor-pointer rounded-full bg-velora-red px-4 py-1.5 text-xs font-semibold text-velora-text shadow-md shadow-velora-ruby/25 transition-all'
+                        : 'flex-shrink-0 cursor-pointer rounded-full border border-white/[0.08] bg-white/[0.03] px-4 py-1.5 text-xs font-medium text-velora-muted transition-all hover:bg-white/[0.07] hover:text-velora-text'
                     }
                   >
                     {t(item.label)}

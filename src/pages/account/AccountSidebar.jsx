@@ -20,7 +20,7 @@ function AccountSidebar() {
   const { requestLogout } = useLogoutConfirm()
 
   return (
-    <aside className="w-full shrink-0 border-b border-white/10 bg-[#0d0d10] p-3 lg:w-64 lg:border-b-0 lg:border-r lg:p-4">
+    <aside className="w-full shrink-0 border-b border-white/10 bg-velora-obsidian p-3 lg:w-64 lg:border-b-0 lg:border-r lg:p-4">
       <nav className="no-scrollbar flex gap-2 overflow-x-auto lg:flex-col lg:gap-1">
         {links.map((item) => (
           <NavLink
@@ -31,14 +31,14 @@ function AccountSidebar() {
               [
                 'flex shrink-0 items-center gap-3 rounded-xl border px-3 py-2.5 text-xs font-medium transition-all',
                 isActive
-                  ? 'border-red-500/40 bg-[#18181d] text-white'
-                  : 'border-transparent text-zinc-400 hover:bg-white/5 hover:text-white',
+                  ? 'border-velora-red/40 bg-[#18181d] text-velora-text'
+                  : 'border-transparent text-velora-muted hover:bg-white/5 hover:text-velora-text',
               ].join(' ')
             }
           >
             {({ isActive }) => (
               <>
-                <i className={`${item.icon} w-4 text-center ${isActive ? 'text-[#e50914]' : 'text-zinc-500'}`} aria-hidden="true" />
+                <i className={`${item.icon} w-4 text-center ${isActive ? 'text-casino-scarlet' : 'text-zinc-500'}`} aria-hidden="true" />
                 <span>{t(item.label)}</span>
               </>
             )}
@@ -47,7 +47,7 @@ function AccountSidebar() {
         <button
           type="button"
           onClick={requestLogout}
-          className="flex shrink-0 cursor-pointer items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 text-xs font-medium text-zinc-400 transition-all hover:bg-white/5 hover:text-white lg:mt-2 lg:border-t-white/10"
+          className="flex shrink-0 cursor-pointer items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 text-xs font-medium text-velora-muted transition-all hover:bg-white/5 hover:text-velora-text lg:mt-2 lg:border-t-white/10"
         >
           <i className="fa-solid fa-arrow-right-from-bracket w-4 text-center text-zinc-500" aria-hidden="true" />
           <span>{t('Logout')}</span>

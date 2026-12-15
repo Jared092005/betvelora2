@@ -332,15 +332,15 @@ function CashierForm({ kind, onCompleted }) {
                   disabled={submitting}
                   className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border p-4 text-left transition disabled:cursor-not-allowed ${
                     active
-                      ? 'border-casino-scarlet/70 bg-[#15161c]'
-                      : 'border-white/[0.08] bg-[#16171f] hover:border-white/20'
+                      ? 'border-casino-scarlet/70 bg-velora-charcoal'
+                      : 'border-white/[0.08] bg-velora-charcoal hover:border-white/20'
                   } ${offCurrency ? 'opacity-60' : ''}`}
                 >
                   {method.logo && (
                     <img src={method.logo} alt="" className="h-8 w-12 shrink-0 rounded object-contain" loading="lazy" />
                   )}
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-xs font-bold text-white">{method.name}</span>
+                    <span className="block truncate text-xs font-bold text-velora-text">{method.name}</span>
                     {offCurrency ? (
                       <span className="mt-0.5 block text-[11px] text-amber-300">{t('Not available in your currency')}</span>
                     ) : (
@@ -383,7 +383,7 @@ function CashierForm({ kind, onCompleted }) {
                   className={
                     numericAmount === value
                       ? 'cursor-pointer rounded-lg border border-casino-scarlet/60 bg-casino-scarlet/10 px-3 py-2 text-xs font-semibold text-casino-scarlet disabled:cursor-not-allowed'
-                      : 'cursor-pointer rounded-lg border border-white/[0.08] bg-[#16171f] px-3 py-2 text-xs font-semibold text-zinc-300 transition hover:bg-[#20222c] disabled:cursor-not-allowed'
+                      : 'cursor-pointer rounded-lg border border-white/[0.08] bg-velora-charcoal px-3 py-2 text-xs font-semibold text-zinc-300 transition hover:bg-[#20222c] disabled:cursor-not-allowed'
                   }
                 >
                   {value} {symbol}
@@ -410,7 +410,7 @@ function CashierForm({ kind, onCompleted }) {
                 aria-describedby={`${kind}-amount-help`}
                 className={`${inputClass} pr-14 ${amountError ? invalidInputClass : ''}`}
               />
-              <span className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-sm text-zinc-400">
+              <span className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-sm text-velora-muted">
                 {symbol}
               </span>
             </div>
@@ -431,20 +431,20 @@ function CashierForm({ kind, onCompleted }) {
         </div>
 
         {(configEntries.length > 0 || selected?.config?.instructions) && (
-          <div className="rounded-xl border border-white/[0.08] bg-[#090a0d] p-4 text-xs">
+          <div className="rounded-xl border border-white/[0.08] bg-velora-black p-4 text-xs">
             <p className="mb-2 font-bold uppercase tracking-wider text-zinc-300">{t('Payment details')}</p>
             {configEntries.length > 0 && (
               <dl className="space-y-1">
                 {configEntries.map(([key, value]) => (
                   <div key={key} className="flex flex-wrap gap-x-2">
                     <dt className="text-zinc-500">{prettyLabel(key)}:</dt>
-                    <dd className="break-all font-semibold text-white">{String(value)}</dd>
+                    <dd className="break-all font-semibold text-velora-text">{String(value)}</dd>
                   </div>
                 ))}
               </dl>
             )}
             {selected?.config?.instructions && (
-              <p className="mt-2 leading-relaxed text-zinc-400">{selected.config.instructions}</p>
+              <p className="mt-2 leading-relaxed text-velora-muted">{selected.config.instructions}</p>
             )}
           </div>
         )}
@@ -476,21 +476,21 @@ function CashierForm({ kind, onCompleted }) {
           </div>
         )}
 
-        <div className="space-y-3 rounded-xl border border-white/[0.07] bg-[#090a0d] p-4">
+        <div className="space-y-3 rounded-xl border border-white/[0.07] bg-velora-black p-4">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-zinc-400">{t('Amount')}</span>
-            <span className="font-semibold tracking-wide text-white">{validAmount ? balance.format(numericAmount) : '—'}</span>
+            <span className="font-medium text-velora-muted">{t('Amount')}</span>
+            <span className="font-semibold tracking-wide text-velora-text">{validAmount ? balance.format(numericAmount) : '—'}</span>
           </div>
           <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-zinc-400">{t('Fee')}</span>
+            <span className="font-medium text-velora-muted">{t('Fee')}</span>
             {fee !== null ? (
-              <span className="font-semibold text-white">{balance.format(fee)}</span>
+              <span className="font-semibold text-velora-text">{balance.format(fee)}</span>
             ) : (
-              <span className="text-[11px] font-medium text-zinc-400">{t('Not applied by this method')}</span>
+              <span className="text-[11px] font-medium text-velora-muted">{t('Not applied by this method')}</span>
             )}
           </div>
           <div className="flex items-center justify-between border-t border-white/[0.06] pt-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-white">{t(copy.totalLabel)}</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-velora-text">{t(copy.totalLabel)}</span>
             <span className="text-base font-black tracking-wide text-casino-scarlet">{total !== null ? balance.format(total) : '—'}</span>
           </div>
         </div>
@@ -521,38 +521,38 @@ function CashierForm({ kind, onCompleted }) {
 
       <aside className="space-y-6">
         <div className={`${cardClass} p-5`}>
-          <h3 className="mb-4 flex items-center gap-2 text-sm font-bold text-white">
+          <h3 className="mb-4 flex items-center gap-2 text-sm font-bold text-velora-text">
             <i className="fa-regular fa-clock text-casino-scarlet" aria-hidden="true" />
             {t('Processing time')}
           </h3>
           <dl className="space-y-3.5 text-xs">
             <div className="flex items-center justify-between gap-3 border-b border-white/[0.05] py-1">
-              <dt className="font-medium text-zinc-400">{t('Method')}</dt>
+              <dt className="font-medium text-velora-muted">{t('Method')}</dt>
               <dd className="text-right font-semibold text-zinc-200">{selected?.name ?? '—'}</dd>
             </div>
             <div className="flex items-center justify-between gap-3 border-b border-white/[0.05] py-1">
-              <dt className="font-medium text-zinc-400">{t('Processing time')}</dt>
+              <dt className="font-medium text-velora-muted">{t('Processing time')}</dt>
               <dd className="text-right font-semibold text-zinc-100">{processingTime ?? t('Confirmed by the operator')}</dd>
             </div>
             {min !== null && (
               <div className="flex items-center justify-between gap-3 border-b border-white/[0.05] py-1">
-                <dt className="font-medium text-zinc-400">{t('Minimum')}</dt>
+                <dt className="font-medium text-velora-muted">{t('Minimum')}</dt>
                 <dd className="font-semibold text-zinc-100">{balance.format(min)}</dd>
               </div>
             )}
             {max !== null && (
               <div className="flex items-center justify-between gap-3 border-b border-white/[0.05] py-1">
-                <dt className="font-medium text-zinc-400">{t('Maximum')}</dt>
+                <dt className="font-medium text-velora-muted">{t('Maximum')}</dt>
                 <dd className="font-semibold text-zinc-100">{balance.format(max)}</dd>
               </div>
             )}
           </dl>
 
           <div className="mt-6 border-t border-white/[0.07] pt-5">
-            <p className="text-xs leading-relaxed text-zinc-400">{t(copy.helpText)}</p>
+            <p className="text-xs leading-relaxed text-velora-muted">{t(copy.helpText)}</p>
             <Link
               to="/account/messages"
-              className="mt-4 block w-full rounded-full border border-casino-scarlet/80 bg-casino-scarlet/[0.04] px-4 py-2.5 text-center text-xs font-bold uppercase tracking-wider text-casino-scarlet transition hover:bg-casino-scarlet/[0.12] hover:text-white"
+              className="mt-4 block w-full rounded-full border border-casino-scarlet/80 bg-casino-scarlet/[0.04] px-4 py-2.5 text-center text-xs font-bold uppercase tracking-wider text-casino-scarlet transition hover:bg-casino-scarlet/[0.12] hover:text-velora-text"
             >
               {t('Contact support')}
             </Link>

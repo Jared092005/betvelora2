@@ -13,7 +13,7 @@ function BonusHistoryList({ items }) {
         const type = bonusTypeMeta(bonus.type)
         const status = BONUS_STATUS[bonus.status] ?? {
           label: bonus.status ?? '—',
-          className: 'border-white/10 bg-white/[0.04] text-zinc-400',
+          className: 'border-white/10 bg-white/[0.04] text-velora-muted',
         }
         const required = Number(bonus.wagering_required)
         const percent = Math.min(100, Math.max(0, Number(bonus.wagering_percent) || 0))
@@ -21,13 +21,13 @@ function BonusHistoryList({ items }) {
         return (
           <li
             key={bonus.id ?? `${bonus.campaign_name}-${bonus.activated_at}`}
-            className="flex flex-wrap items-center gap-4 rounded-xl border border-white/[0.08] bg-[#14151b] p-4"
+            className="flex flex-wrap items-center gap-4 rounded-xl border border-white/[0.08] bg-velora-charcoal p-4"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/[0.04] text-zinc-300">
               <i className={type.icon} aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-white">{bonus.campaign_name || t(type.label)}</p>
+              <p className="truncate text-sm font-semibold text-velora-text">{bonus.campaign_name || t(type.label)}</p>
               <p className="text-[11px] text-zinc-500">
                 {t(type.label)}
                 {bonus.activated_at && ` · ${formatBonusDate(bonus.activated_at, language)}`}
@@ -41,7 +41,7 @@ function BonusHistoryList({ items }) {
             </div>
             <div className="text-right">
               {Number(bonus.bonus_balance) > 0 && (
-                <p className="text-sm font-bold text-white">{balance.format(bonus.bonus_balance)}</p>
+                <p className="text-sm font-bold text-velora-text">{balance.format(bonus.bonus_balance)}</p>
               )}
               {Number(bonus.locked_winnings) > 0 && (
                 <p className="text-[11px] text-amber-300">

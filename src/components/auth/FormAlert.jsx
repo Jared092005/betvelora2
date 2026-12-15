@@ -9,7 +9,7 @@ const variants = {
   },
   info: {
     box: 'border-white/10 bg-white/[0.04] text-zinc-300',
-    icon: 'fa-solid fa-circle-info text-zinc-400',
+    icon: 'fa-solid fa-circle-info text-velora-muted',
   },
 }
 

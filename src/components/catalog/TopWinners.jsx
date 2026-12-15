@@ -9,7 +9,7 @@ function WinnerThumb({ image, game }) {
     return (
       <span
         aria-hidden="true"
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-gradient-to-br from-[#1b1b24] to-[#0d0d12] text-[11px] font-black text-white/40"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-gradient-to-br from-[#1b1b24] to-velora-obsidian text-[11px] font-black text-velora-text/40"
       >
         {game?.slice(0, 2).toUpperCase()}
       </span>
@@ -77,9 +77,9 @@ function TopWinners({ items = [], loading = false }) {
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center space-x-3">
-          <h2 className="text-lg font-black tracking-tight text-white md:text-2xl">{t('Top Winners of the Month')}</h2>
-          <span className="inline-flex items-center rounded-full border border-red-500/30 bg-red-600/20 px-2 py-0.5 text-[10px] font-bold text-red-500">
-            <span className="mr-1.5 h-1.5 w-1.5 animate-pulse rounded-full bg-red-600" />
+          <h2 className="text-lg font-black tracking-tight text-velora-text md:text-2xl">{t('Top Winners of the Month')}</h2>
+          <span className="inline-flex items-center rounded-full border border-velora-red/30 bg-velora-red/20 px-2 py-0.5 text-[10px] font-bold text-velora-red">
+            <span className="mr-1.5 h-1.5 w-1.5 animate-pulse rounded-full bg-velora-red" />
             {t('LIVE')}
           </span>
         </div>
@@ -89,7 +89,7 @@ function TopWinners({ items = [], loading = false }) {
             type="button"
             onClick={() => scrollPage('prev')}
             aria-label="Ganadores anteriores"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-400 transition hover:border-red-500/50 hover:text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-velora-muted transition hover:border-velora-red/50 hover:text-velora-text"
           >
             <i className="fa-solid fa-chevron-left text-xs" aria-hidden="true" />
           </button>
@@ -97,14 +97,14 @@ function TopWinners({ items = [], loading = false }) {
             type="button"
             onClick={() => scrollPage('next')}
             aria-label="Siguientes ganadores"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-400 transition hover:border-red-500/50 hover:text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-velora-muted transition hover:border-velora-red/50 hover:text-velora-text"
           >
             <i className="fa-solid fa-chevron-right text-xs" aria-hidden="true" />
           </button>
         </div>
       </div>
 
-      <p className="-mt-2 mb-4 text-xs text-zinc-400">{t('Latest big wins distributed to lucky players')}</p>
+      <p className="-mt-2 mb-4 text-xs text-velora-muted">{t('Latest big wins distributed to lucky players')}</p>
 
       <div className="relative">
         <div
@@ -114,9 +114,9 @@ function TopWinners({ items = [], loading = false }) {
           {items.length > 0 ? items.map((winner) => (
           <div
             key={winner.key}
-            className="group w-[85%] shrink-0 snap-start cursor-pointer rounded-2xl border border-white/[0.08] bg-[#121318] p-4 shadow-lg transition-all duration-200 hover:border-red-600/40 hover:shadow-red-950/20 sm:w-[48%] lg:w-[32%] xl:w-[23.5%]"
+            className="group w-[85%] shrink-0 snap-start cursor-pointer rounded-2xl border border-white/[0.08] bg-velora-card p-4 shadow-lg transition-all duration-200 hover:border-velora-red/40 hover:shadow-velora-ruby/10 sm:w-[48%] lg:w-[32%] xl:w-[23.5%]"
           >
-            <div className="mb-2 flex items-center justify-between text-xs text-zinc-400">
+            <div className="mb-2 flex items-center justify-between text-xs text-velora-muted">
               <span className="flex items-center space-x-1.5">
                 <svg className="h-3.5 w-3.5 text-zinc-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -124,16 +124,16 @@ function TopWinners({ items = [], loading = false }) {
                 {/* Siempre enmascarado (utils/winners.js → maskPlayerId): nunca el ID completo. */}
                 <span className="font-medium text-zinc-300">{winner.player}</span>
               </span>
-              <span className="text-[11px] text-zinc-400">{winner.time}</span>
+              <span className="text-[11px] text-velora-muted">{winner.time}</span>
             </div>
 
-            <div className="mb-3 text-lg font-black tracking-tight text-white">{winner.amount}</div>
+            <div className="mb-3 text-lg font-black tracking-tight text-velora-text">{winner.amount}</div>
 
             <div className="flex items-center space-x-3 border-t border-white/[0.05] pt-2">
               <WinnerThumb image={winner.image} game={winner.game} />
               <div>
-                <div className="text-xs font-bold text-white transition-colors group-hover:text-red-400">{winner.game}</div>
-                <div className="text-[11px] text-zinc-400">{winner.provider}</div>
+                <div className="text-xs font-bold text-velora-text transition-colors group-hover:text-velora-red-light">{winner.game}</div>
+                <div className="text-[11px] text-velora-muted">{winner.provider}</div>
               </div>
             </div>
           </div>
@@ -141,7 +141,7 @@ function TopWinners({ items = [], loading = false }) {
             <div
               key={index}
               aria-hidden="true"
-              className="w-[85%] shrink-0 snap-start animate-pulse rounded-2xl border border-white/[0.08] bg-[#121318] p-4 shadow-lg sm:w-[48%] lg:w-[32%] xl:w-[23.5%]"
+              className="w-[85%] shrink-0 snap-start animate-pulse rounded-2xl border border-white/[0.08] bg-velora-card p-4 shadow-lg sm:w-[48%] lg:w-[32%] xl:w-[23.5%]"
             >
               <div className="mb-2 flex items-center justify-between">
                 <div className="h-3 w-16 rounded bg-white/[0.07]" />

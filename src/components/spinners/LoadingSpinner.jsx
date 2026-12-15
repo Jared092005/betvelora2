@@ -1,13 +1,13 @@
 function LoadingSpinner({ inline = false, label, size, className = '' }) {
   const spinnerSize = size ?? (inline ? 'text-xs' : 'text-3xl')
   const spinner = (
-    <i className={`fa-solid fa-spinner fa-spin text-[#d91528] ${spinnerSize}`} aria-hidden="true" />
+    <i className={`fa-solid fa-spinner fa-spin text-velora-red ${spinnerSize}`} aria-hidden="true" />
   )
 
   if (inline) {
     return (
       <span
-        className={`inline-flex items-center gap-2 text-xs text-zinc-400 ${className}`}
+        className={`inline-flex items-center gap-2 text-xs text-velora-muted ${className}`}
         role="status"
       >
         {spinner}
@@ -22,7 +22,7 @@ function LoadingSpinner({ inline = false, label, size, className = '' }) {
       role="status"
     >
       {spinner}
-      {label && <span className="text-sm text-zinc-400">{label}</span>}
+      {label && <span className="text-sm text-velora-muted">{label}</span>}
     </div>
   )
 }

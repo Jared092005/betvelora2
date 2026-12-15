@@ -8,7 +8,7 @@ function GamesSkeleton({
       {Array.from({ length: count }).map((_, index) => (
         <div
           key={index}
-          className="overflow-hidden rounded-xl border border-white/10 bg-[#111116]"
+          className="overflow-hidden rounded-xl border border-white/10 bg-velora-card"
         >
           <div className={`${aspect} animate-pulse bg-white/[0.05]`} />
           <div className="space-y-2 p-3">

@@ -7,7 +7,7 @@ import FormAlert from '../../components/auth/FormAlert'
 import { useLanguage } from '../../i18n/LanguageContext'
 
 const inputClass =
-  'w-full rounded-xl border border-white/10 bg-[#0c0c11] px-4 py-3.5 text-sm text-white placeholder-zinc-500 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500'
+  'w-full rounded-xl border border-white/10 bg-velora-obsidian px-4 py-3.5 text-sm text-velora-text placeholder-zinc-500 focus:border-velora-red focus:outline-none focus:ring-1 focus:ring-velora-red'
 
 const labelClass = 'mb-2 block text-[11px] font-bold uppercase tracking-widest text-zinc-300'
 
@@ -18,7 +18,7 @@ function SubmitButton({ submitting, label, busyLabel }) {
     <button
       type="submit"
       disabled={submitting}
-      className="red-gradient-btn flex w-full items-center justify-center gap-2 rounded-xl py-4 text-sm font-bold uppercase tracking-wider text-white disabled:cursor-not-allowed disabled:opacity-60"
+      className="red-gradient-btn flex w-full items-center justify-center gap-2 rounded-xl py-4 text-sm font-bold uppercase tracking-wider text-velora-text disabled:cursor-not-allowed disabled:opacity-60"
     >
       {submitting && <i className="fa-solid fa-spinner fa-spin" aria-hidden="true" />}
       {submitting ? busyLabel : label}
@@ -28,13 +28,13 @@ function SubmitButton({ submitting, label, busyLabel }) {
 
 function DoneCard({ icon, title, text, t }) {
   return (
-    <div className="mt-8 rounded-2xl border border-red-500/20 bg-red-950/20 p-6 text-center">
-      <i className={`${icon} text-3xl text-red-400`} aria-hidden="true" />
-      <h2 className="mt-4 text-lg font-bold text-white">{title}</h2>
-      <p className="mt-2 text-sm leading-relaxed text-zinc-400">{text}</p>
+    <div className="mt-8 rounded-2xl border border-velora-red/20 bg-velora-red/8 p-6 text-center">
+      <i className={`${icon} text-3xl text-velora-red-light`} aria-hidden="true" />
+      <h2 className="mt-4 text-lg font-bold text-velora-text">{title}</h2>
+      <p className="mt-2 text-sm leading-relaxed text-velora-muted">{text}</p>
       <Link
         to="/login"
-        className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-400 hover:text-red-300"
+        className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-velora-red-light hover:text-velora-text"
       >
         {t('Back to Login')}
         <i className="fa-solid fa-arrow-right text-[10px]" aria-hidden="true" />
@@ -84,7 +84,7 @@ function RequestLinkForm({ t }) {
 
   return (
     <>
-      <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+      <p className="mt-3 text-sm leading-relaxed text-velora-muted">
         {t('Enter your email address and we will send you a link to reset your password.')}
       </p>
 
@@ -107,9 +107,9 @@ function RequestLinkForm({ t }) {
         <SubmitButton submitting={submitting} label={t('Send reset link')} busyLabel={t('Sending...')} />
       </form>
 
-      <p className="mt-6 text-center text-xs text-zinc-400">
+      <p className="mt-6 text-center text-xs text-velora-muted">
         {t('Remembered your password?')}{' '}
-        <Link to="/login" className="font-semibold text-red-400 hover:text-red-300">
+        <Link to="/login" className="font-semibold text-velora-red-light hover:text-velora-text">
           {t('Back to Login')}
         </Link>
       </p>
@@ -164,7 +164,7 @@ function NewPasswordForm({ token, t }) {
 
   return (
     <>
-      <p className="mt-3 text-sm leading-relaxed text-zinc-400">{t('Choose a new password for your account.')}</p>
+      <p className="mt-3 text-sm leading-relaxed text-velora-muted">{t('Choose a new password for your account.')}</p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
         <FormAlert>{error}</FormAlert>
@@ -211,7 +211,7 @@ function ResetPassword() {
 
   return (
     <AuthShell showTabs={false} panelClassName="max-w-lg">
-      <h1 className="text-2xl font-black uppercase tracking-wide text-white">{t('Reset your password')}</h1>
+      <h1 className="text-2xl font-black uppercase tracking-wide text-velora-text">{t('Reset your password')}</h1>
       {token ? <NewPasswordForm token={token} t={t} /> : <RequestLinkForm t={t} />}
     </AuthShell>
   )

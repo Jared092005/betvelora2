@@ -24,9 +24,9 @@ function GamesCatalog({
   if (error && games.length === 0) {
     return (
       <div className="glass-panel flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-2xl p-8 text-center">
-        <i className="fa-solid fa-triangle-exclamation text-3xl text-[#d91528]" aria-hidden="true" />
-        <h3 className="text-lg font-bold text-white">{t('Could not load games')}</h3>
-        <p className="max-w-sm text-sm text-zinc-400">
+        <i className="fa-solid fa-triangle-exclamation text-3xl text-velora-red" aria-hidden="true" />
+        <h3 className="text-lg font-bold text-velora-text">{t('Could not load games')}</h3>
+        <p className="max-w-sm text-sm text-velora-muted">
           {error.message || t('Check your connection and try again.')}
         </p>
         {onRetry && (
@@ -46,9 +46,9 @@ function GamesCatalog({
   if (games.length === 0) {
     return (
       <div className="glass-panel flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-2xl p-8 text-center">
-        <i className="fa-solid fa-magnifying-glass text-3xl text-[#d91528]" aria-hidden="true" />
-        <h3 className="text-lg font-bold text-white">{t(emptyTitle)}</h3>
-        <p className="max-w-sm text-sm text-zinc-400">
+        <i className="fa-solid fa-magnifying-glass text-3xl text-velora-red" aria-hidden="true" />
+        <h3 className="text-lg font-bold text-velora-text">{t(emptyTitle)}</h3>
+        <p className="max-w-sm text-sm text-velora-muted">
           {emptyMessage ? t(emptyMessage) : t('Try another name, category or provider.')}
         </p>
         {emptyAction}

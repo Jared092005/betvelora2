@@ -51,8 +51,8 @@ export function bonusValue(bonus, { formatMoney, t, raw = false }) {
 export const BONUS_STATUS = {
   ACTIVE: { label: 'Active', className: 'border-emerald-500/30 bg-emerald-950/30 text-emerald-300' },
   COMPLETED: { label: 'Completed', className: 'border-sky-500/30 bg-sky-950/30 text-sky-300' },
-  EXPIRED: { label: 'Expired', className: 'border-white/10 bg-white/[0.04] text-zinc-400' },
-  CANCELLED: { label: 'Cancelled', className: 'border-white/10 bg-white/[0.04] text-zinc-400' },
+  EXPIRED: { label: 'Expired', className: 'border-white/10 bg-white/[0.04] text-velora-muted' },
+  CANCELLED: { label: 'Cancelled', className: 'border-white/10 bg-white/[0.04] text-velora-muted' },
 }
 
 export function formatBonusDate(value, language) {

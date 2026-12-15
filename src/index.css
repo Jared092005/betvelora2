@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  /* Tema Velora (Rediseño nro 2 · Negro, Rojo y Blanco) */
+  /* Tema Velora (Rediseño nro 2 · Negro, Rojo y Blanco).
+     Son los valores por defecto: los colores del sitio en el backoffice (config.colors /
+     colors_dark) los sustituyen al cargar (site/SiteConfigContext.jsx → applyColors). */
   --color-velora-black: #070709;
   --color-velora-obsidian: #0d0d11;
   --color-velora-charcoal: #14141a;
@@ -9,8 +11,11 @@
   --color-velora-ruby: #b20d15;
   --color-velora-crimson: #c41223;
   --color-velora-red: #d91528;
+  --color-velora-red-light: #ef2437;
   --color-velora-border: rgba(255, 255, 255, 0.08);
   --color-velora-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-velora-text: #ffffff;
+  --color-velora-muted: #a1a1aa;
 
   /* Tokens heredados de pantallas de catálogo */
   --color-casino-black: #08080a;
@@ -24,8 +29,8 @@
   --font-cinzel: "Cinzel", "Playfair Display", ui-serif, Georgia, serif;
   --font-display: "Cinzel", "Playfair Display", ui-serif, Georgia, serif;
 
-  --shadow-glow-red: 0 0 25px -4px rgba(217, 21, 40, 0.45);
-  --shadow-glow-sm: 0 0 12px -2px rgba(217, 21, 40, 0.35);
+  --shadow-glow-red: 0 0 25px -4px color-mix(in srgb, var(--color-velora-red) 45%, transparent);
+  --shadow-glow-sm: 0 0 12px -2px color-mix(in srgb, var(--color-velora-red) 35%, transparent);
   --shadow-inner-glow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.1);
 }
 
@@ -40,7 +45,7 @@
   }
 
   ::selection {
-    @apply bg-velora-ruby text-white;
+    @apply bg-velora-ruby text-velora-text;
   }
 
   /* Campos numéricos sin flechas: los importes se escriben, no se ajustan de 1 en 1. */
@@ -61,7 +66,7 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #09090d;
+    background: var(--color-velora-black);
   }
 
   ::-webkit-scrollbar-thumb {
@@ -70,27 +75,27 @@
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #d91528;
+    background: var(--color-velora-red);
   }
 }
 
 @layer components {
   .subtle-glass {
-    background-color: rgba(7, 7, 9, 0.8);
+    background-color: color-mix(in srgb, var(--color-velora-black) 80%, transparent);
   }
 
   .glass-panel {
-    background: rgba(17, 17, 22, 0.75);
+    background: color-mix(in srgb, var(--color-velora-card) 75%, transparent);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.07);
   }
 
   .bg-casino-pattern {
-    background-color: #070709;
+    background-color: var(--color-velora-black);
     background-image:
-      radial-gradient(circle at 80% 0%, rgba(217, 21, 40, 0.1), transparent 45%),
-      linear-gradient(rgba(7, 7, 9, 0.62), rgba(7, 7, 9, 0.84)),
+      radial-gradient(circle at 80% 0%, color-mix(in srgb, var(--color-velora-red) 10%, transparent), transparent 45%),
+      linear-gradient(color-mix(in srgb, var(--color-velora-black) 62%, transparent), color-mix(in srgb, var(--color-velora-black) 84%, transparent)),
       url("/fondoNormal.jpg");
     background-position: center;
     background-repeat: no-repeat;
@@ -98,29 +103,29 @@
   }
 
   .ruby-gradient-btn {
-    background: linear-gradient(135deg, #d91528 0%, #b30e1f 100%);
-    box-shadow: 0 4px 15px rgba(217, 21, 40, 0.35);
+    background: linear-gradient(135deg, var(--color-velora-red) 0%, var(--color-velora-ruby) 100%);
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--color-velora-red) 35%, transparent);
   }
 
   .ruby-gradient-btn:hover {
-    background: linear-gradient(135deg, #ef2437 0%, #d91528 100%);
-    box-shadow: 0 6px 20px rgba(217, 21, 40, 0.55);
+    background: linear-gradient(135deg, var(--color-velora-red-light) 0%, var(--color-velora-red) 100%);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--color-velora-red) 55%, transparent);
   }
 
   .red-gradient-btn {
-    background: linear-gradient(135deg, #d91528 0%, #b30e1f 100%);
-    box-shadow: 0 4px 15px rgba(217, 21, 40, 0.35);
+    background: linear-gradient(135deg, var(--color-velora-red) 0%, var(--color-velora-ruby) 100%);
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--color-velora-red) 35%, transparent);
   }
 
   .red-gradient-btn:hover {
-    background: linear-gradient(135deg, #ef2437 0%, #d91528 100%);
-    box-shadow: 0 6px 20px rgba(217, 21, 40, 0.55);
+    background: linear-gradient(135deg, var(--color-velora-red-light) 0%, var(--color-velora-red) 100%);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--color-velora-red) 55%, transparent);
   }
 
   .badge-count {
-    background: rgba(217, 21, 40, 0.15);
-    border: 1px solid rgba(217, 21, 40, 0.4);
-    color: #fca5a5;
+    background: color-mix(in srgb, var(--color-velora-red) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-velora-red) 40%, transparent);
+    color: var(--color-velora-red-light);
   }
 
   .no-scrollbar {
@@ -129,18 +134,18 @@
   }
 
   .account-btn-primary {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white;
-    background: linear-gradient(135deg, #d91528 0%, #b30e1f 100%);
-    box-shadow: 0 4px 15px rgba(217, 21, 40, 0.35);
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-velora-text;
+    background: linear-gradient(135deg, var(--color-velora-red) 0%, var(--color-velora-ruby) 100%);
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--color-velora-red) 35%, transparent);
   }
 
   .account-btn-primary:hover {
-    background: linear-gradient(135deg, #ef2437 0%, #d91528 100%);
-    box-shadow: 0 6px 20px rgba(217, 21, 40, 0.55);
+    background: linear-gradient(135deg, var(--color-velora-red-light) 0%, var(--color-velora-red) 100%);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--color-velora-red) 55%, transparent);
   }
 
   .account-btn-secondary {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-white/10 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-white/10 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-velora-text transition-colors;
     background-color: rgba(255, 255, 255, 0.03);
   }
 

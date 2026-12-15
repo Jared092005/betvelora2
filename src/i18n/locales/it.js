@@ -108,7 +108,7 @@ export default {
   "My Games": "I miei giochi",
   "My Favorites": "I miei preferiti",
   "Popular Games": "Giochi popolari",
-  "2026 VELORA | All rights reserved.": "2026 VELORA | Tutti i diritti riservati.",
+  "All rights reserved.": "Tutti i diritti riservati.",
   "Notice: This is an advertisement for gambling services. Gambling should not be considered a solution to financial difficulties. Please read the terms and conditions carefully and gamble responsibly.": "Avviso: questa è una pubblicità di servizi di gioco. Il gioco non deve essere considerato una soluzione alle difficoltà economiche. Leggi attentamente i termini e le condizioni e gioca responsabilmente.",
   "Search Results": "Risultati della ricerca",
   "No results found": "Nessun risultato",

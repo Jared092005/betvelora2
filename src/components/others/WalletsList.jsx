@@ -28,7 +28,7 @@ function WalletsList() {
   const wallets = Array.isArray(locale.currency?.wallets) ? locale.currency.wallets : []
   const available = Array.isArray(locale.currency?.allowed) ? locale.currency.allowed : []
 
-  if (wallets.length === 0) return <p className="mt-6 text-sm text-zinc-400">{t('You have no wallets yet.')}</p>
+  if (wallets.length === 0) return <p className="mt-6 text-sm text-velora-muted">{t('You have no wallets yet.')}</p>
 
   return (
     <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -46,19 +46,19 @@ function WalletsList() {
             <div className="flex items-center justify-between gap-3">
               <span className="text-xs font-black uppercase tracking-widest text-zinc-300">{wallet.currency}</span>
               {wallet.active && (
-                <span className="rounded-full bg-velora-red px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                <span className="rounded-full bg-velora-red px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-velora-text">
                   {t('Active')}
                 </span>
               )}
             </div>
-            <span className="text-xl font-black text-white">{formatMoney(wallet.balance, wallet.currency, language)}</span>
+            <span className="text-xl font-black text-velora-text">{formatMoney(wallet.balance, wallet.currency, language)}</span>
             {frozen ? (
               <span className="text-[11px] text-zinc-500">{t('Frozen: not available on this site')}</span>
             ) : (
               Number(wallet.balance) > 0 && (
                 <Link
                   to={`/account/others/conversions?from=${encodeURIComponent(wallet.currency)}`}
-                  className="inline-flex w-fit items-center gap-2 text-xs font-bold text-zinc-300 transition-colors hover:text-white"
+                  className="inline-flex w-fit items-center gap-2 text-xs font-bold text-zinc-300 transition-colors hover:text-velora-text"
                 >
                   <i className="fa-solid fa-right-left text-velora-red" aria-hidden="true" />
                   {t('Convert')}

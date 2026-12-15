@@ -108,7 +108,7 @@ export default {
   "My Games": "Oyunlarım",
   "My Favorites": "Favorilerim",
   "Popular Games": "Popüler oyunlar",
-  "2026 VELORA | All rights reserved.": "2026 VELORA | Tüm hakları saklıdır.",
+  "All rights reserved.": "Tüm hakları saklıdır.",
   "Notice: This is an advertisement for gambling services. Gambling should not be considered a solution to financial difficulties. Please read the terms and conditions carefully and gamble responsibly.": "Uyarı: Bu, kumar hizmetlerine ait bir reklamdır. Kumar, maddi sorunlara bir çözüm olarak görülmemelidir. Lütfen şartları ve koşulları dikkatlice okuyun ve sorumlu bir şekilde oynayın.",
   "Search Results": "Arama sonuçları",
   "No results found": "Sonuç bulunamadı",

@@ -16,7 +16,7 @@ function Layer({ icon, title, text, children }) {
       className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-black/75 px-6 text-center backdrop-blur-sm"
     >
       <i className={`${icon} text-3xl text-velora-red`} aria-hidden="true" />
-      <h2 className="text-lg font-bold text-white">{title}</h2>
+      <h2 className="text-lg font-bold text-velora-text">{title}</h2>
       {text && <p className="max-w-md text-sm leading-relaxed text-zinc-300">{text}</p>}
       {children && <div className="mt-2 flex flex-wrap items-center justify-center gap-3">{children}</div>}
     </div>

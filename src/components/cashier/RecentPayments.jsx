@@ -47,7 +47,7 @@ function RecentPayments({ type, title, limit = 5, refreshKey = 0 }) {
   return (
     <section className={`overflow-hidden ${cardClass}`}>
       <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-4 sm:px-7">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-white">{title}</h3>
+        <h3 className="text-sm font-bold uppercase tracking-wider text-velora-text">{title}</h3>
         <Link to="/account/transactions" className="text-xs font-semibold tracking-wide text-casino-scarlet hover:underline">
           {t('See all')}
         </Link>
@@ -67,11 +67,11 @@ function RecentPayments({ type, title, limit = 5, refreshKey = 0 }) {
             return (
               <li key={tx.Id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 sm:px-7">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-white">{tx.PaymentMethod || t(type === 'withdrawal' ? 'Withdrawal transaction' : 'Deposit transaction')}</p>
+                  <p className="truncate text-sm font-semibold text-velora-text">{tx.PaymentMethod || t(type === 'withdrawal' ? 'Withdrawal transaction' : 'Deposit transaction')}</p>
                   <p className="text-[11px] text-zinc-500">{formatDate(tx.CreatedAt, language)}</p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-bold text-white">{balance.format(tx.Amount)}</span>
+                  <span className="text-sm font-bold text-velora-text">{balance.format(tx.Amount)}</span>
                   <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${status.className}`}>
                     {t(status.label)}
                   </span>

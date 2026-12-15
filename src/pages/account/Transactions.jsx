@@ -147,7 +147,7 @@ function Transactions() {
     content = (
       <div className="flex min-h-[460px] flex-col items-center justify-center gap-4 p-8 text-center">
         <i className="fa-solid fa-triangle-exclamation text-3xl text-casino-scarlet" aria-hidden="true" />
-        <p className="max-w-md text-sm text-zinc-400">{list.error.message || t('Could not load your transactions.')}</p>
+        <p className="max-w-md text-sm text-velora-muted">{list.error.message || t('Could not load your transactions.')}</p>
         <button type="button" onClick={list.reload} className="account-btn-secondary">
           <i className="fa-solid fa-rotate-right" aria-hidden="true" />
           {t('Try again')}
@@ -158,10 +158,10 @@ function Transactions() {
     content = (
       <div className="flex min-h-[460px] flex-col items-center justify-center p-8 text-center">
         <i className="fa-solid fa-receipt text-4xl text-casino-scarlet" aria-hidden="true" />
-        <h2 className="mt-5 text-2xl font-bold text-white">
+        <h2 className="mt-5 text-2xl font-bold text-velora-text">
           {filtered ? t('No transactions match these filters') : t('No transactions yet')}
         </h2>
-        <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-400">
+        <p className="mt-3 max-w-md text-sm leading-relaxed text-velora-muted">
           {filtered
             ? t('Try another type or status.')
             : t('Your deposits, withdrawals and bets will show up here once you start playing.')}
@@ -220,18 +220,18 @@ function Transactions() {
                     <i className={`fa-solid ${way === 'in' ? 'fa-arrow-down' : 'fa-arrow-up'} text-xs`} />
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate text-sm font-semibold text-white">
+                    <span className="block truncate text-sm font-semibold text-velora-text">
                       {t(TYPE_LABELS[tx.GameType] ?? tx.GameType ?? 'Transaction')}
                     </span>
                     <span className="block text-[11px] text-zinc-500">#{tx.Id}</span>
                   </span>
                 </div>
 
-                <div className="order-last col-span-2 min-w-0 truncate text-xs text-zinc-400 lg:order-none lg:col-span-1" title={detail}>
+                <div className="order-last col-span-2 min-w-0 truncate text-xs text-velora-muted lg:order-none lg:col-span-1" title={detail}>
                   {detail}
                 </div>
 
-                <div className="order-last col-span-2 text-[11px] text-zinc-500 lg:order-none lg:col-span-1 lg:text-xs lg:text-zinc-400">
+                <div className="order-last col-span-2 text-[11px] text-zinc-500 lg:order-none lg:col-span-1 lg:text-xs lg:text-velora-muted">
                   {formatDate(tx.CreatedAt, language)}
                 </div>
 
@@ -243,7 +243,7 @@ function Transactions() {
 
                 <div className="row-span-1 text-right">
                   <span className="sr-only">{t(way === 'in' ? 'Credit' : 'Debit')}</span>
-                  <span className={`block text-sm font-bold ${way === 'in' ? 'text-emerald-400' : 'text-white'}`}>
+                  <span className={`block text-sm font-bold ${way === 'in' ? 'text-emerald-400' : 'text-velora-text'}`}>
                     {way === 'in' ? '+' : '−'}
                     {money(Math.abs(Number(tx.Amount) || 0), tx)}
                   </span>
@@ -281,7 +281,7 @@ function Transactions() {
   return (
     <div className="space-y-8">
       <div className="flex flex-col gap-5 border-b border-white/[0.08] pb-6 lg:flex-row lg:items-center lg:justify-between">
-        <h1 className="flex items-center gap-3 text-2xl font-black uppercase tracking-wide text-white">
+        <h1 className="flex items-center gap-3 text-2xl font-black uppercase tracking-wide text-velora-text">
           <i className="fa-solid fa-receipt text-casino-scarlet" aria-hidden="true" />
           {t('Transaction history')}
         </h1>
@@ -296,7 +296,7 @@ function Transactions() {
               className={
                 typeKey === filter.key
                   ? 'cursor-pointer rounded-full bg-white px-4 py-1.5 text-xs font-bold text-black transition'
-                  : 'cursor-pointer rounded-full border border-white/10 bg-[#111215] px-4 py-1.5 text-xs font-semibold text-zinc-400 transition hover:text-white'
+                  : 'cursor-pointer rounded-full border border-white/10 bg-velora-card px-4 py-1.5 text-xs font-semibold text-velora-muted transition hover:text-velora-text'
               }
             >
               {t(filter.label)}
@@ -306,12 +306,12 @@ function Transactions() {
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <label className="flex items-center gap-2 text-xs text-zinc-400">
+        <label className="flex items-center gap-2 text-xs text-velora-muted">
           <span>{t('Status')}:</span>
           <select
             value={status}
             onChange={(event) => setStatus(event.target.value)}
-            className="cursor-pointer rounded-lg border border-white/10 bg-[#111215] px-3 py-1.5 text-xs text-white focus:border-red-500/50 focus:outline-none"
+            className="cursor-pointer rounded-lg border border-white/10 bg-velora-card px-3 py-1.5 text-xs text-velora-text focus:border-velora-red/50 focus:outline-none"
           >
             {STATUS_FILTERS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -322,14 +322,14 @@ function Transactions() {
         </label>
 
         {!list.loading && list.items.length > 0 && (
-          <p className="text-xs text-zinc-400" aria-live="polite">
-            {t('Showing')} <span className="font-bold text-white">{list.items.length}</span> {t('of')}{' '}
-            <span className="font-bold text-white">{Math.max(list.total, list.items.length)}</span> {t('transactions')}
+          <p className="text-xs text-velora-muted" aria-live="polite">
+            {t('Showing')} <span className="font-bold text-velora-text">{list.items.length}</span> {t('of')}{' '}
+            <span className="font-bold text-velora-text">{Math.max(list.total, list.items.length)}</span> {t('transactions')}
           </p>
         )}
       </div>
 
-      <section className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0f1015]">{content}</section>
+      <section className="overflow-hidden rounded-2xl border border-white/[0.08] bg-velora-card">{content}</section>
     </div>
   )
 }

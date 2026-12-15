@@ -5,8 +5,8 @@ import { rateLine } from '../../utils/locale'
 function Row({ label, children, strong = false }) {
   return (
     <div className={`flex items-baseline justify-between gap-4 py-1.5 ${strong ? 'border-y border-white/[0.06] py-2.5' : ''}`}>
-      <dt className={strong ? 'text-sm font-bold text-white' : 'text-xs text-zinc-400'}>{label}</dt>
-      <dd className={`text-right ${strong ? 'text-base font-black text-white' : 'text-xs font-semibold text-zinc-200'}`}>
+      <dt className={strong ? 'text-sm font-bold text-velora-text' : 'text-xs text-velora-muted'}>{label}</dt>
+      <dd className={`text-right ${strong ? 'text-base font-black text-velora-text' : 'text-xs font-semibold text-zinc-200'}`}>
         {children}
       </dd>
     </div>

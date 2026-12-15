@@ -9,12 +9,12 @@ const itemClass = (active) =>
   [
     'group flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm transition-all',
     active
-      ? 'bg-gradient-to-r from-[#d91528] to-[#b30e1f] font-semibold text-white shadow-glow-sm'
-      : 'font-medium text-zinc-300 hover:bg-[#15151e] hover:text-white',
+      ? 'bg-gradient-to-r from-velora-red to-velora-ruby font-semibold text-velora-text shadow-glow-sm'
+      : 'font-medium text-zinc-300 hover:bg-velora-charcoal hover:text-velora-text',
   ].join(' ')
 
 const iconClass = (active) =>
-  active ? 'text-white' : 'text-zinc-400 transition-colors group-hover:text-red-500'
+  active ? 'text-velora-text' : 'text-velora-muted transition-colors group-hover:text-velora-red'
 
 function CasinoSidebar({ brands: providedBrands }) {
   const { t } = useLanguage()
@@ -44,10 +44,10 @@ function CasinoSidebar({ brands: providedBrands }) {
 
   return (
     <aside
-      className="hidden w-60 shrink-0 border-r border-white/[0.08] bg-[#0d0d12] p-4 lg:sticky lg:top-16 lg:block lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto xl:w-64"
+      className="hidden w-60 shrink-0 border-r border-white/[0.08] bg-velora-obsidian p-4 lg:sticky lg:top-16 lg:block lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto xl:w-64"
       data-purpose="casino-sidebar"
     >
-      <p className="mb-2 px-3 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-400">{t('Casino')}</p>
+      <p className="mb-2 px-3 text-[11px] font-bold uppercase tracking-[0.2em] text-velora-muted">{t('Casino')}</p>
 
       <nav className="space-y-1">
         {items.map((item) => {
@@ -65,7 +65,7 @@ function CasinoSidebar({ brands: providedBrands }) {
               </span>
 
               {item.tag && (
-                <span className="rounded border border-red-500/20 bg-red-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-red-400">
+                <span className="rounded border border-velora-red/20 bg-velora-red/10 px-1.5 py-0.5 text-[10px] font-semibold text-velora-red-light">
                   {item.tag}
                 </span>
               )}
@@ -76,7 +76,7 @@ function CasinoSidebar({ brands: providedBrands }) {
 
       <div className="mt-8 border-t border-white/10 pt-6" data-purpose="provider-menu">
         <div className="mb-2 flex items-center justify-between px-3">
-          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-400">{t('By Provider')}</span>
+          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-velora-muted">{t('By Provider')}</span>
           <span className="text-[10px] font-semibold text-zinc-500">{brands.length}</span>
         </div>
 
@@ -84,18 +84,18 @@ function CasinoSidebar({ brands: providedBrands }) {
           to={providerLink()}
           className={
             activeBrand
-              ? 'mb-3 flex w-full items-center justify-between rounded-xl border border-transparent px-3.5 py-2 text-xs font-medium text-zinc-300 transition-all hover:bg-white/5 hover:text-white'
-              : 'mb-3 flex w-full items-center justify-between rounded-xl border border-red-600/40 bg-gradient-to-r from-red-600/20 to-transparent px-3.5 py-2 text-xs font-medium text-white shadow-inner'
+              ? 'mb-3 flex w-full items-center justify-between rounded-xl border border-transparent px-3.5 py-2 text-xs font-medium text-zinc-300 transition-all hover:bg-white/5 hover:text-velora-text'
+              : 'mb-3 flex w-full items-center justify-between rounded-xl border border-velora-red/40 bg-gradient-to-r from-velora-red/20 to-transparent px-3.5 py-2 text-xs font-medium text-velora-text shadow-inner'
           }
         >
           <span className="flex items-center gap-2">
-            <i className="fa-solid fa-cubes text-red-500" aria-hidden="true" />
+            <i className="fa-solid fa-cubes text-velora-red" aria-hidden="true" />
             {t('All providers')}
           </span>
-          {!activeBrand && <i className="fa-solid fa-check text-[10px] text-red-400" aria-hidden="true" />}
+          {!activeBrand && <i className="fa-solid fa-check text-[10px] text-velora-red-light" aria-hidden="true" />}
         </Link>
 
-        <div className="max-h-64 space-y-1 overflow-y-auto overscroll-contain pr-1 text-xs font-semibold text-zinc-400">
+        <div className="max-h-64 space-y-1 overflow-y-auto overscroll-contain pr-1 text-xs font-semibold text-velora-muted">
           {brands.map((brand) => {
             const active = String(brand.id) === activeBrand
 
@@ -105,21 +105,21 @@ function CasinoSidebar({ brands: providedBrands }) {
                 to={providerLink(brand.id)}
                 className={
                   active
-                    ? 'group flex w-full items-center justify-between rounded-lg bg-white/[0.06] px-3 py-2 text-white transition-all'
-                    : 'group flex w-full items-center justify-between rounded-lg px-3 py-2 transition-all hover:bg-white/5 hover:text-white'
+                    ? 'group flex w-full items-center justify-between rounded-lg bg-white/[0.06] px-3 py-2 text-velora-text transition-all'
+                    : 'group flex w-full items-center justify-between rounded-lg px-3 py-2 transition-all hover:bg-white/5 hover:text-velora-text'
                 }
               >
                 <span className="flex items-center gap-2.5 tracking-wide">
                   <span
                     className={
                       active
-                        ? 'h-2 w-2 rounded-full bg-red-500'
-                        : 'h-2 w-2 rounded-full bg-slate-600 transition-colors group-hover:bg-red-500'
+                        ? 'h-2 w-2 rounded-full bg-velora-red'
+                        : 'h-2 w-2 rounded-full bg-slate-600 transition-colors group-hover:bg-velora-red'
                     }
                   />
                   {brand.name}
                 </span>
-                {active && <i className="fa-solid fa-check text-[10px] text-red-400" aria-hidden="true" />}
+                {active && <i className="fa-solid fa-check text-[10px] text-velora-red-light" aria-hidden="true" />}
               </Link>
             )
           })}

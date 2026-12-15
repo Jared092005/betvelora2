@@ -92,14 +92,14 @@ function ConfirmDialog({
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
         aria-busy={busy || undefined}
-        className={`relative w-full ${children ? 'max-w-md' : 'max-w-sm'} rounded-2xl border border-white/10 bg-[#121318] p-6 text-center shadow-2xl transition duration-200 starting:scale-95 starting:opacity-0 sm:p-8`}
+        className={`relative w-full ${children ? 'max-w-md' : 'max-w-sm'} rounded-2xl border border-white/10 bg-velora-card p-6 text-center shadow-2xl transition duration-200 starting:scale-95 starting:opacity-0 sm:p-8`}
       >
-        <h2 id={titleId} className="mt-5 text-lg font-black uppercase tracking-wide text-white">
+        <h2 id={titleId} className="mt-5 text-lg font-black uppercase tracking-wide text-velora-text">
           {title}
         </h2>
 
         {description && (
-          <p id={descriptionId} className="mt-2 text-sm leading-relaxed text-zinc-400">
+          <p id={descriptionId} className="mt-2 text-sm leading-relaxed text-velora-muted">
             {description}
           </p>
         )}

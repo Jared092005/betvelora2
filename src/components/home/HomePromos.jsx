@@ -7,9 +7,9 @@ import { useLanguage } from '../../i18n/LanguageContext'
 import OfferCard from '../bonuses/OfferCard'
 
 const primaryButton =
-  'inline-flex cursor-pointer items-center gap-2 rounded-full bg-velora-red px-3.5 py-1.5 text-xs font-semibold tracking-wider text-white shadow-md shadow-red-950/60 transition-all duration-200 hover:bg-[#bd1122] active:scale-90 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex cursor-pointer items-center gap-2 rounded-full bg-velora-red px-3.5 py-1.5 text-xs font-semibold tracking-wider text-velora-text shadow-md shadow-velora-ruby/30 transition-all duration-200 hover:bg-velora-crimson active:scale-90 disabled:cursor-not-allowed disabled:opacity-60'
 const secondaryButton =
-  'inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-xs font-semibold tracking-wider text-white transition-all duration-200 hover:bg-white/10 active:scale-90'
+  'inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-xs font-semibold tracking-wider text-velora-text transition-all duration-200 hover:bg-white/10 active:scale-90'
 
 /**
  * Banners de promociones de la portada con ofertas reales:

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 
+import Logo from '../ui/Logo'
+
 function SplashScreen({ children }) {
   const [hidden, setHidden] = useState(false)
 
@@ -43,7 +45,7 @@ function SplashScreen({ children }) {
         aria-hidden={hidden}
       >
         <div className="app-splash__content">
-          <img src="/logoBetVelora.png" alt="Velora Casino" className="app-splash__logo" />
+          <Logo link={false} className="app-splash__logo" />
           <span className="app-splash__ring" />
         </div>
       </div>

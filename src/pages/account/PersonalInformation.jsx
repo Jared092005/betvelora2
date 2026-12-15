@@ -8,11 +8,11 @@ import { countryOptions } from '../../config/countries'
 import { useLanguage } from '../../i18n/LanguageContext'
 
 const inputClass =
-  'w-full rounded-xl border border-white/10 bg-[#0b0b0f] px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-red-500/60 focus:outline-none focus:ring-1 focus:ring-red-500/30 disabled:opacity-60'
+  'w-full rounded-xl border border-white/10 bg-velora-obsidian px-4 py-3 text-sm text-velora-text placeholder-zinc-500 focus:border-velora-red/60 focus:outline-none focus:ring-1 focus:ring-velora-red/30 disabled:opacity-60'
 
-const readOnlyClass = `${inputClass} cursor-not-allowed text-zinc-400`
+const readOnlyClass = `${inputClass} cursor-not-allowed text-velora-muted`
 
-const labelClass = 'mb-2 block text-[11px] font-bold uppercase tracking-widest text-zinc-400'
+const labelClass = 'mb-2 block text-[11px] font-bold uppercase tracking-widest text-velora-muted'
 
 // Misma regla de contraseña que el registro y el backend: 8–20, con letra y número.
 const PASSWORD_RULE = /^(?=.*[a-zA-Z])(?=.*\d).{8,20}$/
@@ -334,8 +334,8 @@ function PersonalInformation() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <section className="rounded-2xl border border-white/[0.08] bg-[#0f1015] p-6">
-        <h3 className="flex items-center gap-3 border-b border-white/[0.06] pb-4 text-base font-bold text-white">
+      <section className="rounded-2xl border border-white/[0.08] bg-velora-card p-6">
+        <h3 className="flex items-center gap-3 border-b border-white/[0.06] pb-4 text-base font-bold text-velora-text">
           <i className="fa-solid fa-lock text-zinc-300" aria-hidden="true" />
           {t('User profile')}
         </h3>
@@ -343,8 +343,8 @@ function PersonalInformation() {
         <ProfileForm key={user.Id ?? user.Username} user={user} t={t} />
       </section>
 
-      <section className="rounded-2xl border border-white/[0.08] bg-[#0f1015] p-6">
-        <h3 className="flex items-center gap-3 border-b border-white/[0.06] pb-4 text-base font-bold text-white">
+      <section className="rounded-2xl border border-white/[0.08] bg-velora-card p-6">
+        <h3 className="flex items-center gap-3 border-b border-white/[0.06] pb-4 text-base font-bold text-velora-text">
           <i className="fa-regular fa-user text-zinc-300" aria-hidden="true" />
           {t('Personal data')}
         </h3>

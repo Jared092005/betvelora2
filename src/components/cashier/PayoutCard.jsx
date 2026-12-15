@@ -8,14 +8,14 @@ function VirtualCard({ card, t }) {
   return (
     <div
       aria-label={`${t('Card')} •••• ${card.pan_display}`}
-      className="flex aspect-[1.586/1] w-full max-w-xs flex-col justify-between rounded-2xl border border-white/10 bg-gradient-to-br from-[#2a0d12] via-[#1a1a22] to-[#0d0d12] p-5 text-white shadow-xl shadow-black/40"
+      className="flex aspect-[1.586/1] w-full max-w-xs flex-col justify-between rounded-2xl border border-white/10 bg-gradient-to-br from-[color-mix(in_srgb,var(--color-velora-red)_18%,var(--color-velora-black))] via-[#1a1a22] to-velora-obsidian p-5 text-velora-text shadow-xl shadow-black/40"
     >
       <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-widest text-zinc-300">
         <span>{card.is_active ? t('Active card') : t('Card')}</span>
-        {card.brand && <span className="text-white">{String(card.brand).replace(/_/g, ' ')}</span>}
+        {card.brand && <span className="text-velora-text">{String(card.brand).replace(/_/g, ' ')}</span>}
       </div>
       <div className="font-mono text-lg tracking-[0.18em]">•••• •••• •••• {card.pan_display}</div>
-      <div className="flex items-center justify-between text-[11px] text-zinc-400">
+      <div className="flex items-center justify-between text-[11px] text-velora-muted">
         <span>{card.cardholder_masked || ''}</span>
         <span>{card.expiry ? `${t('Exp.')} ${card.expiry}` : ''}</span>
       </div>
@@ -80,7 +80,7 @@ function PayoutCard({ onChange }) {
             setState({ loading: true, error: null, data: null })
             setNonce((value) => value + 1)
           }}
-          className="mt-3 font-bold uppercase tracking-wider text-red-300 hover:text-white"
+          className="mt-3 font-bold uppercase tracking-wider text-red-300 hover:text-velora-text"
         >
           {t('Try again')}
         </button>

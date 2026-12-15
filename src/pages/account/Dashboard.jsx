@@ -15,12 +15,12 @@ function displayName(user) {
 
 function EmptyCard({ icon, iconClass, title, text }) {
   return (
-    <section className="flex min-h-[280px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#111215] p-6 text-center">
+    <section className="flex min-h-[280px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-velora-card p-6 text-center">
       <span className={`flex h-14 w-14 items-center justify-center rounded-xl ${iconClass}`}>
         <i className={`${icon} text-2xl`} aria-hidden="true" />
       </span>
-      <h2 className="mt-5 text-lg font-bold text-white">{title}</h2>
-      <p className="mt-2 max-w-xs text-xs leading-relaxed text-zinc-400">{text}</p>
+      <h2 className="mt-5 text-lg font-bold text-velora-text">{title}</h2>
+      <p className="mt-2 max-w-xs text-xs leading-relaxed text-velora-muted">{text}</p>
     </section>
   )
 }
@@ -61,26 +61,26 @@ function Dashboard() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-2xl font-black uppercase tracking-wide text-white">
+      <h1 className="text-2xl font-black uppercase tracking-wide text-velora-text">
         {name ? `${t('Hi')}, ${name}` : t('Hi')}
       </h1>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-white/10 bg-[#111215] p-6">
+        <section className="rounded-2xl border border-white/10 bg-velora-card p-6">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-[11px] font-bold uppercase tracking-widest text-zinc-400">{t('Available balance')}</h2>
+            <h2 className="text-[11px] font-bold uppercase tracking-widest text-velora-muted">{t('Available balance')}</h2>
             <button
               type="button"
               onClick={handleRefresh}
               disabled={refreshing}
               aria-label={t('Refresh balance')}
               title={t('Refresh balance')}
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-400 transition hover:bg-white/[0.08] hover:text-white disabled:cursor-wait"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-velora-muted transition hover:bg-white/[0.08] hover:text-velora-text disabled:cursor-wait"
             >
               <i className={`fa-solid fa-rotate-right text-xs ${refreshing ? 'fa-spin' : ''}`} aria-hidden="true" />
             </button>
           </div>
-          <p className="mt-2 text-3xl font-black text-[#e50914]" aria-live="polite">
+          <p className="mt-2 text-3xl font-black text-casino-scarlet" aria-live="polite">
             {balance.format(balance.total)}
           </p>
           {refreshError && (
@@ -93,7 +93,7 @@ function Dashboard() {
             {breakdown.map((item) => (
               <div key={item.label} className="min-w-0">
                 <dt className="text-zinc-500">{t(item.label)}</dt>
-                <dd className="mt-1 truncate font-bold text-white">{balance.format(item.value)}</dd>
+                <dd className="mt-1 truncate font-bold text-velora-text">{balance.format(item.value)}</dd>
               </div>
             ))}
           </dl>
@@ -122,20 +122,20 @@ function Dashboard() {
         </section>
 
         {activeBonus || claimable > 0 ? (
-          <section className="flex min-h-[280px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#111215] p-6 text-center">
+          <section className="flex min-h-[280px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-velora-card p-6 text-center">
             <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-amber-950/50 text-amber-400">
               <i className="fa-solid fa-gift text-2xl" aria-hidden="true" />
             </span>
             {activeBonus ? (
               <>
                 <p className="mt-5 text-[10px] font-bold uppercase tracking-widest text-emerald-300">{t('Active bonus')}</p>
-                <h2 className="mt-1 text-lg font-bold text-white">{activeBonus.campaign_name || t('Promotion')}</h2>
+                <h2 className="mt-1 text-lg font-bold text-velora-text">{activeBonus.campaign_name || t('Promotion')}</h2>
                 {Number(activeBonus.wagering_required) > 0 && (
                   <div className="mt-4 w-full max-w-xs">
                     <div className="h-2 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
                       <div className="h-full rounded-full bg-emerald-400" style={{ width: `${bonusProgress}%` }} />
                     </div>
-                    <p className="mt-1 text-[11px] text-zinc-400">
+                    <p className="mt-1 text-[11px] text-velora-muted">
                       {t('Wagering progress')}: {Math.round(bonusProgress)}%
                     </p>
                   </div>
@@ -143,10 +143,10 @@ function Dashboard() {
               </>
             ) : (
               <>
-                <h2 className="mt-5 text-lg font-bold text-white">
+                <h2 className="mt-5 text-lg font-bold text-velora-text">
                   {claimable} {claimable === 1 ? t('bonus available') : t('bonuses available')}
                 </h2>
-                <p className="mt-2 max-w-xs text-xs leading-relaxed text-zinc-400">{t('Claim it before it expires.')}</p>
+                <p className="mt-2 max-w-xs text-xs leading-relaxed text-velora-muted">{t('Claim it before it expires.')}</p>
               </>
             )}
             <Link to="/account/promotions" className="account-btn-primary mt-5">
@@ -170,14 +170,14 @@ function Dashboard() {
         />
 
         {favoritesReady && favoriteCount > 0 ? (
-          <section className="flex min-h-[280px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#111215] p-6 text-center">
+          <section className="flex min-h-[280px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-velora-card p-6 text-center">
             <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-yellow-950/50 text-yellow-400">
               <i className="fa-solid fa-star text-2xl" aria-hidden="true" />
             </span>
-            <h2 className="mt-5 text-lg font-bold text-white">
+            <h2 className="mt-5 text-lg font-bold text-velora-text">
               {favoriteCount} {favoriteCount === 1 ? t('favorite game') : t('favorite games')}
             </h2>
-            <p className="mt-2 max-w-xs text-xs leading-relaxed text-zinc-400">
+            <p className="mt-2 max-w-xs text-xs leading-relaxed text-velora-muted">
               {t('Your favorite games, always one tap away.')}
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-3">

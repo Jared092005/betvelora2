@@ -29,7 +29,7 @@ function ToastItem({ toast, onDismiss }) {
   return (
     <div
       role={toast.type === 'error' ? 'alert' : 'status'}
-      className={`pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-xl border border-white/10 bg-[#121318]/95 py-3.5 pl-5 pr-3 shadow-2xl backdrop-blur-md transition duration-200 starting:translate-y-[-8px] starting:opacity-0 ${
+      className={`pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-xl border border-white/10 bg-velora-card/95 py-3.5 pl-5 pr-3 shadow-2xl backdrop-blur-md transition duration-200 starting:translate-y-[-8px] starting:opacity-0 ${
         leaving ? 'translate-y-[-8px] opacity-0' : 'translate-y-0 opacity-100'
       }`}
     >
@@ -37,15 +37,15 @@ function ToastItem({ toast, onDismiss }) {
       <i className={`${variant.icon} ${variant.iconClass} mt-0.5 text-base`} aria-hidden="true" />
 
       <div className="min-w-0 flex-1">
-        {toast.title && <p className="text-sm font-bold text-white">{toast.title}</p>}
-        {toast.message && <p className="mt-0.5 text-xs leading-relaxed text-zinc-400">{toast.message}</p>}
+        {toast.title && <p className="text-sm font-bold text-velora-text">{toast.title}</p>}
+        {toast.message && <p className="mt-0.5 text-xs leading-relaxed text-velora-muted">{toast.message}</p>}
       </div>
 
       <button
         type="button"
         onClick={close}
         aria-label={toast.closeLabel}
-        className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-zinc-500 transition hover:bg-white/5 hover:text-white"
+        className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-zinc-500 transition hover:bg-white/5 hover:text-velora-text"
       >
         <i className="fa-solid fa-xmark text-xs" aria-hidden="true" />
       </button>

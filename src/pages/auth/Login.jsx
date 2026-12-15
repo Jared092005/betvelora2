@@ -10,7 +10,7 @@ import { useSiteFeatures } from '../../hooks/useSiteFeatures'
 import { useLanguage } from '../../i18n/LanguageContext'
 
 const inputClass =
-  'w-full rounded-xl border border-white/10 bg-[#0c0c11] px-4 py-3.5 text-sm text-white placeholder-zinc-500 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500'
+  'w-full rounded-xl border border-white/10 bg-velora-obsidian px-4 py-3.5 text-sm text-velora-text placeholder-zinc-500 focus:border-velora-red focus:outline-none focus:ring-1 focus:ring-velora-red'
 
 function Login() {
   const { t } = useLanguage()
@@ -72,8 +72,8 @@ function Login() {
 
   return (
     <AuthShell active="login">
-      <h1 className="text-4xl font-black uppercase tracking-wide text-white">{t('Welcome back.')}</h1>
-      <p className="mt-2 text-sm text-zinc-400">{t('Enter your credentials to access the high-stakes lobby.')}</p>
+      <h1 className="text-4xl font-black uppercase tracking-wide text-velora-text">{t('Welcome back.')}</h1>
+      <p className="mt-2 text-sm text-velora-muted">{t('Enter your credentials to access the high-stakes lobby.')}</p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
         {sessionExpired && (
@@ -105,7 +105,7 @@ function Login() {
             {t('Password')}
             <Link
               to="/reset-password"
-              className="text-[11px] font-bold normal-case tracking-normal text-red-400 hover:text-red-300"
+              className="text-[11px] font-bold normal-case tracking-normal text-velora-red-light hover:text-velora-text"
             >
               {t('Forgot?')}
             </Link>
@@ -129,22 +129,22 @@ function Login() {
         <button
           type="submit"
           disabled={submitting}
-          className="red-gradient-btn flex w-full items-center justify-center gap-2 rounded-xl py-4 text-sm font-bold uppercase tracking-wider text-white disabled:cursor-not-allowed disabled:opacity-60"
+          className="red-gradient-btn flex w-full items-center justify-center gap-2 rounded-xl py-4 text-sm font-bold uppercase tracking-wider text-velora-text disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting && <i className="fa-solid fa-spinner fa-spin" aria-hidden="true" />}
           {submitting ? t('Logging in...') : t('Enter the lobby')}
         </button>
 
-        <p className="text-center text-xs text-zinc-400">
-          <Link to="/verify-email" className="font-semibold text-zinc-300 underline-offset-4 hover:text-white hover:underline">
+        <p className="text-center text-xs text-velora-muted">
+          <Link to="/verify-email" className="font-semibold text-zinc-300 underline-offset-4 hover:text-velora-text hover:underline">
             {t("Didn't receive the verification email?")}
           </Link>
         </p>
 
-        <p className="text-center text-xs leading-relaxed text-zinc-400">
+        <p className="text-center text-xs leading-relaxed text-velora-muted">
           By entering, you confirm you are 18+ and agree to our{' '}
-          <span className="text-red-400">Terms of Service</span> and{' '}
-          <span className="text-red-400">Privacy Policy</span>.
+          <span className="text-velora-red-light">Terms of Service</span> and{' '}
+          <span className="text-velora-red-light">Privacy Policy</span>.
         </p>
       </form>
     </AuthShell>

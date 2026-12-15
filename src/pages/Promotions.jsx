@@ -29,17 +29,17 @@ function EmptyPanel({ title, text, children }) {
   const { t } = useLanguage()
 
   return (
-    <div className="flex min-h-[380px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#121318] p-8 text-center">
+    <div className="flex min-h-[380px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-velora-card p-8 text-center">
       <i className="fa-solid fa-gift text-5xl text-amber-500" aria-hidden="true" />
-      <h2 className="mt-5 text-2xl font-bold text-white">{t(title)}</h2>
-      <p className="mt-2 max-w-md text-sm text-zinc-400">{t(text)}</p>
+      <h2 className="mt-5 text-2xl font-bold text-velora-text">{t(title)}</h2>
+      <p className="mt-2 max-w-md text-sm text-velora-muted">{t(text)}</p>
       {children}
     </div>
   )
 }
 
 const ctaClass =
-  'mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full bg-velora-red px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-md shadow-red-950/50 transition-all hover:bg-[#bd1122] active:scale-90'
+  'mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full bg-velora-red px-6 py-3 text-xs font-bold uppercase tracking-wider text-velora-text shadow-md shadow-velora-ruby/25 transition-all hover:bg-velora-crimson active:scale-90'
 
 /** Oferta de un enlace de invitación (`?invite=<token>`), pública. */
 function InviteOffer({ token }) {
@@ -82,7 +82,7 @@ function InviteOffer({ token }) {
     <div className="mx-auto max-w-xl">
       <OfferCard offer={state.offer} highlight publicOffer>
         {isAuthenticated ? (
-          <p className="text-xs text-zinc-400">{t('This invitation is for new players.')}</p>
+          <p className="text-xs text-velora-muted">{t('This invitation is for new players.')}</p>
         ) : (
           <Link to={`/register?invite=${encodeURIComponent(inviteCode)}`} className={ctaClass.replace('mt-6 ', '')}>
             {t('Sign up and claim')}
@@ -155,7 +155,7 @@ function Promotions() {
                 {!isAuthenticated ? (
                   <Link
                     to="/register"
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-velora-red px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#bd1122]"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-velora-red px-4 py-2 text-xs font-bold uppercase tracking-wider text-velora-text transition hover:bg-velora-crimson"
                   >
                     {t('Sign up and claim')}
                   </Link>
@@ -164,7 +164,7 @@ function Promotions() {
                     type="button"
                     onClick={() => actions.claim(offer)}
                     disabled={blocked || offer.already_active || actions.claimingId !== null}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-velora-red px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#bd1122] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-velora-red px-4 py-2 text-xs font-bold uppercase tracking-wider text-velora-text transition hover:bg-velora-crimson disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {actions.claimingId === offer.id
                       ? t('Claiming...')
@@ -216,10 +216,10 @@ function Promotions() {
     <div className="flex min-w-0 flex-1 bg-casino-pattern">
       <div className="mx-auto w-full max-w-7xl px-6 py-8 lg:px-8">
         <header className="mb-8">
-          <h1 className="text-3xl font-black uppercase tracking-wide text-white">
+          <h1 className="text-3xl font-black uppercase tracking-wide text-velora-text">
             {invite ? t('Your invitation') : t('Available Bonuses')}
           </h1>
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-1 text-sm text-velora-muted">
             {invite ? t('A friend invited you to join.') : t('Explore active promotions, deposit match perks, and rewarded spins')}
           </p>
         </header>
@@ -229,8 +229,8 @@ function Promotions() {
         ) : (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[260px_1fr]">
             <aside>
-              <div className="rounded-2xl border border-white/10 bg-[#121318] p-4">
-                <h2 className="mb-3 text-[11px] font-bold uppercase tracking-widest text-zinc-400">{t('Bonuses')}</h2>
+              <div className="rounded-2xl border border-white/10 bg-velora-card p-4">
+                <h2 className="mb-3 text-[11px] font-bold uppercase tracking-widest text-velora-muted">{t('Bonuses')}</h2>
                 <div className="space-y-1" role="tablist" aria-label={t('Bonuses')}>
                   {TABS.map((tab) => {
                     const active = activeTab === tab.id
@@ -244,8 +244,8 @@ function Promotions() {
                         onClick={() => setActiveTab(tab.id)}
                         className={
                           active
-                            ? 'flex w-full cursor-pointer items-center justify-between rounded-full bg-velora-red px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-red-950/50 transition-colors'
-                            : 'flex w-full cursor-pointer items-center justify-between rounded-full px-4 py-2.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-red-950/20 hover:text-red-400'
+                            ? 'flex w-full cursor-pointer items-center justify-between rounded-full bg-velora-red px-4 py-2.5 text-sm font-semibold text-velora-text shadow-md shadow-velora-ruby/25 transition-colors'
+                            : 'flex w-full cursor-pointer items-center justify-between rounded-full px-4 py-2.5 text-sm font-medium text-velora-muted transition-colors hover:bg-velora-red/8 hover:text-velora-red-light'
                         }
                       >
                         <span>{t(tab.label)}</span>

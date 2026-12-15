@@ -160,7 +160,7 @@ function WalletConverter({ initialFrom = '' }) {
   return (
     <div className="mt-6 space-y-5">
       {sources.length === 0 ? (
-        <p className="text-sm text-zinc-400">{t('You have no balance to convert.')}</p>
+        <p className="text-sm text-velora-muted">{t('You have no balance to convert.')}</p>
       ) : (
         <form onSubmit={openConfirm} noValidate className="space-y-5">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">

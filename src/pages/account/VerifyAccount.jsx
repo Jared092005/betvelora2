@@ -26,8 +26,8 @@ const DOCUMENTS = {
 }
 
 const STATUS = {
-  unverified: { label: 'Unverified', icon: 'fa-regular fa-circle-xmark', className: 'border-white/10 bg-white/[0.04] text-zinc-400' },
-  not_uploaded: { label: 'Not uploaded', icon: null, className: 'border-white/10 bg-white/[0.04] text-zinc-400' },
+  unverified: { label: 'Unverified', icon: 'fa-regular fa-circle-xmark', className: 'border-white/10 bg-white/[0.04] text-velora-muted' },
+  not_uploaded: { label: 'Not uploaded', icon: null, className: 'border-white/10 bg-white/[0.04] text-velora-muted' },
   pending: { label: 'Under review', icon: 'fa-regular fa-clock', className: 'border-amber-500/30 bg-amber-950/30 text-amber-300' },
   verified: { label: 'Verified', icon: 'fa-solid fa-circle-check', className: 'border-emerald-500/30 bg-emerald-950/30 text-emerald-300' },
   rejected: { label: 'Rejected', icon: 'fa-solid fa-circle-xmark', className: 'border-red-500/30 bg-red-950/30 text-red-300' },
@@ -145,10 +145,10 @@ function VerifyAccount() {
     <div className="space-y-8">
       <div>
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-3xl font-black uppercase tracking-wide text-white">{t('Account verification (KYC)')}</h1>
+          <h1 className="text-3xl font-black uppercase tracking-wide text-velora-text">{t('Account verification (KYC)')}</h1>
           {!loading && !state.error && <StatusBadge status={state.status} t={t} />}
         </div>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400">
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-velora-muted">
           {t('To comply with regulations, we need to verify your identity. Please upload the following documents.')}
         </p>
       </div>
@@ -163,8 +163,8 @@ function VerifyAccount() {
         lado a lado desde 2xl.
       */}
       <div className="grid gap-6 2xl:grid-cols-5">
-        <section className="rounded-2xl border border-white/[0.08] bg-[#0f1015] p-5 lg:p-7 2xl:col-span-3">
-          <h2 className="text-base font-bold text-white">{t('Required documents')}</h2>
+        <section className="rounded-2xl border border-white/[0.08] bg-velora-card p-5 lg:p-7 2xl:col-span-3">
+          <h2 className="text-base font-bold text-velora-text">{t('Required documents')}</h2>
 
           {loading ? (
             <LoadingSpinner label={t('Loading...')} className="min-h-[240px]" />
@@ -189,7 +189,7 @@ function VerifyAccount() {
                       <i className={`${document.icon} text-base`} aria-hidden="true" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-bold leading-snug text-white">{t(document.title)}</span>
+                      <span className="block text-sm font-bold leading-snug text-velora-text">{t(document.title)}</span>
                       <span className="mt-1 block text-xs leading-relaxed text-zinc-500">{t(document.description)}</span>
                     </span>
                     <StatusBadge status={status} t={t} />
@@ -197,7 +197,7 @@ function VerifyAccount() {
                 )
 
                 const rowClass =
-                  'flex w-full items-start gap-4 rounded-xl border bg-[#14151b] p-4 text-left sm:items-center sm:p-5'
+                  'flex w-full items-start gap-4 rounded-xl border bg-velora-charcoal p-4 text-left sm:items-center sm:p-5'
 
                 return (
                   <li key={type}>
@@ -222,8 +222,8 @@ function VerifyAccount() {
           )}
         </section>
 
-        <aside ref={formRef} className="rounded-2xl border border-white/[0.08] bg-[#0f1015] p-5 lg:p-7 2xl:col-span-2">
-          <h2 className="text-base font-bold text-white">{t('Upload a document')}</h2>
+        <aside ref={formRef} className="rounded-2xl border border-white/[0.08] bg-velora-card p-5 lg:p-7 2xl:col-span-2">
+          <h2 className="text-base font-bold text-velora-text">{t('Upload a document')}</h2>
 
           {verified ? (
             <div className="mt-5">
@@ -232,14 +232,14 @@ function VerifyAccount() {
           ) : (
             <form onSubmit={handleSubmit} noValidate className="mt-5 grid gap-5 xl:grid-cols-2 2xl:grid-cols-1">
               <label className="block min-w-0">
-                <span className="mb-2 block text-[11px] font-bold uppercase tracking-widest text-zinc-400">
+                <span className="mb-2 block text-[11px] font-bold uppercase tracking-widest text-velora-muted">
                   {t('Document type')}
                 </span>
                 <select
                   value={documentType}
                   onChange={(event) => setDocumentType(event.target.value)}
                   disabled={uploading}
-                  className="h-[46px] w-full cursor-pointer truncate rounded-xl border border-white/[0.09] bg-[#090a0d] px-3.5 text-sm text-white focus:border-casino-scarlet focus:outline-none focus:ring-1 focus:ring-casino-scarlet"
+                  className="h-[46px] w-full cursor-pointer truncate rounded-xl border border-white/[0.09] bg-velora-black px-3.5 text-sm text-velora-text focus:border-casino-scarlet focus:outline-none focus:ring-1 focus:ring-casino-scarlet"
                 >
                   {DOCUMENT_TYPES.map((type) => (
                     <option key={type} value={type}>
@@ -250,12 +250,12 @@ function VerifyAccount() {
               </label>
 
               <div className="min-w-0">
-                <span className="mb-2 block text-[11px] font-bold uppercase tracking-widest text-zinc-400">{t('File')}</span>
-                <label className="flex h-[46px] cursor-pointer items-stretch overflow-hidden rounded-xl border border-white/[0.09] bg-[#090a0d] transition hover:border-white/20 has-[:focus-visible]:border-casino-scarlet">
-                  <span className="flex shrink-0 items-center whitespace-nowrap bg-casino-scarlet px-4 text-xs font-bold text-white">
+                <span className="mb-2 block text-[11px] font-bold uppercase tracking-widest text-velora-muted">{t('File')}</span>
+                <label className="flex h-[46px] cursor-pointer items-stretch overflow-hidden rounded-xl border border-white/[0.09] bg-velora-black transition hover:border-white/20 has-[:focus-visible]:border-casino-scarlet">
+                  <span className="flex shrink-0 items-center whitespace-nowrap bg-casino-scarlet px-4 text-xs font-bold text-velora-text">
                     {t('Choose file')}
                   </span>
-                  <span className="flex min-w-0 flex-1 items-center px-3 text-xs text-zinc-400" title={file?.name}>
+                  <span className="flex min-w-0 flex-1 items-center px-3 text-xs text-velora-muted" title={file?.name}>
                     <span className="truncate">{file?.name || t('No file selected')}</span>
                   </span>
                   <input

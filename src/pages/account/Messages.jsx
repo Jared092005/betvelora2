@@ -72,7 +72,7 @@ function AccountMessages() {
     list = (
       <div className="flex min-h-[300px] flex-col items-center justify-center gap-4 p-6 text-center">
         <i className="fa-solid fa-triangle-exclamation text-3xl text-casino-scarlet" aria-hidden="true" />
-        <p className="text-sm text-zinc-400">{inbox.error.message || t('Could not load your messages.')}</p>
+        <p className="text-sm text-velora-muted">{inbox.error.message || t('Could not load your messages.')}</p>
         <button type="button" onClick={() => setNonce((value) => value + 1)} className="account-btn-secondary">
           <i className="fa-solid fa-rotate-right" aria-hidden="true" />
           {t('Try again')}
@@ -82,11 +82,11 @@ function AccountMessages() {
   } else if (inbox.items.length === 0) {
     list = (
       <div className="relative flex min-h-[460px] flex-col items-center justify-center overflow-hidden p-8 text-center">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(217,21,40,0.18),transparent_55%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,color-mix(in_srgb,var(--color-velora-red)_18%,transparent),transparent_55%)]" />
         <div className="relative z-10 flex flex-col items-center">
           <i className="fa-regular fa-envelope text-6xl text-[#a78bfa]" aria-hidden="true" />
-          <h2 className="mt-6 text-3xl font-bold text-white">{t('No messages')}</h2>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400">
+          <h2 className="mt-6 text-3xl font-bold text-velora-text">{t('No messages')}</h2>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-velora-muted">
             {t('No messages at the moment. Account notifications, exclusive bonuses and casino news will appear here.')}
           </p>
         </div>
@@ -114,7 +114,7 @@ function AccountMessages() {
                     aria-hidden="true"
                   />
                   <span className="min-w-0 flex-1">
-                    <span className={`block truncate text-sm ${message.read ? 'font-medium text-zinc-300' : 'font-bold text-white'}`}>
+                    <span className={`block truncate text-sm ${message.read ? 'font-medium text-zinc-300' : 'font-bold text-velora-text'}`}>
                       {message.subject || t('(No subject)')}
                     </span>
                     <span className="mt-0.5 block text-[11px] text-zinc-500">{formatDate(message.created_at, language)}</span>
@@ -127,12 +127,12 @@ function AccountMessages() {
         </ul>
 
         {inbox.totalPages > 1 && (
-          <div className="flex items-center justify-between border-t border-white/[0.06] px-5 py-3 text-xs text-zinc-400">
+          <div className="flex items-center justify-between border-t border-white/[0.06] px-5 py-3 text-xs text-velora-muted">
             <button
               type="button"
               onClick={() => setPage((value) => Math.max(1, value - 1))}
               disabled={page <= 1}
-              className="cursor-pointer rounded-full px-3 py-1.5 font-semibold transition hover:bg-white/5 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+              className="cursor-pointer rounded-full px-3 py-1.5 font-semibold transition hover:bg-white/5 hover:text-velora-text disabled:cursor-not-allowed disabled:opacity-40"
             >
               <i className="fa-solid fa-chevron-left mr-1.5" aria-hidden="true" />
               {t('Previous')}
@@ -144,7 +144,7 @@ function AccountMessages() {
               type="button"
               onClick={() => setPage((value) => Math.min(inbox.totalPages, value + 1))}
               disabled={page >= inbox.totalPages}
-              className="cursor-pointer rounded-full px-3 py-1.5 font-semibold transition hover:bg-white/5 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+              className="cursor-pointer rounded-full px-3 py-1.5 font-semibold transition hover:bg-white/5 hover:text-velora-text disabled:cursor-not-allowed disabled:opacity-40"
             >
               {t('Next')}
               <i className="fa-solid fa-chevron-right ml-1.5" aria-hidden="true" />
@@ -160,17 +160,17 @@ function AccountMessages() {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-6">
-        <h1 className="flex items-center gap-3 text-2xl font-black uppercase tracking-wide text-white">
+        <h1 className="flex items-center gap-3 text-2xl font-black uppercase tracking-wide text-velora-text">
           <i className="fa-regular fa-envelope text-velora-red" aria-hidden="true" />
           {t('Messages').toUpperCase()}
         </h1>
         {hasMessages && (
-          <p className="text-xs text-zinc-400">
+          <p className="text-xs text-velora-muted">
             {inbox.total} {t('messages')}
             {unreadCount > 0 && (
               <>
                 {' · '}
-                <span className="font-bold text-white">{unreadCount}</span> {t('unread')}
+                <span className="font-bold text-velora-text">{unreadCount}</span> {t('unread')}
               </>
             )}
           </p>
@@ -180,7 +180,7 @@ function AccountMessages() {
       <div className={`mt-8 grid gap-6 ${hasMessages ? 'lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]' : ''}`}>
         {/* En móvil, con un mensaje abierto, el lector sustituye a la lista. */}
         <section
-          className={`overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0f] ${reader ? 'hidden lg:block' : ''}`}
+          className={`overflow-hidden rounded-2xl border border-white/10 bg-velora-obsidian ${reader ? 'hidden lg:block' : ''}`}
         >
           {list}
         </section>
@@ -190,7 +190,7 @@ function AccountMessages() {
             ref={readerRef}
             tabIndex={-1}
             aria-live="polite"
-            className={`min-h-[300px] rounded-2xl border border-white/10 bg-[#0b0b0f] p-6 focus:outline-none ${
+            className={`min-h-[300px] rounded-2xl border border-white/10 bg-velora-obsidian p-6 focus:outline-none ${
               reader ? '' : 'hidden lg:flex lg:items-center lg:justify-center'
             }`}
           >
@@ -199,12 +199,12 @@ function AccountMessages() {
                 <button
                   type="button"
                   onClick={() => setReader(null)}
-                  className="mb-5 inline-flex cursor-pointer items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-400 transition hover:text-white lg:hidden"
+                  className="mb-5 inline-flex cursor-pointer items-center gap-2 text-xs font-bold uppercase tracking-wider text-velora-muted transition hover:text-velora-text lg:hidden"
                 >
                   <i className="fa-solid fa-arrow-left" aria-hidden="true" />
                   {t('Back')}
                 </button>
-                <h2 className="text-lg font-bold text-white">{reader.data?.subject || t('(No subject)')}</h2>
+                <h2 className="text-lg font-bold text-velora-text">{reader.data?.subject || t('(No subject)')}</h2>
                 <p className="mt-1 text-xs text-zinc-500">{formatDate(reader.data?.created_at, language)}</p>
                 <div className="mt-6 border-t border-white/[0.06] pt-6">
                   {reader.loading ? (

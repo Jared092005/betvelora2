@@ -26,7 +26,7 @@ function BalancePill({ t, className = '' }) {
     return (
       <Link
         to={loginPathFor(location)}
-        className={`whitespace-nowrap rounded-full bg-gradient-to-r from-[#d91528] to-[#b30e1f] px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-white shadow-md shadow-red-950/60 transition duration-200 hover:brightness-110 sm:text-xs ${className}`}
+        className={`whitespace-nowrap rounded-full bg-gradient-to-r from-velora-red to-velora-ruby px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-velora-text shadow-md shadow-velora-ruby/30 transition duration-200 hover:brightness-110 sm:text-xs ${className}`}
       >
         {t('Login')}
       </Link>
@@ -35,12 +35,12 @@ function BalancePill({ t, className = '' }) {
 
   return (
     <div
-      className={`flex items-center rounded-full border border-white/10 bg-[#101015] py-1 pl-2.5 pr-1 shadow-inner sm:pl-3.5 ${className}`}
+      className={`flex items-center rounded-full border border-white/10 bg-velora-card py-1 pl-2.5 pr-1 shadow-inner sm:pl-3.5 ${className}`}
     >
       <div className="mr-2 flex items-center space-x-1.5 sm:mr-3 sm:space-x-2">
         <i className="fa-solid fa-wallet text-xs text-zinc-300" aria-hidden="true" />
         <span
-          className={`whitespace-nowrap text-[11px] font-bold tracking-wide sm:text-xs ${balance.isEmpty ? 'text-red-300' : 'text-white'}`}
+          className={`whitespace-nowrap text-[11px] font-bold tracking-wide sm:text-xs ${balance.isEmpty ? 'text-red-300' : 'text-velora-text'}`}
           aria-live="polite"
         >
           {balance.format(balance.total)}
@@ -48,7 +48,7 @@ function BalancePill({ t, className = '' }) {
       </div>
       <Link
         to="/account/deposit"
-        className="flex cursor-pointer items-center space-x-1 rounded-full bg-gradient-to-r from-[#d91528] to-[#b30e1f] px-2.5 py-1 text-[11px] font-bold text-white shadow-md shadow-red-950/60 transition-all duration-200 hover:brightness-110 sm:px-3 sm:text-xs"
+        className="flex cursor-pointer items-center space-x-1 rounded-full bg-gradient-to-r from-velora-red to-velora-ruby px-2.5 py-1 text-[11px] font-bold text-velora-text shadow-md shadow-velora-ruby/30 transition-all duration-200 hover:brightness-110 sm:px-3 sm:text-xs"
       >
         <i className="fa-solid fa-plus text-[10px]" aria-hidden="true" />
         <span>{t('Deposit')}</span>
@@ -128,7 +128,7 @@ function Game() {
 
   if (loading && !game) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-casino-pattern px-6 text-center text-white">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-casino-pattern px-6 text-center text-velora-text">
         <LoadingSpinner label={t('Loading...')} />
       </div>
     )
@@ -136,10 +136,10 @@ function Game() {
 
   if (!game) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-casino-pattern px-6 text-center text-white">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-casino-pattern px-6 text-center text-velora-text">
         <i className="fa-solid fa-gamepad text-4xl text-zinc-600" aria-hidden="true" />
         <h1 className="text-2xl font-bold">{t('Game not found')}</h1>
-        {error?.message && <p className="max-w-md text-sm text-zinc-400">{error.message}</p>}
+        {error?.message && <p className="max-w-md text-sm text-velora-muted">{error.message}</p>}
         <div className="flex flex-wrap items-center justify-center gap-3">
           <button type="button" onClick={reload} className="account-btn-secondary">
             {t('Try again')}
@@ -157,18 +157,18 @@ function Game() {
     .slice(0, 30)
 
   return (
-    <div className="min-h-screen bg-casino-pattern text-white">
+    <div className="min-h-screen bg-casino-pattern text-velora-text">
       <header className="flex items-center justify-between gap-4 px-4 py-4 lg:px-8">
         <div className="flex min-w-0 items-center gap-3">
           <Link
             to={backTo}
             aria-label={t('Back')}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-300 transition hover:bg-white/[0.08] hover:text-white"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-300 transition hover:bg-white/[0.08] hover:text-velora-text"
           >
             <i className="fa-solid fa-arrow-left text-sm" aria-hidden="true" />
           </Link>
           <div className="hidden min-w-0 lg:block">
-            <h1 className="truncate text-sm font-bold text-white">{game.name}</h1>
+            <h1 className="truncate text-sm font-bold text-velora-text">{game.name}</h1>
             <p className="truncate text-xs text-zinc-500">{game.provider}</p>
           </div>
         </div>
@@ -183,8 +183,8 @@ function Game() {
             aria-busy={!favoritesReady || undefined}
             className={
               favorite
-                ? 'flex h-10 w-10 items-center justify-center rounded-full border border-red-500/50 bg-red-950/30 text-red-500 cursor-pointer disabled:cursor-wait disabled:opacity-50'
-                : 'flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-300 transition hover:text-white cursor-pointer disabled:cursor-wait disabled:opacity-50'
+                ? 'flex h-10 w-10 items-center justify-center rounded-full border border-velora-red/50 bg-velora-red/10 text-velora-red cursor-pointer disabled:cursor-wait disabled:opacity-50'
+                : 'flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-300 transition hover:text-velora-text cursor-pointer disabled:cursor-wait disabled:opacity-50'
             }
           >
             <i className={`${favorite ? 'fa-solid' : 'fa-regular'} fa-heart text-sm`} aria-hidden="true" />
@@ -193,7 +193,7 @@ function Game() {
             type="button"
             onClick={toggleFullscreen}
             aria-label={isFullscreen ? t('Exit fullscreen') : t('Fullscreen')}
-            className="flex h-10 w-10 items-center justify-center rounded-full cursor-pointer border border-white/10 bg-white/[0.04] text-zinc-300 transition hover:text-white"
+            className="flex h-10 w-10 items-center justify-center rounded-full cursor-pointer border border-white/10 bg-white/[0.04] text-zinc-300 transition hover:text-velora-text"
           >
             <i className={`fa-solid ${isFullscreen ? 'fa-compress' : 'fa-expand'} text-sm`} aria-hidden="true" />
           </button>
@@ -204,8 +204,8 @@ function Game() {
             title={t('Trouble loading the game?')}
             aria-expanded={helpOpen}
             aria-controls="game-help"
-            className={`hidden h-10 w-10 items-center justify-center rounded-full cursor-pointer border transition hover:text-white lg:flex ${
-              helpOpen ? 'border-red-500/50 bg-red-950/30 text-red-400' : 'border-white/10 bg-white/[0.04] text-zinc-300'
+            className={`hidden h-10 w-10 items-center justify-center rounded-full cursor-pointer border transition hover:text-velora-text lg:flex ${
+              helpOpen ? 'border-velora-red/50 bg-velora-red/10 text-velora-red-light' : 'border-white/10 bg-white/[0.04] text-zinc-300'
             }`}
           >
             <i className="fa-regular fa-circle-question text-sm" aria-hidden="true" />
@@ -213,7 +213,7 @@ function Game() {
           <button
             type="button"
             aria-label={t('Share')}
-            className="hidden h-10 w-10 items-center justify-center rounded-full cursor-pointer border border-white/10 bg-white/[0.04] text-zinc-300 transition hover:text-white lg:flex"
+            className="hidden h-10 w-10 items-center justify-center rounded-full cursor-pointer border border-white/10 bg-white/[0.04] text-zinc-300 transition hover:text-velora-text lg:flex"
           >
             <i className="fa-solid fa-share-nodes text-sm" aria-hidden="true" />
           </button>
@@ -245,7 +245,7 @@ function Game() {
               type="button"
               onClick={toggleFullscreen}
               aria-label={t('Exit fullscreen')}
-              className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-sm"
+              className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/60 text-velora-text backdrop-blur-sm"
             >
               <i className="fa-solid fa-compress text-sm" aria-hidden="true" />
             </button>
@@ -257,7 +257,7 @@ function Game() {
             id="game-help"
             role="group"
             aria-label={t('Trouble loading the game?')}
-            className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-[#121318] px-4 py-3"
+            className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-velora-card px-4 py-3"
           >
             <span className="mr-auto text-sm font-semibold text-zinc-200">{t('Trouble loading the game?')}</span>
             <button type="button" onClick={reloadGame} className="account-btn-primary">
@@ -271,7 +271,7 @@ function Game() {
               type="button"
               onClick={() => setHelpOpen(false)}
               aria-label={t('Close')}
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-zinc-500 transition hover:bg-white/5 hover:text-white"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-zinc-500 transition hover:bg-white/5 hover:text-velora-text"
             >
               <i className="fa-solid fa-xmark text-sm" aria-hidden="true" />
             </button>
@@ -283,7 +283,7 @@ function Game() {
         </div>
 
         <div className="mt-4 lg:hidden">
-          <h1 className="text-lg font-bold text-white">{game.name}</h1>
+          <h1 className="text-lg font-bold text-velora-text">{game.name}</h1>
           <p className="mt-0.5 text-xs text-zinc-500">{game.provider}</p>
         </div>
 

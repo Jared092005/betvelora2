@@ -16,9 +16,9 @@ function Deposit() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-black uppercase tracking-wide text-white">{t('Deposit')}</h1>
-        <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#111215] px-4 py-2">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">{t('Balance')}</span>
+        <h1 className="text-3xl font-black uppercase tracking-wide text-velora-text">{t('Deposit')}</h1>
+        <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-velora-card px-4 py-2">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-velora-muted">{t('Balance')}</span>
           <span className="whitespace-nowrap text-sm font-extrabold tracking-wide text-casino-scarlet">
             {balance.format(balance.total)}
           </span>

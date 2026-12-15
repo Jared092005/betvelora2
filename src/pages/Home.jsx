@@ -112,14 +112,14 @@ function Home() {
           <HomeMobileFilters />
           <section data-purpose="global-search-container">
             <div className="relative w-full shadow-lg">
-              <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-zinc-400">
+              <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-velora-muted">
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="11" cy="11" r="8" />
                   <line x1="21" x2="16.65" y1="21" y2="16.65" />
                 </svg>
               </div>
               <input
-                className="w-full rounded-full border border-white/10 bg-[#101016]/90 py-2.5 pl-11 pr-5 text-sm text-zinc-100 placeholder-zinc-500 backdrop-blur-md transition duration-200 focus:border-[#d91528] focus:outline-none focus:ring-1 focus:ring-[#d91528]"
+                className="w-full rounded-full border border-white/10 bg-velora-card/90 py-2.5 pl-11 pr-5 text-sm text-zinc-100 placeholder-zinc-500 backdrop-blur-md transition duration-200 focus:border-velora-red focus:outline-none focus:ring-1 focus:ring-velora-red"
                 placeholder={t('Search games')}
                 type="search"
                 value={query}

@@ -9,7 +9,19 @@ if (!configuredBaseUrl) {
 }
 
 export const API_BASE_URL = configuredBaseUrl.replace(/\/+$/, '')
-export const API_BRAND = import.meta.env.VITE_API_BRAND || '12'
+// Sitio (marca) al que van todas las peticiones, en la cabecera `Brand`. Lo decide el
+// dominio antes de montar la app (site/resolveSite.js); VITE_API_BRAND solo se usa si el
+// dominio no está registrado en el backoffice (p. ej. localhost en desarrollo).
+export const FALLBACK_BRAND = import.meta.env.VITE_API_BRAND || ''
+let siteBrand = FALLBACK_BRAND
+
+export function getSiteBrand() {
+  return siteBrand
+}
+
+export function setSiteBrand(id) {
+  siteBrand = String(id)
+}
 
 /** Evento que se emite cuando la API rechaza el token (sesión caducada o cerrada). */
 export const UNAUTHORIZED_EVENT = 'auth:unauthorized'
@@ -75,7 +87,7 @@ export async function request(path, { params, signal, json, auth = true, ...init
   const storedAuth = auth ? getStoredAuth() : null
   const headers = {
     Accept: 'application/json',
-    Brand: API_BRAND,
+    Brand: siteBrand,
     'X-Requested-With': 'XMLHttpRequest',
     ...(json !== undefined ? { 'Content-Type': 'application/json' } : {}),
     ...(storedAuth?.token ? { Authorization: `Bearer ${storedAuth.token}` } : {}),

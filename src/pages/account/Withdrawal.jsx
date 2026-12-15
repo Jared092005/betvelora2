@@ -16,8 +16,8 @@ function Withdrawal() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-black uppercase tracking-wide text-white">{t('Withdrawal')}</h1>
-        <div className="mt-4 inline-flex w-fit max-w-full flex-col items-start gap-3 rounded-2xl border border-white/10 bg-[#111215] px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-zinc-400 lg:flex-row lg:items-center lg:rounded-full lg:py-2">
+        <h1 className="text-3xl font-black uppercase tracking-wide text-velora-text">{t('Withdrawal')}</h1>
+        <div className="mt-4 inline-flex w-fit max-w-full flex-col items-start gap-3 rounded-2xl border border-white/10 bg-velora-card px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-velora-muted lg:flex-row lg:items-center lg:rounded-full lg:py-2">
           <div className="flex min-w-0 flex-col lg:flex-row lg:items-center lg:gap-2">
             <span>{t('Withdrawable balance')}</span>
             <span className="mt-0.5 whitespace-nowrap text-sm font-extrabold tracking-wide text-casino-scarlet lg:mt-0">

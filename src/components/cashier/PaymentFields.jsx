@@ -249,7 +249,7 @@ function PaymentFields({ schema = [], values, onChange, errors = {}, idPrefix, c
               type="checkbox"
               checked={Boolean(value)}
               onChange={(event) => set(field.key, event.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-white/20 bg-[#090a0d] accent-red-600"
+              className="mt-0.5 h-4 w-4 rounded border-white/20 bg-velora-black accent-velora-red"
             />
             <span>{field.label}</span>
           </label>

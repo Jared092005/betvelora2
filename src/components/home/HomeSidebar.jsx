@@ -17,20 +17,20 @@ function HomeSidebar() {
 
   return (
     <aside
-      className="hidden w-60 shrink-0 flex-col justify-between overflow-y-auto border-r border-white/[0.08] bg-[#09090d]/80 backdrop-blur-md lg:flex xl:w-64"
+      className="hidden w-60 shrink-0 flex-col justify-between overflow-y-auto border-r border-white/[0.08] bg-velora-black/80 backdrop-blur-md lg:flex xl:w-64"
       data-purpose="navigation-sidebar"
     >
       <div className="space-y-7 p-5">
         <div data-purpose="sidebar-categories">
-          <h2 className="mb-3 px-3 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-400">{t('Categories')}</h2>
+          <h2 className="mb-3 px-3 text-[11px] font-bold uppercase tracking-[0.2em] text-velora-muted">{t('Categories')}</h2>
           <nav className="space-y-1">
             {homeCategories.filter((category) => isSectionActive(category.section)).map((category) => (
               <Link
                 key={t(category.label)}
                 to={category.to}
-                className="group flex items-center rounded-lg px-3.5 py-2 text-sm font-medium text-zinc-300 transition hover:bg-white/[0.04] hover:text-white"
+                className="group flex items-center rounded-lg px-3.5 py-2 text-sm font-medium text-zinc-300 transition hover:bg-white/[0.04] hover:text-velora-text"
               >
-                <span className="mr-3 h-1.5 w-1.5 rounded-full bg-transparent transition-colors duration-200 group-hover:bg-[#d91528]" />
+                <span className="mr-3 h-1.5 w-1.5 rounded-full bg-transparent transition-colors duration-200 group-hover:bg-velora-red" />
                 {t(category.label)}
               </Link>
             ))}
@@ -39,8 +39,8 @@ function HomeSidebar() {
 
         <div data-purpose="sidebar-providers">
           <div className="mb-3 flex items-center justify-between px-3">
-            <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-400">{t('Providers')}</h2>
-            <span className="text-[10px] font-semibold text-red-500">
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] text-velora-muted">{t('Providers')}</h2>
+            <span className="text-[10px] font-semibold text-velora-red">
               All ({brands.length})
             </span>
           </div>
@@ -53,7 +53,7 @@ function HomeSidebar() {
               </svg>
             </span>
             <input
-              className="w-full rounded-lg border border-white/10 bg-[#121218] py-1.5 pl-9 pr-3 text-xs text-white placeholder-zinc-500 transition duration-150 focus:border-[#d91528] focus:outline-none focus:ring-1 focus:ring-[#d91528]"
+              className="w-full rounded-lg border border-white/10 bg-velora-card py-1.5 pl-9 pr-3 text-xs text-velora-text placeholder-zinc-500 transition duration-150 focus:border-velora-red focus:outline-none focus:ring-1 focus:ring-velora-red"
               placeholder={t('Search...')}
               type="search"
               value={providerQuery}
@@ -88,9 +88,9 @@ function HomeSidebar() {
                     className="h-4 w-auto max-w-[56px] object-contain opacity-75 transition group-hover:opacity-100"
                   />
                 ) : (
-                  <span className="h-1.5 w-1.5 rounded-full bg-slate-600 transition-colors group-hover:bg-red-500" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-slate-600 transition-colors group-hover:bg-velora-red" />
                 )}
-                <span className="truncate text-xs font-bold uppercase tracking-wider text-zinc-300 group-hover:text-white">
+                <span className="truncate text-xs font-bold uppercase tracking-wider text-zinc-300 group-hover:text-velora-text">
                   {brand.name}
                 </span>
               </Link>

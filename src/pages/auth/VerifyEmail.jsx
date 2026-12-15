@@ -9,7 +9,7 @@ import LoadingSpinner from '../../components/spinners/LoadingSpinner'
 import { useLanguage } from '../../i18n/LanguageContext'
 
 const inputClass =
-  'w-full rounded-xl border border-white/10 bg-[#0c0c11] px-4 py-3.5 text-sm text-white placeholder-zinc-500 focus:border-red-500 focus:outline-none focus:ring-1 focus:ring-red-500'
+  'w-full rounded-xl border border-white/10 bg-velora-obsidian px-4 py-3.5 text-sm text-velora-text placeholder-zinc-500 focus:border-velora-red focus:outline-none focus:ring-1 focus:ring-velora-red'
 
 const EMAIL_RULE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -53,7 +53,7 @@ function ResendForm({ t, intro }) {
 
   return (
     <>
-      <p className="mt-3 text-sm leading-relaxed text-zinc-400">{intro}</p>
+      <p className="mt-3 text-sm leading-relaxed text-velora-muted">{intro}</p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
         {sent && (
@@ -79,7 +79,7 @@ function ResendForm({ t, intro }) {
         <button
           type="submit"
           disabled={sending}
-          className="red-gradient-btn flex w-full items-center justify-center gap-2 rounded-xl py-4 text-sm font-bold uppercase tracking-wider text-white disabled:cursor-not-allowed disabled:opacity-60"
+          className="red-gradient-btn flex w-full items-center justify-center gap-2 rounded-xl py-4 text-sm font-bold uppercase tracking-wider text-velora-text disabled:cursor-not-allowed disabled:opacity-60"
         >
           {sending && <i className="fa-solid fa-spinner fa-spin" aria-hidden="true" />}
           {sending ? t('Sending...') : t('Resend verification email')}
@@ -121,13 +121,13 @@ function TokenCheck({ token, t }) {
     return (
       <div className="mt-8 rounded-2xl border border-emerald-500/20 bg-emerald-950/20 p-6 text-center">
         <i className="fa-solid fa-circle-check text-3xl text-emerald-400" aria-hidden="true" />
-        <h2 className="mt-4 text-lg font-bold text-white">{t('Email verified')}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+        <h2 className="mt-4 text-lg font-bold text-velora-text">{t('Email verified')}</h2>
+        <p className="mt-2 text-sm leading-relaxed text-velora-muted">
           {isAuthenticated ? t('Your email has been verified.') : t('Your email has been verified. You can now log in.')}
         </p>
         <Link
           to={isAuthenticated ? '/account' : '/login'}
-          className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-400 hover:text-red-300"
+          className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-velora-red-light hover:text-velora-text"
         >
           {isAuthenticated ? t('Go to my account') : t('Log in')}
           <i className="fa-solid fa-arrow-right text-[10px]" aria-hidden="true" />
@@ -155,7 +155,7 @@ function VerifyEmail() {
 
   return (
     <AuthShell showTabs={false} panelClassName="max-w-lg">
-      <h1 className="text-2xl font-black uppercase tracking-wide text-white">{t('Email verification')}</h1>
+      <h1 className="text-2xl font-black uppercase tracking-wide text-velora-text">{t('Email verification')}</h1>
 
       {token ? (
         <TokenCheck key={token} token={token} t={t} />
@@ -163,8 +163,8 @@ function VerifyEmail() {
         <ResendForm t={t} intro={t("Didn't receive the verification email? Enter your address to resend it.")} />
       )}
 
-      <p className="mt-6 text-center text-xs text-zinc-400">
-        <Link to="/login" className="font-semibold text-red-400 hover:text-red-300">
+      <p className="mt-6 text-center text-xs text-velora-muted">
+        <Link to="/login" className="font-semibold text-velora-red-light hover:text-velora-text">
           {t('Back to Login')}
         </Link>
       </p>

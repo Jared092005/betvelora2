@@ -13,7 +13,7 @@ function ActiveBonusCard({ bonus, onCancel, cancelling = false }) {
   const spinsTotal = Number(bonus.free_spins_total)
 
   return (
-    <section className="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-950/30 via-[#121318] to-[#0b0b0f] p-6">
+    <section className="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-950/30 via-velora-card to-velora-obsidian p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-950/60 text-emerald-300">
@@ -21,7 +21,7 @@ function ActiveBonusCard({ bonus, onCancel, cancelling = false }) {
           </span>
           <div>
             <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-300">{t('Active bonus')}</p>
-            <h3 className="text-lg font-bold text-white">{bonus.campaign_name || bonus.name || t(type.label)}</h3>
+            <h3 className="text-lg font-bold text-velora-text">{bonus.campaign_name || bonus.name || t(type.label)}</h3>
           </div>
         </div>
         {bonus.expires_at && (
@@ -35,13 +35,13 @@ function ActiveBonusCard({ bonus, onCancel, cancelling = false }) {
         {Number(bonus.bonus_balance) > 0 && (
           <div className="rounded-xl border border-white/[0.06] bg-black/20 p-3">
             <dt className="text-zinc-500">{t('Bonus balance')}</dt>
-            <dd className="mt-1 text-base font-bold text-white">{balance.format(bonus.bonus_balance)}</dd>
+            <dd className="mt-1 text-base font-bold text-velora-text">{balance.format(bonus.bonus_balance)}</dd>
           </div>
         )}
         {spinsTotal > 0 && (
           <div className="rounded-xl border border-white/[0.06] bg-black/20 p-3">
             <dt className="text-zinc-500">{t('Free Spins')}</dt>
-            <dd className="mt-1 text-base font-bold text-white">
+            <dd className="mt-1 text-base font-bold text-velora-text">
               {Number(bonus.free_spins_used) || 0} / {spinsTotal}
             </dd>
           </div>
@@ -51,8 +51,8 @@ function ActiveBonusCard({ bonus, onCancel, cancelling = false }) {
       {required > 0 && (
         <div className="mt-5">
           <div className="mb-1.5 flex items-center justify-between text-xs">
-            <span className="text-zinc-400">{t('Wagering progress')}</span>
-            <span className="font-semibold text-white">
+            <span className="text-velora-muted">{t('Wagering progress')}</span>
+            <span className="font-semibold text-velora-text">
               {balance.format(done)} / {balance.format(required)}
             </span>
           </div>
@@ -75,7 +75,7 @@ function ActiveBonusCard({ bonus, onCancel, cancelling = false }) {
           type="button"
           onClick={onCancel}
           disabled={cancelling}
-          className="mt-5 cursor-pointer text-xs font-semibold text-zinc-400 underline-offset-4 transition hover:text-red-400 hover:underline disabled:cursor-wait disabled:opacity-60"
+          className="mt-5 cursor-pointer text-xs font-semibold text-velora-muted underline-offset-4 transition hover:text-red-400 hover:underline disabled:cursor-wait disabled:opacity-60"
         >
           {cancelling ? t('Cancelling...') : t('Cancel bonus')}
         </button>
