@@ -16,13 +16,16 @@ import { restoreSiteColors, SiteConfigProvider } from './site/SiteConfigContext'
 
 // El backoffice genera los enlaces de invitación como `/?invite=<token>` (query real,
 // fuera del hash). Con HashRouter la ruta vive en el hash: se mueve ahí y se limpia
-// la query para que no vuelva a dispararse.
-const inviteToken = new URLSearchParams(window.location.search).get('invite')
+// el invite de la query para que no vuelva a dispararse (el resto, p. ej. ?site=, se queda).
+const searchParams = new URLSearchParams(window.location.search)
+const inviteToken = searchParams.get('invite')
 if (inviteToken) {
+  searchParams.delete('invite')
+  const rest = searchParams.toString()
   window.history.replaceState(
     null,
     '',
-    `${window.location.pathname}#/promotions?invite=${encodeURIComponent(inviteToken)}`,
+    `${window.location.pathname}${rest ? `?${rest}` : ''}#/promotions?invite=${encodeURIComponent(inviteToken)}`,
   )
 }
 

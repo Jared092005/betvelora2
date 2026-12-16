@@ -10,10 +10,8 @@ if (!configuredBaseUrl) {
 
 export const API_BASE_URL = configuredBaseUrl.replace(/\/+$/, '')
 // Sitio (marca) al que van todas las peticiones, en la cabecera `Brand`. Lo decide el
-// dominio antes de montar la app (site/resolveSite.js); VITE_API_BRAND solo se usa si el
-// dominio no está registrado en el backoffice (p. ej. localhost en desarrollo).
-export const FALLBACK_BRAND = import.meta.env.VITE_API_BRAND || ''
-let siteBrand = FALLBACK_BRAND
+// dominio (o ?site=<id>) antes de montar la app: ver site/resolveSite.js.
+let siteBrand = ''
 
 export function getSiteBrand() {
   return siteBrand
